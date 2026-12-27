@@ -10,16 +10,16 @@ A static research and knowledge archive at the intersection of continuum mechani
 
 ## The home figure
 
-The home page draws one closed-form layer at a time, chosen with the words under
-the name. A cylinder of radius `a` carries a current in a uniform stream `U`; the
-small disc that follows the pointer is a second wire and a free vortex. Clicking
+The home page draws one closed-form layer at a time, chosen with the words
+beside the name. A cylinder of radius `a` carries a current in a uniform stream `U`; the
+small ring that follows the pointer is a second wire and a free vortex. Clicking
 the figure reverses it.
 
 | Tab | What is drawn |
 |---|---|
-| Flow | Contours of the streamfunction: uniform stream, doublet, and a vortex with its Milne–Thomson images, so `r = a` stays an exact streamline. Even steps in `ψ` make line density proportional to speed. |
+| Flow | Contours of the streamfunction: uniform stream, doublet, and a vortex with its Milne–Thomson images, so `r = a` stays an exact streamline. Even steps in `ψ` make line density proportional to speed; only the ten lines around the cylinder are drawn. |
 | Flux | Contours of the magnetic flux function of the two line currents, at even steps of flux. |
-| Field | `B = ∇ψ_B × ẑ` on a lattice. |
+| Field | `B = ∇ψ_B × ẑ` on a lattice, where it exceeds about half of `B₀`. |
 | Force | Ampère's force between the two wires, proportional to `I₁I₂/d`. Parallel currents attract, opposite currents repel. |
 
 `B₀` is the field on the cylinder surface. Motion stops when the system asks for
