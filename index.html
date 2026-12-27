@@ -27,19 +27,19 @@ window.MathJax = {
 <style>
 :root{
   --ink:#111111;
-  --muted:#737373;
-  --muted2:#9a9a9a;
-  --line:rgba(17,17,17,.16);
+  --muted:#666;
+  --muted2:#767676;
+  --line:rgba(17,17,17,.12);
   --line2:rgba(17,17,17,.32);
   --ac:#0dd9d2;
-  --acd:#00aaa5;
+  --acd:#007f7b;
   --analogy:#7768b8;
   --hyp:#b87916;
   --reject:#9b9b9b;
   --paper:#ffffff;
   --paper2:#fafafa;
   --tint:rgba(13,217,210,.035);
-  --rail-w:236px;
+  --rail-w:220px;
   --inspector-w:390px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -53,223 +53,194 @@ button{border:0;background:none}
 .app{display:grid;grid-template-columns:var(--rail-w) 1fr;height:100vh;transition:grid-template-columns .26s cubic-bezier(.4,0,.2,1)}
 .app.collapsed{grid-template-columns:0 1fr}
 .rail{border-right:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-width:0;white-space:nowrap;background:var(--paper);z-index:12}
-.rail-inner{width:var(--rail-w);padding:18px 18px 20px;display:flex;flex-direction:column;gap:22px;height:100%;opacity:1;transition:opacity .18s}
+.rail-inner{width:var(--rail-w);padding:24px 22px 24px;display:flex;flex-direction:column;gap:30px;height:100%;opacity:1;transition:opacity .18s}
 .app.collapsed .rail-inner{opacity:0}
 .rail-top{display:flex;align-items:flex-start;justify-content:space-between}
-.brand{flex:none;line-height:0;display:inline-flex;text-decoration:none;border-radius:4px;transition:opacity .12s}
+.brand{flex:none;line-height:0;display:inline-flex;text-decoration:none;transition:opacity .12s}
 .brand:hover{opacity:.7}
 .brand .brand-img{height:52px;width:auto;max-width:120px;display:block}
 .brand{flex:none;line-height:0;display:inline-flex}
 .symbol{flex:none}
 .brand-img{height:48px;width:auto;max-width:150px;display:block;object-fit:contain}
 /* About page brand panel + logo upload */
-.brand-panel{padding:8px 22px 40px;max-width:640px}
-.brand-lockup{border:1px solid var(--line);border-radius:4px;padding:34px 28px;display:flex;justify-content:center;background:var(--paper2)}
+.brand-panel{padding:0 36px 48px;max-width:680px}
+.brand-lockup{display:flex}
 .brand-lockup img{max-width:340px;width:100%;height:auto;display:block}
-.brand-lockup .placeholder{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted2);text-align:center;line-height:1.7}
+.brand-lockup .placeholder{font-size:13px;color:var(--muted2);text-align:center;line-height:1.7}
 .brand-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-.brand-ctl .file-btn{border:1px solid var(--ac);color:var(--acd);background:#fff;padding:7px 12px;border-radius:3px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.brand-ctl .file-btn{border:1px solid var(--ac);color:var(--acd);background:#fff;padding:7px 12px;cursor:pointer;font-size:13px}
 .brand-ctl .file-btn:hover{background:var(--tint)}
-.brand-ctl .reset-btn{border:1px solid var(--line);color:var(--muted);background:#fff;padding:7px 12px;border-radius:3px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.brand-ctl .reset-btn{border:1px solid var(--line);color:var(--muted);background:#fff;padding:7px 12px;cursor:pointer;font-size:13px}
 .brand-ctl .reset-btn:hover{border-color:var(--line2);color:var(--ink)}
-.brand-hint{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:14px}
-.brand-hint code{background:var(--paper2);border:1px solid var(--line);border-radius:2px;padding:1px 5px}
-.brand-src{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted2);margin-top:8px}
-.icon-btn,.collapse-btn,.open-btn{background:none;border:none;cursor:pointer;color:var(--muted);padding:5px;border-radius:3px;line-height:0;transition:.12s}
+.brand-hint{font-size:13px;color:var(--muted);line-height:1.7;margin-top:14px}
+.brand-hint code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--paper2);border:1px solid var(--line);padding:1px 5px}
+.brand-src{font-size:13px;color:var(--muted2);margin-top:8px}
+.icon-btn,.collapse-btn,.open-btn{background:none;border:none;cursor:pointer;color:var(--muted);padding:5px;line-height:0;transition:.12s}
 .icon-btn:hover,.collapse-btn:hover,.open-btn:hover{color:var(--ink);background:rgba(17,17,17,.05)}
-.name{font-weight:300;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.name{font-weight:500;font-size:15px;line-height:1.3}
 .name b{font-weight:600}
-.role{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
-.nav{display:flex;flex-direction:column;gap:1px}
-.nav a{font-size:13.5px;color:var(--ink);text-decoration:none;padding:4px 0;display:flex;align-items:center;gap:9px;cursor:pointer}
-.nav a .dot{width:5px;height:5px;border-radius:50%;background:transparent;flex:none;transition:.12s}
-.nav a:hover .dot{background:var(--line2)}
-.nav a.on .dot{background:var(--ac)}
-.lens{display:flex;flex-direction:column;gap:6px}
-.lens-h{font-size:10px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
-.pill{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);background:none;color:var(--muted);padding:4px 9px;border-radius:2px;cursor:pointer;text-align:left;letter-spacing:.03em;transition:.12s}
-.pill:hover{border-color:var(--line2);color:var(--ink)}
-.pill.act{border-color:var(--ac);color:var(--acd);background:var(--tint)}
-.links{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:auto}
+.role{font-size:13px;color:var(--muted);margin-top:2px}
+.nav{display:flex;flex-direction:column}
+.nav a{font-size:15px;color:var(--muted);text-decoration:none;padding:5px 0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:color .12s}
+.nav a .dot{width:7px;height:7px;border-radius:50%;background:transparent;flex:none;order:2;transition:.12s}
+.nav a:hover .dot{background:transparent}
+.nav a.on .dot{background:var(--ac)}.nav a:hover,.nav a.on{color:var(--ink)}.nav a.on{font-weight:500}
+.lens{display:flex;flex-direction:column;align-items:flex-start}
+.lens-h{font-size:13px;color:var(--muted);margin-bottom:6px}
+.pill{font-size:15px;color:var(--muted);padding:4px 0;cursor:pointer;transition:.12s}
+.pill:hover{color:var(--ink)}
+.pill.act{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px var(--ac)}
+.links{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:auto}
 .links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--acd)}
 
 .main{display:flex;flex-direction:column;min-width:0;overflow:auto;position:relative}
-.toolbar{display:flex;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:9}
+.toolbar{display:flex;align-items:center;gap:8px;padding:0 36px;min-height:60px;position:sticky;top:0;background:#fff;z-index:9}
 .open-btn{display:none}.app.collapsed .open-btn{display:inline-flex}
-.crumb{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:500}
+.crumb{font-size:14px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:500}
 .toolbar-spacer{flex:1}
-.search-wrap{display:none;position:relative;min-width:250px}
+.search-wrap{display:none;position:relative;min-width:250px;margin-right:12px}
 .search-wrap.show{display:block}
-.search{width:100%;border:1px solid var(--line);border-radius:3px;padding:7px 32px 7px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;outline:none;background:#fff}
-.search:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(13,217,210,.09)}
+.search{width:100%;border:0;border-bottom:1px solid var(--line2);padding:7px 28px 7px 0;font-size:14px;outline:none;background:#fff}
+.search:focus{border-color:var(--ink)}
 .search-x{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted);cursor:pointer;display:none}
 .search-wrap.has-value .search-x{display:block}
-.action-btn{display:none;border:1px solid var(--line);padding:6px 9px;border-radius:3px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);background:#fff}
-.action-btn.show{display:inline-flex}.action-btn:hover{border-color:var(--line2);color:var(--ink)}.action-btn.primary{border-color:var(--ac);color:var(--acd)}
+.action-btn{display:none;padding:7px 9px;cursor:pointer;font-size:14px;color:var(--muted);white-space:nowrap}
+.action-btn.show{display:inline-flex}.action-btn:hover{color:var(--ink)}.action-btn.primary{color:var(--ink);font-weight:500}
 
-.hd{padding:20px 22px 16px;border-bottom:1px solid var(--line)}
-.repo{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:500}
-.desc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55;max-width:65ch}
-.meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
+.hd{padding:44px 36px 34px}
+.repo{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.desc{font-size:16px;color:var(--muted);margin-top:14px;line-height:1.55;max-width:58ch}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:500}
-.toggle{display:flex;border-bottom:1px solid var(--line);padding:0 22px;position:sticky;top:49px;background:#fff;z-index:8}
-.toggle button{background:none;border:none;border-bottom:1.5px solid transparent;padding:12px 2px;margin-right:24px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;letter-spacing:.02em}
-.toggle button .n{width:6px;height:6px;border-radius:50%;background:var(--line2)}
-.toggle button.act{color:var(--ink);border-bottom-color:var(--ac)}.toggle button.act .n{background:var(--ac)}
+.toggle{display:flex;border-bottom:1px solid var(--ink);padding:0 36px;position:sticky;top:60px;background:#fff;z-index:8}
+.toggle button{border-bottom:3px solid transparent;padding:12px 0 10px;margin-right:28px;cursor:pointer;font-size:15px;color:var(--muted)}
+.toggle button .n{display:none}
+.toggle button.act{color:var(--ink);font-weight:500;border-bottom-color:var(--ac)}
 
-.subbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.subbar{display:none;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 36px 0}
 .subbar.show{display:flex}
-.rel-filter{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted)}
-.rel-filter input{display:none}.rel-filter .swatch{width:14px;height:2px;background:var(--line2)}
+.rel-filter{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+.rel-filter input{display:none}.rel-filter .swatch{width:20px;height:2px;background:var(--line2)}
 .rel-filter[data-type="direct"] .swatch{background:var(--ac)}
 .rel-filter[data-type="analogy"] .swatch{background:var(--analogy);background-image:linear-gradient(to right,var(--analogy) 55%,transparent 55%);background-size:6px 2px}
 .rel-filter[data-type="hypothesis"] .swatch{background:var(--hyp);background-image:linear-gradient(to right,var(--hyp) 30%,transparent 30%);background-size:5px 2px}
 .rel-filter[data-type="rejected"] .swatch{background:var(--reject);opacity:.65}
 .rel-filter.off{opacity:.38}
-.subnote{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-left:auto}
+.subnote{font-size:13px;color:var(--muted);margin-left:auto}
 
 .content-shell{min-height:0;flex:1}
-.list{padding-top:4px}.list.hide{display:none}
-.row{display:grid;grid-template-columns:14px 48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;max-height:120px;transition:background .12s,opacity .28s ease,max-height .34s ease,padding .28s ease,transform .3s ease,border-color .28s ease}
+.list{padding-top:0}.list.hide{display:none}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:baseline;gap:14px;padding:17px 36px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;max-height:140px;transition:opacity .28s ease,max-height .34s ease,padding .28s ease,transform .3s ease,border-color .28s ease}
 .row.dim{opacity:.1;max-height:0;padding-top:0;padding-bottom:0;border-bottom-color:transparent;transform:translateX(-14px);pointer-events:none}
 /* C — three streamlines flowing into the node on hover (logo motif) */
-.row .trail{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:14px;height:14px;pointer-events:none}
-.row .trail i{position:absolute;left:0;height:1px;width:0;background:var(--ac);opacity:0;transition:width .26s ease,opacity .26s ease}
+.row .trail{position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:14px;pointer-events:none}
+.row .trail i{position:absolute;left:0;height:1.5px;width:0;background:var(--ac);opacity:0;transition:width .26s ease,opacity .26s ease}
 .row .trail i:nth-child(1){top:3px;transition-delay:0s}
 .row .trail i:nth-child(2){top:7px;transition-delay:.04s}
 .row .trail i:nth-child(3){top:11px;transition-delay:.08s}
 .row:hover .trail i{opacity:.85}
-.row:hover .trail i:nth-child(1){width:11px}
-.row:hover .trail i:nth-child(2){width:14px}
-.row:hover .trail i:nth-child(3){width:11px}
-.row:last-child{border-bottom:none}.row .node{width:7px;height:7px;border-radius:50%;border:1px solid var(--line2);background:transparent;transition:.14s}
-.row .yr{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
-.row .ttl{font-size:14px;letter-spacing:-.005em;transition:.12s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .sub{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .rt{display:flex;align-items:center;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)}
-.row .arr{font-size:13px;color:var(--line2);transition:.14s}.row:hover{background:var(--tint)}
-.row:hover .node{background:var(--ac);border-color:var(--ac);box-shadow:0 0 0 3px rgba(13,217,210,.16)}
+.row:hover .trail i:nth-child(1){width:20px}
+.row:hover .trail i:nth-child(2){width:26px}
+.row:hover .trail i:nth-child(3){width:20px}
+.row:last-child{border-bottom:none}
+.row .yr{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .ttl{font-size:18px;letter-spacing:-.005em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sub{font-size:14px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .rt{display:flex;align-items:baseline;gap:22px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .arr{font-size:13px;color:var(--line2);transition:.14s}
 .row:hover .arr{color:var(--acd);transform:translate(2px,-2px)}
 .row.hide{display:none}
-.empty{padding:60px 22px;text-align:center;color:var(--muted);font-size:13px}
+.empty{padding:36px;color:var(--muted);font-size:16px}
 
-.graph{padding:16px 16px 26px;display:none;min-height:610px}.graph.show{display:block}
-.graph-frame{border:1px solid var(--line);position:relative;min-height:560px;background:linear-gradient(rgba(17,17,17,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,.025) 1px,transparent 1px);background-size:34px 34px;overflow:hidden}
-.graph-tools{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:3}
-.graph-tools button{width:30px;height:30px;border:1px solid var(--line);background:rgba(255,255,255,.95);cursor:pointer;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:12px;border-radius:3px}
+.graph{padding:14px 36px 36px;display:none}.graph.show{display:block}
+.graph-frame{position:relative;min-height:560px;overflow:hidden}
+.graph-tools{position:absolute;right:0;top:0;display:flex;gap:2px;z-index:3}
+.graph-tools button{min-width:36px;height:36px;background:#fff;cursor:pointer;color:var(--muted);font-size:15px}
 .graph-tools button:hover{border-color:var(--line2);color:var(--ink)}
 .graph svg{display:block;width:100%;height:560px;touch-action:none;user-select:none}
-.edge{cursor:pointer;transition:opacity .12s,stroke-width .12s}.edge:hover{stroke-width:2.6!important}.edge-label{font-family:'IBM Plex Mono',monospace;font-size:9px;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.gnode{cursor:grab}.gnode:active{cursor:grabbing}.gnode circle{transition:r .12s,fill .12s,stroke .12s}.gnode:hover circle{r:8}.glabel{font-family:'IBM Plex Mono',monospace;font-size:10px;fill:var(--muted);pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.gnode.selected circle{fill:var(--ac)!important;stroke:var(--acd)!important;stroke-width:1.8}.gnode.selected .glabel{fill:var(--ink);font-weight:500}
+.edge{cursor:pointer;transition:opacity .12s,stroke-width .12s}.edge:hover{stroke-width:2.6!important}.edge-label{font-size:12px;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.gnode{cursor:grab}.gnode:active{cursor:grabbing}.gnode circle{fill:var(--ink);stroke:#fff;stroke-width:3;transition:r .12s,fill .12s}.gnode:hover circle{r:8}.glabel{font-size:12.5px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.gnode.selected circle{fill:var(--ac)}.gnode.selected .glabel{font-weight:600}
 .graph-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted);font-size:13px;background:rgba(255,255,255,.8)}.graph-empty.show{display:flex}
 
-.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:3px 7px;font-size:12px;color:var(--muted)}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--line2)}
 .badge.direct{color:var(--acd);border-color:rgba(13,217,210,.45)}.badge.direct::before{background:var(--ac)}
 .badge.analogy{color:var(--analogy);border-color:rgba(119,104,184,.35)}.badge.analogy::before{background:var(--analogy)}
 .badge.hypothesis{color:var(--hyp);border-color:rgba(184,121,22,.35)}.badge.hypothesis::before{background:var(--hyp)}
 .badge.rejected{color:var(--reject)}.badge.rejected::before{background:var(--reject)}
 
-.inspector{position:fixed;right:0;top:0;bottom:0;width:min(var(--inspector-w),100vw);background:#fff;border-left:1px solid var(--line);z-index:30;transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(17,17,17,.06)}
-.inspector.open{transform:translateX(0)}
+.inspector{position:fixed;right:0;top:0;bottom:0;width:min(var(--inspector-w),100vw);background:#fff;border-left:1px solid var(--line);z-index:30;transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.inspector.open{transform:translateX(0);box-shadow:-8px 0 30px rgba(17,17,17,.06)}
 .inspector-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
-.inspector-kind{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.inspector-close{margin-left:auto}
-.inspector-body{padding:20px 18px 60px;overflow:auto}.inspector-title{font-size:21px;font-weight:400;line-height:1.25;letter-spacing:-.02em}.inspector-id{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:10px;margin-top:6px;word-break:break-all}.inspector-summary{margin-top:18px;color:#333;font-size:13px;line-height:1.65}
-.section{margin-top:24px}.section-h{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.section-p{font-size:12.5px;line-height:1.65;white-space:pre-wrap}.equation{font-family:'IBM Plex Mono',monospace;border-left:2px solid var(--ac);padding:12px 14px;background:var(--paper2);overflow:auto;font-size:13px}.taglist{display:flex;gap:6px;flex-wrap:wrap}.tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--muted);border:1px solid var(--line);padding:3px 6px;border-radius:2px}
-.connection{border-top:1px solid var(--line);padding:10px 0;cursor:pointer}.connection:first-child{border-top:0}.connection:hover .connection-title{color:var(--acd)}.connection-top{display:flex;align-items:center;gap:8px}.connection-title{font-size:12.5px}.connection-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}
-.inspect-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}.small-btn{border:1px solid var(--line);padding:6px 8px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;cursor:pointer;color:var(--muted)}.small-btn:hover{border-color:var(--line2);color:var(--ink)}.small-btn.ac{border-color:var(--ac);color:var(--acd)}.small-btn.warn{border-color:rgba(184,121,22,.35);color:var(--hyp)}.small-btn.danger{border-color:rgba(160,50,50,.25);color:#9c3333}
+.inspector-kind{font-size:13px;color:var(--muted);}.inspector-close{margin-left:auto}
+.inspector-body{padding:20px 18px 60px;overflow:auto}.inspector-title{font-size:26px;font-weight:300;line-height:1.25;letter-spacing:-.02em}.inspector-id{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:13px;margin-top:6px;word-break:break-all}.inspector-summary{margin-top:18px;color:#333;font-size:15px;line-height:1.65}
+.section{margin-top:24px}.section-h{font-size:13px;color:var(--muted);margin-bottom:8px}.section-p{font-size:15px;line-height:1.65;white-space:pre-wrap}.equation{font-family:'IBM Plex Mono',monospace;border-left:2px solid var(--ac);padding:12px 14px;background:var(--paper2);overflow:auto;font-size:13px}.taglist{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 6px;}
+.connection{border-top:1px solid var(--line);padding:10px 0;cursor:pointer}.connection:first-child{border-top:0}.connection:hover .connection-title{color:var(--acd)}.connection-top{display:flex;align-items:center;gap:8px}.connection-title{font-size:15px}.connection-note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
+.inspect-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}.small-btn{border:1px solid var(--line);padding:6px 8px;font-size:13px;cursor:pointer;color:var(--muted)}.small-btn:hover{border-color:var(--line2);color:var(--ink)}.small-btn.ac{border-color:var(--ac);color:var(--acd)}.small-btn.warn{border-color:rgba(184,121,22,.35);color:var(--hyp)}.small-btn.danger{border-color:rgba(160,50,50,.25);color:#9c3333}
 
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,17,.28)}.modal.open{display:flex}
 .modal-card{width:min(640px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 20px 70px rgba(17,17,17,.16)}
-.modal-head{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.modal-title{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500}.modal-close{margin-left:auto}
+.modal-head{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.modal-title{font-size:16px;font-weight:500}.modal-close{margin-left:auto}
 .form{padding:18px 16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:2px;padding:8px 9px;outline:none;background:#fff;font-size:12.5px}.field textarea{min-height:86px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(13,217,210,.07)}
-.form-note{grid-column:1/-1;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);line-height:1.75;border:1px solid var(--line);border-left:2px solid var(--ac);padding:10px 12px;background:var(--paper2)}
-.form-note code{background:#fff;border:1px solid var(--line);padding:1px 5px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted);}.field input,.field textarea,.field select{border:1px solid var(--line);padding:8px 9px;outline:none;background:#fff;font-size:15px}.field textarea{min-height:86px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(13,217,210,.07)}
+.form-note{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.75;border:1px solid var(--line);border-left:2px solid var(--ac);padding:10px 12px;background:var(--paper2)}
+.form-note code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:#fff;border:1px solid var(--line);padding:1px 5px}
 .form-note a{color:var(--acd)}
 .form-result{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
 .form-result .form-note{grid-column:auto}
-.form-result .ok{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+.form-result .ok{font-size:13px}
 .form-result .ok b{color:var(--acd)}
-.form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:4px}.form-actions button{border:1px solid var(--line);padding:7px 10px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;cursor:pointer}.form-actions .save{border-color:var(--ac);color:var(--acd)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;z-index:80;background:#111;color:#fff;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;border-radius:3px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:4px}.form-actions button{border:1px solid var(--line);padding:9px 16px;font-size:13px;cursor:pointer}.form-actions .save{background:var(--ink);border-color:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;z-index:80;background:#111;color:#fff;padding:8px 12px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 .scrim{display:none}
 
 
-/* ===================================================================
-   HOME — interactive reduced-MHD landing stage
-   Analytic potential-flow + flux-function visualization; not a CFD solver.
-   =================================================================== */
+/* ---- home: the figure, then the name under it, as in the logo ---- */
 .hidden{display:none!important}
-.home-stage{display:none;position:relative;min-height:100vh;overflow:hidden;background:#fff;isolation:isolate}
-.home-stage.show{display:block}
-.home-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;z-index:0}
-.home-wash{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.91) 26%,rgba(255,255,255,.28) 58%,rgba(255,255,255,.03) 100%)}
-.home-copy{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:90px clamp(28px,7vw,100px) 72px;pointer-events:none}
-.home-kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.home-title{font-size:clamp(66px,10vw,148px);line-height:.84;font-weight:300;letter-spacing:-.075em;color:var(--ink);white-space:nowrap}
-.home-title strong{font-weight:600;letter-spacing:-.055em}
-.home-four{font-family:'IBM Plex Mono',monospace;font-size:clamp(11px,1.35vw,16px);letter-spacing:.12em;color:var(--muted);margin-top:28px}
-.home-four .cyan{color:var(--acd)}
-.home-intro{max-width:48ch;font-size:clamp(13px,1.2vw,16px);line-height:1.72;color:#424242;margin-top:24px}
-.home-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;pointer-events:auto}
-.home-link{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:3px;padding:9px 13px;text-decoration:none;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:10.5px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);transition:border-color .15s,color .15s,transform .15s,background .15s}
-.home-link:hover{border-color:var(--ac);color:var(--acd);background:#fff;transform:translateY(-1px)}
-.home-link.primary{border-color:var(--ac);color:var(--acd)}
-.home-modes{position:absolute;z-index:3;left:clamp(28px,7vw,100px);bottom:30px;display:flex;gap:7px;pointer-events:auto}
-.home-mode{border:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:5px 9px;border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.05em;color:var(--muted);cursor:pointer;transition:.15s}
-.home-mode:hover{border-color:var(--line2);color:var(--ink)}
-.home-mode.act{border-color:var(--ac);color:var(--acd);box-shadow:0 0 0 2px rgba(13,217,210,.06)}
-.home-diagnostic{position:absolute;right:20px;bottom:20px;z-index:3;min-width:198px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.78);backdrop-filter:blur(8px);font-family:'IBM Plex Mono',monospace;font-size:9px;line-height:1.65;color:var(--muted);pointer-events:none}
-.home-diagnostic b{color:var(--ink);font-weight:500}.home-diagnostic .dcyan{color:var(--acd)}
-.home-diagnostic .dnote{color:var(--muted2);font-size:8px;letter-spacing:.02em;margin:3px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line)}
-.home-diagnostic .drow{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
-.home-diagnostic .drow span:last-child{color:var(--ink)}
-.home-hint{position:absolute;z-index:3;right:20px;top:20px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--muted2);pointer-events:none}
-.main.home-view .toolbar{position:absolute;top:0;left:0;right:0;border-bottom-color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));backdrop-filter:none;z-index:8}
-.main.home-view .crumb{opacity:.58}
-.main.home-view .hd,.main.home-view .toggle,.main.home-view .subbar{display:none!important}
-.main.home-view .content-shell{min-height:100vh}
+.home-stage{display:none;height:100vh;height:100svh;min-height:640px;flex-direction:column;background:#fff}
+.home-stage.show{display:flex}
+.home-figure{flex:1;min-height:0;position:relative;overflow:hidden;cursor:crosshair;touch-action:pan-y;border-bottom:1px solid var(--ink)}
+.home-figure canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.home-caption{display:flex;justify-content:space-between;gap:8px 32px;padding:12px 36px 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.fig-value{white-space:nowrap;font-variant-numeric:tabular-nums}.fig-value b{color:var(--ink);font-weight:500;display:inline-block;min-width:6ch;text-align:right}
+.home-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 56px;padding:clamp(20px,4vh,44px) 36px 36px}
+.home-title{font-size:clamp(60px,8.6vw,132px);line-height:.95;font-weight:300;letter-spacing:.015em;margin-left:-.06em;white-space:nowrap}
+.home-title strong{font-weight:500;letter-spacing:.05em}
+.home-tabs{display:flex;gap:clamp(18px,2.2vw,34px);margin-top:14px}
+.home-tabs button{font-size:clamp(18px,1.7vw,24px);font-weight:300;color:var(--muted);padding:6px 0 7px;border-bottom:3px solid transparent;cursor:pointer;transition:color .12s}
+.home-tabs button:hover{color:var(--ink)}
+.home-tabs button[aria-pressed=true]{color:var(--ink);font-weight:400;border-color:var(--ac)}
+.home-intro{max-width:390px;font-size:16px;line-height:1.55}
+.home-intro nav{display:flex;gap:26px;margin-top:16px}
+.home-intro a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.home-intro a:hover{text-decoration-color:var(--ac);text-decoration-thickness:3px}
+:focus-visible{outline:2px solid var(--acd);outline-offset:3px}
+.main.home-view .toolbar{position:absolute;padding:14px;min-height:0;background:none}
+.main.home-view .toolbar .open-btn{background:#fff}
+.main.home-view .crumb,.main.home-view .hd,.main.home-view .toggle,.main.home-view .subbar{display:none!important}
 
-@media(max-width:900px){
-  .home-wash{background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.82) 45%,rgba(255,255,255,.98) 72%)}
-  .home-copy{justify-content:flex-end;padding:110px 24px 112px}
-  .home-title{font-size:clamp(58px,16vw,100px)}
-  .home-intro{max-width:42ch}
-  .home-modes{left:24px;bottom:24px;max-width:calc(100% - 48px);overflow-x:auto;padding-bottom:2px}
-  .home-diagnostic{right:14px;top:62px;bottom:auto;min-width:154px;font-size:8.5px}
+@media(max-width:1100px){
+  .home-foot{flex-direction:column;align-items:flex-start}
+  .home-intro{max-width:56ch}
+  .toolbar{flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.toggle{position:static}
+  .crumb{white-space:nowrap}.action-btn{padding:7px 6px}.search-wrap{min-width:160px}
 }
 @media(max-width:680px){
-  .home-stage,.home-copy{min-height:100svh}
-  .home-copy{padding:106px 18px 118px}
-  .home-title{font-size:clamp(54px,18vw,84px)}
-  .home-four{font-size:10px;letter-spacing:.08em;margin-top:20px}
-  .home-intro{font-size:13px;line-height:1.62;margin-top:18px;max-width:34ch}
-  .home-actions{margin-top:22px}
-  .home-link{padding:8px 10px;font-size:9.5px}
-  .home-modes{left:18px;bottom:18px;right:18px}
-  .home-mode{font-size:8.5px;padding:5px 8px}
-  .home-diagnostic{display:none}
-  .home-hint{right:12px;top:56px;font-size:8px}
+  .crumb{display:none}
+  .home-stage{height:auto;min-height:100svh}
+  .home-figure{flex:1 0 46svh}
+  .home-caption{flex-direction:column;padding:12px 18px 0}
+  .home-foot{padding:22px 18px 28px}
+  .home-title{font-size:clamp(52px,18.2vw,96px)}
+  .home-tabs button{font-size:20px;min-height:44px}
 }
-@media(prefers-reduced-motion:reduce){
-  .home-link,.home-mode{transition:none}
-  .home-link:hover{transform:none}
-}
-
-@media(max-width:900px){.search-wrap{min-width:170px}.action-btn span{display:none}.action-btn{padding:6px 8px}.row{grid-template-columns:14px 42px minmax(0,1fr)}.row .rt{display:none}}
+@media(max-width:900px){.row .rt{display:none}.row{grid-template-columns:52px minmax(0,1fr)}}
 @media(max-width:680px){
   .app{display:block}
   .main{height:100vh}
   .app{grid-template-columns:0 1fr}.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}.rail-inner{opacity:1}.app.mobile-open .rail{transform:translateX(0)}.open-btn{display:inline-flex!important}.scrim{display:none;position:fixed;inset:0;background:rgba(17,17,17,.25);z-index:11}.app.mobile-open .scrim{display:block}
-  .toolbar{padding:10px 12px;gap:8px;flex-wrap:wrap}.crumb{font-size:11px}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:18px 14px 14px}.toggle{padding:0 14px;top:45px}.subbar{padding:9px 14px}.subnote{width:100%;margin-left:0}.row{padding:12px 14px;grid-template-columns:14px 40px minmax(0,1fr);gap:9px}.graph{padding:10px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
+  .toolbar{padding:10px 18px;flex-wrap:wrap}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:20px 18px 24px}.repo{font-size:36px}.toggle{padding:0 18px;top:0;position:static}.subbar{padding:14px 18px 0}.subnote{width:100%;margin-left:0}.row{padding:15px 18px}.brand-panel{padding:0 18px 40px}.empty{padding:18px}.graph{padding:10px 18px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
 }
-/* full rectangles — technical-figure aesthetic (override rounded corners; circles for nodes/dots stay) */
-.brand,.brand-lockup,.brand-ctl .file-btn,.brand-ctl .reset-btn,.brand-hint code,
-.icon-btn,.collapse-btn,.open-btn,.pill,.search,.action-btn,.rel-filter,
-.graph-frame,.graph-tools button,.badge,.tag,.small-btn,
-.field input,.field textarea,.field select,.form-actions button,.toast,
-.home-link,.home-mode,.home-diagnostic,.equation{border-radius:0}
 </style>
 </head>
 <body>
@@ -279,28 +250,24 @@ button{border:0;background:none}
       <div class="rail-top">
         <a class="brand" id="brandLink" href="#home" aria-label="FFFFysics — home">
         <span id="brandSlot">
-        <svg class="symbol" width="60" height="48" viewBox="0 0 124 100" aria-hidden="true">
-          <line x1="48" y1="14" x2="48" y2="86" stroke="rgba(17,17,17,.4)" stroke-width="1" stroke-dasharray="3 3"/>
-          <line x1="48" y1="52" x2="112" y2="52" stroke="rgba(17,17,17,.4)" stroke-width="1" stroke-dasharray="3 3"/>
-          <ellipse cx="70" cy="52" rx="20" ry="30" fill="none" stroke="rgba(17,17,17,.55)" stroke-width="1"/>
-          <ellipse cx="70" cy="52" rx="32" ry="40" fill="none" stroke="rgba(17,17,17,.35)" stroke-width="1"/>
-          <path d="M2,38 C16,38 26,32 48,49" fill="none" stroke="rgba(17,17,17,.7)" stroke-width="1"/>
-          <path d="M2,46 C16,46 26,44 48,52" fill="none" stroke="rgba(17,17,17,.7)" stroke-width="1"/>
-          <path d="M2,54 C16,54 26,56 48,55" fill="none" stroke="rgba(17,17,17,.7)" stroke-width="1"/>
-          <path d="M50,52 C68,56 86,60 110,68" fill="none" stroke="rgba(17,17,17,.8)" stroke-width="1"/>
-          <path d="M110,68 l-7,-1 l4,5 z" fill="rgba(17,17,17,.8)"/>
-          <line x1="50" y1="52" x2="98" y2="20" stroke="#111" stroke-width="1.4"/>
-          <path d="M98,20 l-8,1 l4,6 z" fill="var(--ac)"/>
-          <circle cx="50" cy="52" r="4.5" fill="none" stroke="#111" stroke-width="1"/>
-          <circle cx="50" cy="52" r="2" fill="var(--ac)"/>
+        <svg class="symbol" width="104" height="66" viewBox="172 206 858 540" fill="none" stroke="#111" stroke-width="9" aria-hidden="true">
+          <path d="M539 262V690M539 212v26M539 714v26" stroke-width="10"/>
+          <path d="M539 362C560 300 615 268 672 268C770 268 833 372 833 487C833 610 755 707 662 707C605 707 556 670 539 616"/>
+          <path d="M539 428C552 372 592 341 640 341C703 341 745 408 745 490C745 575 702 638 640 638C592 638 552 602 539 548"/>
+          <path d="M660 495H900" stroke-dasharray="26 18"/>
+          <path d="M180 502C390 518 400 420 505 420C570 420 610 480 668 537M180 541C390 548 400 446 508 446C570 446 610 500 668 537M180 580C390 584 400 473 510 473C560 473 610 505 668 537C780 590 880 614 1000 614"/>
+          <path d="M644 487L892 320" stroke-width="13"/>
+          <path d="M919 298L875 311L891 320L896 340Z" fill="#0dd9d2" stroke="none"/>
+          <path d="M1024 614L994 600L1002 614L994 628Z" fill="#111" stroke="none"/>
+          <circle cx="633" cy="495" r="17" fill="#fff" stroke-width="10"/><circle cx="633" cy="495" r="8" fill="#0dd9d2" stroke="none"/>
         </svg>
         </span>
         </a>
         <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
         </button>
       </div>
-      <div><div class="name">Ho&#8209;Kyung&nbsp;Jwa</div><div class="role mono">Mechanical Eng · Physics</div></div>
+      <div><div class="name">Ho&#8209;Kyung&nbsp;Jwa</div><div class="role">Mechanical Eng · Physics</div></div>
       <nav class="nav" id="nav">
         <a class="on" href="#home" data-page="home"><span class="dot"></span>Home</a>
         <a href="#research" data-page="research"><span class="dot"></span>Research</a>
@@ -310,8 +277,8 @@ button{border:0;background:none}
         <a href="#writing" data-page="writing"><span class="dot"></span>Writing</a>
         <a href="#about" data-page="about"><span class="dot"></span>About</a>
       </nav>
-      <div class="lens">
-        <div class="lens-h mono">Lenses</div>
+      <div class="lens" id="lensPanel">
+        <div class="lens-h">Filter by lens</div>
         <button class="pill" data-lens="FLOW">Flow</button>
         <button class="pill" data-lens="FLUX">Flux</button>
         <button class="pill" data-lens="FIELD">Field</button>
@@ -323,15 +290,15 @@ button{border:0;background:none}
 
   <main class="main">
     <div class="toolbar">
-      <button class="open-btn" id="openBtn" aria-label="Open sidebar" title="Open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button>
+      <button class="open-btn" id="openBtn" aria-label="Open sidebar" title="Open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button>
       <span class="crumb" id="crumb"><b>FFFFysics</b> / research</span>
       <div class="toolbar-spacer"></div>
-      <div class="search-wrap" id="searchWrap"><label class="sr-only" for="searchInput">Search notes</label><input class="search" id="searchInput" placeholder="search notes / equations / tags"><button class="search-x" id="searchClear" aria-label="Clear search">×</button></div>
-      <button class="action-btn primary" id="addNoteBtn">＋ <span>note</span></button>
-      <button class="action-btn primary" id="addRelationBtn">＋ <span>relation</span></button>
-      <button class="action-btn mobile-hide" id="exportBtn">↓ <span>export</span></button>
-      <button class="action-btn mobile-hide" id="importBtn">↑ <span>import</span></button>
-      <button class="action-btn mobile-hide" id="publishBtn">↥ <span>publish</span></button>
+      <div class="search-wrap" id="searchWrap"><label class="sr-only" for="searchInput">Search notes</label><input class="search" id="searchInput" placeholder="Search notes, equations, tags"><button class="search-x" id="searchClear" aria-label="Clear search">×</button></div>
+      <button class="action-btn primary" id="addNoteBtn">New note</button>
+      <button class="action-btn primary" id="addRelationBtn">New relation</button>
+      <button class="action-btn mobile-hide" id="exportBtn">Export</button>
+      <button class="action-btn mobile-hide" id="importBtn">Import</button>
+      <button class="action-btn mobile-hide" id="publishBtn">Publish</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
 
@@ -342,8 +309,8 @@ button{border:0;background:none}
     </div>
 
     <div class="toggle" id="viewToggle">
-      <button class="tg act" data-view="list"><span class="n"></span><span id="listLabel">file tree</span></button>
-      <button class="tg" data-view="graph"><span class="n"></span><span>relation graph</span></button>
+      <button class="tg act" data-view="list"><span class="n"></span><span id="listLabel">Index</span></button>
+      <button class="tg" data-view="graph"><span class="n"></span><span>Graph</span></button>
     </div>
 
     <div class="subbar" id="subbar">
@@ -351,33 +318,29 @@ button{border:0;background:none}
       <label class="rel-filter" data-type="analogy"><input type="checkbox" checked><span class="swatch"></span>analogy</label>
       <label class="rel-filter" data-type="hypothesis"><input type="checkbox" checked><span class="swatch"></span>hypothesis</label>
       <label class="rel-filter" data-type="rejected"><input type="checkbox"><span class="swatch"></span>rejected</label>
-      <span class="subnote">edge click = inspect · node drag = save position</span>
+      <span class="subnote">Click an edge to inspect it. Drag a node to move it.</span>
     </div>
 
     <div class="content-shell">
 
-      <section class="home-stage" id="homeStage" aria-label="FFFFysics interactive two-dimensional flow and field model">
-        <canvas class="home-canvas" id="mhdCanvas" aria-hidden="true"></canvas>
-        <div class="home-wash" aria-hidden="true"></div>
-        <div class="home-copy">
-          <div class="home-kicker">potential flow · line currents · closed form</div>
-          <h1 class="home-title"><strong>FFFF</strong>ysics</h1>
-          <div class="home-four">Flow <span class="cyan">·</span> Flux <span class="cyan">·</span> Field <span class="cyan">·</span> Force</div>
-          <p class="home-intro">Continuum mechanics, plasma physics, and electromagnetic propulsion — reconstructed through computation, experiment, theory, and linked notes.</p>
-          <div class="home-actions">
-            <a class="home-link primary" href="#research">enter research <span>↗</span></a>
-            <a class="home-link" href="#knowledge">explore knowledge <span>↗</span></a>
+      <section class="home-stage" id="homeStage">
+        <div class="home-figure" id="homeFigure"><canvas id="mhdCanvas" role="img" aria-label="Interactive figure: flow and magnetic field around a current-carrying cylinder"></canvas></div>
+        <div class="home-caption"><span id="figCaption"></span><span class="fig-value" id="figValue"></span></div>
+        <div class="home-foot">
+          <div>
+            <h1 class="home-title"><strong>FFFF</strong>ysics</h1>
+            <div class="home-tabs" role="group" aria-label="Choose what the figure shows">
+              <button data-hero-mode="FLOW" aria-pressed="true">Flow</button>
+              <button data-hero-mode="FLUX" aria-pressed="false">Flux</button>
+              <button data-hero-mode="FIELD" aria-pressed="false">Field</button>
+              <button data-hero-mode="FORCE" aria-pressed="false">Force</button>
+            </div>
+          </div>
+          <div class="home-intro">
+            <p>Continuum mechanics, plasma physics, and electromagnetic propulsion, reconstructed through computation, experiment, theory, and linked notes.</p>
+            <nav aria-label="Start here"><a href="#research">Research</a><a href="#knowledge">Knowledge</a></nav>
           </div>
         </div>
-        <div class="home-modes" role="group" aria-label="Visualization mode">
-          <button class="home-mode act" data-hero-mode="AUTO">AUTO</button>
-          <button class="home-mode" data-hero-mode="FLOW">FLOW</button>
-          <button class="home-mode" data-hero-mode="FLUX">FLUX</button>
-          <button class="home-mode" data-hero-mode="FIELD">FIELD</button>
-          <button class="home-mode" data-hero-mode="FORCE">FORCE</button>
-        </div>
-        <div class="home-diagnostic" id="homeDiagnostic"><b>2-D EXACT MODEL</b><div class="dnote">lengths in a · speeds in U · μ₀/2π = 1</div><div class="drow"><span>lens</span><span class="dcyan" id="dLens">AUTO</span></div><div class="drow"><span>Γ vortex</span><span id="dGamma">+0.00</span></div><div class="drow"><span>I₂ probe</span><span id="dI2">+0.62</span></div><div class="drow"><span>|B₁| = I₁/d</span><span id="dB1">0.000</span></div><div class="drow"><span>F = I₂|B₁|</span><span id="dF">+0.000</span></div><div class="drow"><span>|u| at probe</span><span id="dU">1.000</span></div></div>
-        <div class="home-hint">drag to drive the vortex · click to reverse the probe current</div>
       </section>
       <div class="list" id="list"></div>
       <div class="graph" id="graph">
@@ -385,7 +348,7 @@ button{border:0;background:none}
           <div class="graph-tools"><button id="zoomOut" title="Zoom out">−</button><button id="fitGraph" title="Fit graph">fit</button><button id="zoomIn" title="Zoom in">＋</button></div>
           <svg id="graphSvg" viewBox="0 0 900 560" role="img" aria-label="Relation graph">
             <defs>
-              <marker id="arrowDirect" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="var(--ac)"/></marker>
+              <marker id="arrowDirect" markerWidth="8" markerHeight="8" refX="12" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="var(--ac)"/></marker>
             </defs>
             <g id="graphViewport"><g id="edges"></g><g id="edgeLabels"></g><g id="nodes"></g></g>
           </svg>
@@ -537,21 +500,21 @@ function navigateFromHash(){
 window.addEventListener('hashchange',navigateFromHash);
 document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;if(isMobile())app.classList.remove('mobile-open')});
 
-function renderAll(){renderNav();renderHeader();renderToolbar();renderView();renderLens();homeMHD.setMode(state.lens||'AUTO');}
-function renderNav(){document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===state.page));document.getElementById('crumb').innerHTML='<b>FFFFysics</b> / '+state.page;}
+function renderAll(){renderNav();renderHeader();renderToolbar();renderView();renderLens();}
+function renderNav(){document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===state.page));document.getElementById('crumb').innerHTML='FFFFysics / <b>'+state.page[0].toUpperCase()+state.page.slice(1)+'</b>';}
 function renderHeader(){
   const title=document.getElementById('pageTitle'),desc=document.getElementById('pageDesc'),meta=document.getElementById('pageMeta'),listLabel=document.getElementById('listLabel');
   document.querySelector('.main').classList.toggle('home-view',state.page==='home');
   if(state.page==='home'){
-    title.textContent='FFFFysics';desc.textContent='Potential flow past a current-carrying cylinder, solved in closed form.';meta.innerHTML='';listLabel.textContent='home';
+    title.textContent='FFFFysics';desc.textContent='Potential flow past a current-carrying cylinder, solved in closed form.';meta.innerHTML='';listLabel.textContent='Index';
   }else if(state.page==='research'){
-    title.textContent='FFFFysics';desc.textContent='Physical systems investigated through computation, experiment, and theory — and the notes that reconstruct them.';
-    meta.innerHTML='<span><b>'+RESEARCH_DATA.length+'</b> entries</span><span><b>4</b> lenses</span><span>MIT</span>';listLabel.textContent='file tree';
+    title.textContent='Research';desc.textContent='Physical systems investigated through computation, experiment, and theory — and the notes that reconstruct them.';
+    meta.innerHTML='<span><b>'+RESEARCH_DATA.length+'</b> entries</span><span><b>4</b> lenses</span><span>MIT</span>';listLabel.textContent='Index';
   }else if(state.page==='knowledge'){
     title.textContent='Knowledge';desc.textContent='Atomic notes, derivations, known analogies, and unverified intuitions kept at distinct epistemic levels.';
-    const counts=countVisibleRelations(false);meta.innerHTML='<span><b>'+db.notes.length+'</b> notes</span><span><b>'+db.relations.length+'</b> relations</span><span><b>'+counts.hypothesis+'</b> active hypotheses</span><span>local-first JSON</span>';listLabel.textContent='note index';
+    const counts=countVisibleRelations(false);meta.innerHTML='<span><b>'+db.notes.length+'</b> notes</span><span><b>'+db.relations.length+'</b> relations</span><span><b>'+counts.hypothesis+'</b> active hypotheses</span><span>local-first JSON</span>';listLabel.textContent='Index';
   }else{
-    title.textContent=state.page[0].toUpperCase()+state.page.slice(1);desc.textContent='Section scaffold retained for the portfolio. Content can be connected to the same archive model later.';meta.innerHTML='<span><b>0</b> published entries</span><span>scaffold</span>';listLabel.textContent='file tree';
+    title.textContent=state.page[0].toUpperCase()+state.page.slice(1);desc.textContent='Section scaffold retained for the portfolio. Content can be connected to the same archive model later.';meta.innerHTML='<span><b>0</b> published entries</span><span>scaffold</span>';listLabel.textContent='Index';
   }
 }
 function renderToolbar(){
@@ -559,6 +522,7 @@ function renderToolbar(){
   const graphPage=state.page==='research'||state.page==='knowledge';
   document.getElementById('searchWrap').classList.toggle('show',knowledge);
   ['addNoteBtn','addRelationBtn','exportBtn','importBtn','publishBtn'].forEach(id=>document.getElementById(id).classList.toggle('show',knowledge));
+  document.getElementById('lensPanel').classList.toggle('hidden',!graphPage);
   document.getElementById('viewToggle').classList.toggle('hidden',!graphPage);
   document.getElementById('subbar').classList.toggle('show',knowledge&&state.view==='graph');
   document.querySelectorAll('.tg').forEach(b=>b.classList.toggle('act',b.dataset.view===state.view));
@@ -582,7 +546,7 @@ function renderResearch(){
   listEl.innerHTML='';
   RESEARCH_DATA.forEach(d=>{
     const row=document.createElement('div');row.className='row';row.dataset.lens=d.lens.join(' ');
-    row.innerHTML='<span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="node"></span><span class="yr">'+esc(d.y)+'</span><div><div class="ttl">'+esc(d.t)+'</div><div class="sub">'+esc(d.lens.join(' · '))+'</div></div><div class="rt"><span>'+esc(d.lang)+'</span><span>'+esc(d.st)+'</span><span class="arr">↗</span></div>';
+    row.innerHTML='<span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="yr">'+esc(d.y)+'</span><div><div class="ttl">'+esc(d.t)+'</div><div class="sub">'+esc(d.lens.map(x=>x[0]+x.slice(1).toLowerCase()).join(', '))+'</div></div><div class="rt"><span>'+esc(d.lang)+'</span><span>'+esc(d.st)+'</span><span class="arr">↗</span></div>';
     row.onclick=()=>showToast('Project page hook: '+d.t);listEl.appendChild(row);
   });
   applyLensDim();
@@ -603,7 +567,7 @@ function renderAbout(){
         '<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>'+
       '</div>'+
       '<div class="brand-src">source: '+srcLabel+'</div>'+
-      '<div class="brand-hint">The public files are <code>'+LOGO.lockupCandidates[0]+'</code> (full lockup) and <code>'+LOGO.markCandidates[0]+'</code> (square rail mark / favicon). A locally uploaded preview overrides the rail mark only in this browser.</div>'+
+      '<div class="brand-hint">The public files are <code>'+LOGO.lockupCandidates[0]+'</code> (full lockup) and <code>'+LOGO.markCandidates[0]+'</code> (favicon). A locally uploaded preview overrides the rail mark only in this browser.</div>'+
     '</div>';
   const fileInput=document.getElementById('logoFile');
   document.getElementById('logoUploadBtn').onclick=()=>fileInput.click();
@@ -648,7 +612,6 @@ function applyLensDim(){
 }
 function updateLens(){
   renderLens();
-  homeMHD.setMode(state.lens||'AUTO');
   if(state.view==='graph'){
     if(state.page==='knowledge')renderKnowledgeGraph();
     else if(state.page==='research')renderResearchGraph();
@@ -662,7 +625,7 @@ function renderKnowledge(){
   notes.sort((a,b)=>b.updated.localeCompare(a.updated)||a.title.localeCompare(b.title)).forEach(n=>{
     const relCount=db.relations.filter(r=>r.source===n.id||r.target===n.id).length;
     const row=document.createElement('div');row.className='row';row.dataset.lens=(n.lenses||[]).join(' ');
-    row.innerHTML='<span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="node"></span><span class="yr">'+esc(n.year||'—')+'</span><div><div class="ttl">'+esc(n.title)+'</div><div class="sub">'+esc([n.kind,...n.tags.slice(0,3)].join(' · '))+'</div></div><div class="rt"><span>'+relCount+' links</span><span>'+esc(n.updated)+'</span><span class="arr">↗</span></div>';
+    row.innerHTML='<span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="yr">'+esc(n.year||'—')+'</span><div><div class="ttl">'+esc(n.title)+'</div><div class="sub">'+esc([n.kind,...n.tags.slice(0,3)].join(', '))+'</div></div><div class="rt"><span>'+relCount+(relCount===1?' link':' links')+'</span><span>'+esc(n.updated)+'</span><span class="arr">↗</span></div>';
     row.onclick=()=>openInspector('note',n.id);listEl.appendChild(row);
   });
   applyLensDim();
@@ -675,7 +638,7 @@ function renderResearchGraph(){
   RESEARCH_EDGES.filter(e=>ids.has(e[0])&&ids.has(e[1])).forEach(([aId,bId])=>{
     const a=RESEARCH_DATA.find(d=>d.id===aId),b=RESEARCH_DATA.find(d=>d.id===bId);const ln=svg('line',{x1:a.x*1.8,y1:a.gy*1.7,x2:b.x*1.8,y2:b.gy*1.7,stroke:'rgba(17,17,17,.18)','stroke-width':1});edgesG.appendChild(ln);
   });
-  data.forEach(d=>{const x=d.x*1.8,y=d.gy*1.7,g=svg('g',{class:'gnode'}),c=svg('circle',{cx:x,cy:y,r:6,fill:'#fff',stroke:'rgba(17,17,17,.45)','stroke-width':1.2}),t=svg('text',{x:x+11,y:y+3,class:'glabel'});t.textContent=d.t;g.append(c,t);g.onclick=()=>showToast('Project page hook: '+d.t);nodesG.appendChild(g)});
+  data.forEach(d=>{const x=d.x*1.8,y=d.gy*1.7,g=svg('g',{class:'gnode'}),c=svg('circle',{cx:x,cy:y,r:6}),t=nodeLabel(x,y,d.t);g.append(c,t);g.onclick=()=>showToast('Project page hook: '+d.t);nodesG.appendChild(g)});
 }
 function renderKnowledgeGraph(){
   clearGraph();applyTransform();const notes=filteredNotes();const rels=visibleRelations(notes);const ids=new Set(notes.map(n=>n.id));
@@ -688,14 +651,20 @@ function renderKnowledgeGraph(){
   });
   notes.forEach(n=>{
     const g=svg('g',{class:'gnode'+(state.selectedKind==='note'&&state.selected===n.id?' selected':''),'data-id':n.id});
-    const c=svg('circle',{cx:n.x,cy:n.y,r:6.5,fill:'#fff',stroke:'rgba(17,17,17,.5)','stroke-width':1.2});
-    const t=svg('text',{class:'glabel',x:n.x+11,y:n.y+3});t.textContent=n.title;g.append(c,t);
+    const c=svg('circle',{cx:n.x,cy:n.y,r:6});
+    const t=nodeLabel(n.x,n.y,n.title);g.append(c,t);
     g.addEventListener('pointerdown',e=>startNodeDrag(e,n));g.addEventListener('click',e=>{if(drag&&drag.moved)return;e.stopPropagation();openInspector('note',n.id)});nodesG.appendChild(g);
   });
   graphSvg.onclick=()=>{state.selected=null;state.selectedKind=null;renderKnowledgeGraph()};
   if(notes.length&&!notes.every(n=>Number.isFinite(n.x)&&Number.isFinite(n.y)))autoLayout(notes);
 }
 function svg(name,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;}
+// label centred under its node, wrapped to two lines
+function nodeLabel(x,y,title){
+  const t=svg('text',{class:'glabel',x,y:y+21,'text-anchor':'middle'}),words=title.split(' '),lines=[''];
+  words.forEach(word=>{const i=lines.length-1;if(lines[i]&&(lines[i]+' '+word).length>19&&lines.length<2)lines.push(word);else lines[i]=(lines[i]+' '+word).trim()});
+  lines.forEach((l,i)=>{const s=svg('tspan',{x,dy:i?14:0});s.textContent=l;t.appendChild(s)});return t;
+}
 function autoLayout(notes){const cx=450,cy=280,r=Math.min(210,80+notes.length*8);notes.forEach((n,i)=>{if(!Number.isFinite(n.x)||!Number.isFinite(n.y)){const a=2*Math.PI*i/notes.length;n.x=cx+r*Math.cos(a);n.y=cy+r*Math.sin(a)}});saveDB();renderKnowledgeGraph();}
 function clientToGraph(e){const rect=graphSvg.getBoundingClientRect();const vb=graphSvg.viewBox.baseVal;const rawX=vb.x+(e.clientX-rect.left)*vb.width/rect.width,rawY=vb.y+(e.clientY-rect.top)*vb.height/rect.height;return{x:(rawX-state.panX)/state.zoom,y:(rawY-state.panY)/state.zoom};}
 function startNodeDrag(e,n){if(e.button!==0)return;e.stopPropagation();const p=clientToGraph(e);drag={id:n.id,dx:n.x-p.x,dy:n.y-p.y,moved:false};graphSvg.setPointerCapture(e.pointerId)}
@@ -950,316 +919,246 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.
 
 
 /* ===================================================================
-   Interactive 2-D field hero — closed-form throughout
+   Home figure: one closed-form layer at a time
 
-   Flow      uniform stream + doublet = potential flow past a circular
-             cylinder, plus a free vortex at the probe carried by its
-             Milne-Thomson circle-theorem images, so r = a stays an
-             exact streamline. Streamlines are contours of psi.
-   Field     two parallel line currents (the cylinder is the conductor,
-             the probe a thin wire) with the uniform-current-density
-             interior solution, so nothing diverges on an axis.
-             Field lines are contours of the flux function psi_B.
-   Force     Ampere's force per unit length between the two currents,
-             F = I2 |B1| with |B1| = I1/d.
+   A cylinder of radius a carries a current and sits in a uniform stream.
+   The probe (pointer) is a second wire and a free vortex.
 
-   Lengths are in units of the cylinder radius a, speeds in the free
-   stream U, and mu0/2pi = 1. Every number in the readout comes from
-   the same functions that draw the picture.
+   Flow    contours of psi: stream + doublet + vortex with its
+           Milne-Thomson images, so r = a stays an exact streamline
+   Flux    contours of psi_B, the flux function of two line currents
+           with uniform-density cores
+   Field   B = grad(psi_B) x z on a lattice
+   Force   Ampere's force between the two wires, F ~ I1 I2 / d
+
+   Contours are evenly spaced in psi, so line density is speed (Flow) or
+   field strength (Flux). Units: a, U, and B0 = B on the cylinder surface.
    =================================================================== */
 const homeMHD=(()=>{
-  const stage=document.getElementById('homeStage');
+  const figure=document.getElementById('homeFigure');
   const canvas=document.getElementById('mhdCanvas');
-  const ctx=canvas&&canvas.getContext('2d',{alpha:false});
-  const diagnostic=document.getElementById('homeDiagnostic');
-  const modeButtons=[...document.querySelectorAll('[data-hero-mode]')];
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const captionEl=document.getElementById('figCaption'),valueEl=document.getElementById('figValue');
+  const tabs=[...document.querySelectorAll('[data-hero-mode]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TAU=Math.PI*2;
+  const TAU=Math.PI*2,INK='#111111',CYAN='#0dd9d2',PALE='#c9c9c9';
+  const GAMMA=3.4;        // vortex circulation, in U a
+  const SPEED=78;         // free stream on screen, px/s
 
-  const I1=1;          // cylinder current
-  const I2MAX=1.25;    // probe current at full drag
-  const GMAX=2.6;      // free-vortex circulation at full drag, in units of U*a
+  let active=false,raf=0,w=1,h=1,prev=0,clock=0,mode='FLOW',readAt=-1e9;
+  let cx=0,cy=0,a=60,rc=16,gap=11;
+  let spin=1,sign=1;      // eased and target orientation of the probe
+  let maxDpr=2,slow=0,seen=0;   // canvas resolution, lowered on machines that cannot keep up
+  const probe={x:0,y:0},pointer={x:0,y:0,inside:false};
 
-  let active=false,raf=0,w=1,h=1,dpr=1,prev=0,mode='AUTO',ro=null;
-  let cx=0,cy=0,a=60,rc=12;                       // cylinder axis, radius, probe core
-  let gamma=0,i2=.62,polarity=1,bLo=-6,bHi=-3,readAt=0;
-  const ptr={x:0,y:0,tx:0,ty:0,vx:0,vy:0,lx:0,ly:0,vys:0,speed:0,inside:false};
-
-  const weights={
-    AUTO :{flow:.82,flux:.52,field:.42,force:.78},
-    FLOW :{flow:1,  flux:.12,field:.10,force:.28},
-    FLUX :{flow:.28,flux:1,  field:.30,force:.32},
-    FIELD:{flow:.20,flux:.58,field:1,  force:.38},
-    FORCE:{flow:.26,flux:.24,field:.34,force:1  }
-  };
-
-  /* ---- closed-form fields ---------------------------------------- */
-
-  // ln r with a uniform-density core of radius rc (finite conductor / Rankine vortex)
-  function lam(r2,core){const c2=core*core;return r2<c2?Math.log(core)+(r2-c2)/(2*c2):.5*Math.log(r2);}
-
-  // flow streamfunction: uniform stream + doublet + vortex with circle-theorem images
+  /* ---- closed-form fields ---- */
+  // ln r with a uniform-density core
+  function lnCore(r2,c){const c2=c*c;return r2<c2?Math.log(c)+(r2-c2)/(2*c2):.5*Math.log(r2);}
   function psiFlow(x,y){
     const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy,aa=a*a;
-    let s=dy*(1-aa/(r2<aa?aa:r2));
-    if(gamma!==0){
-      const qx=ptr.x-cx,qy=ptr.y-cy;
-      const q2=Math.max(qx*qx+qy*qy,aa*1.04);
-      const ix=cx+qx*aa/q2,iy=cy+qy*aa/q2;          // inverse point: image vortex -G
-      const ex=x-ptr.x,ey=y-ptr.y,gx=x-ix,gy=y-iy;
-      s-=(gamma*a/TAU)*(lam(ex*ex+ey*ey,rc)-lam(gx*gx+gy*gy,rc)+lam(r2,a));
-    }
-    return s;
+    const qx=probe.x-cx,qy=probe.y-cy,k=aa/(qx*qx+qy*qy);
+    const ex=x-probe.x,ey=y-probe.y,gx=dx-qx*k,gy=dy-qy*k;
+    return dy*(1-aa/Math.max(r2,aa))
+      -spin*GAMMA*a/TAU*(lnCore(ex*ex+ey*ey,rc)-.5*Math.log(gx*gx+gy*gy+1e-6)+.5*Math.log(Math.max(r2,1e-6)));
   }
-  // magnetic flux function of the two line currents
   function psiB(x,y){
-    const dx=x-cx,dy=y-cy,ex=x-ptr.x,ey=y-ptr.y;
-    return -(I1*lam(dx*dx+dy*dy,a)+i2*polarity*lam(ex*ex+ey*ey,rc));
+    const dx=x-cx,dy=y-cy,ex=x-probe.x,ey=y-probe.y;
+    return -lnCore(dx*dx+dy*dy,a)-spin*lnCore(ex*ex+ey*ey,rc);
   }
-  // B = grad(psi_B) x z: I/r outside a conductor, I r/rc^2 inside (Ampere)
-  function bvec(x,y,out){
-    const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy,aa=a*a;
-    const k1=I1/(r2<aa?aa:r2);
-    const ex=x-ptr.x,ey=y-ptr.y,e2=ex*ex+ey*ey,cc=rc*rc;
-    const k2=(i2*polarity)/(e2<cc?cc:e2);
-    out.x=-k1*dy-k2*ey;out.y=k1*dx+k2*ex;out.m=Math.hypot(out.x,out.y);
-    return out;
+  function bvec(x,y,o){
+    const dx=x-cx,dy=y-cy,ex=x-probe.x,ey=y-probe.y;
+    const k1=a/Math.max(dx*dx+dy*dy,a*a),k2=spin*a/Math.max(ex*ex+ey*ey,rc*rc);
+    o.x=-k1*dy-k2*ey;o.y=k1*dx+k2*ex;return o;
   }
-  // u = d(psi)/dy, v = -d(psi)/dx by central difference on the exact streamfunction
-  function speedAt(x,y){
-    const e=1.2;
-    const u=(psiFlow(x,y+e)-psiFlow(x,y-e))/(2*e);
-    const v=-(psiFlow(x+e,y)-psiFlow(x-e,y))/(2*e);
-    return Math.hypot(u,v);
+  function velocity(x,y,o){
+    o.x=(psiFlow(x,y+1)-psiFlow(x,y-1))/2;o.y=(psiFlow(x-1,y)-psiFlow(x+1,y))/2;return o;
+  }
+  // fastest flow on the cylinder surface; 2 U without the vortex
+  function peakSpeed(){
+    let m=0;
+    for(let i=0;i<180;i++){
+      const c=Math.cos(i/180*TAU),s=Math.sin(i/180*TAU),e=.05;
+      m=Math.max(m,Math.abs(psiFlow(cx+(a+e)*c,cy+(a+e)*s)-psiFlow(cx+a*c,cy+a*s))/e);
+    }
+    return m;
   }
 
-  /* ---- marching squares ------------------------------------------ */
-  let buf=null,bufN=0,gnx=0,gny=0,gsp=1;
-  function sampleField(fn,sp){
-    gsp=sp;gnx=Math.ceil(w/sp)+1;gny=Math.ceil(h/sp)+1;
-    const n=gnx*gny;
-    if(!buf||bufN<n){buf=new Float32Array(n);bufN=n;}
-    let lo=Infinity,hi=-Infinity;
-    for(let j=0;j<gny;j++){
-      const y=j*sp,row=j*gnx;
-      for(let i=0;i<gnx;i++){const v=fn(i*sp,y);buf[row+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;}
-    }
-    return{lo,hi};
-  }
-  function strokeContours(levels,rgb,alpha,lw){
-    if(alpha<.015)return;
-    const sp=gsp,nx=gnx,ny=gny,nl=levels.length;
+  /* ---- contours at every multiple of step (marching squares) ---- */
+  let buf=new Float32Array(0);
+  function contours(fn,step,color,width){
+    const s=4,nx=Math.ceil(w/s)+1,ny=Math.ceil(h/s)+1;
+    if(buf.length<nx*ny)buf=new Float32Array(nx*ny);
+    for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++)buf[k++]=fn(i*s,j*s)/step;
     ctx.beginPath();
-    for(let j=0;j<ny-1;j++){
-      const row=j*nx,y0=j*sp,y1=y0+sp;
-      for(let i=0;i<nx-1;i++){
-        const k=row+i;
-        const va=buf[k],vb=buf[k+1],vc=buf[k+nx+1],vd=buf[k+nx];
-        let lo=va,hi=va;
-        if(vb<lo)lo=vb;else if(vb>hi)hi=vb;
-        if(vc<lo)lo=vc;else if(vc>hi)hi=vc;
-        if(vd<lo)lo=vd;else if(vd>hi)hi=vd;
-        if(lo===hi)continue;
-        const x0=i*sp,x1=x0+sp;
-        for(let t=0;t<nl;t++){
-          const L=levels[t];
-          if(L<lo||L>hi)continue;
-          const m=(va>L?1:0)|(vb>L?2:0)|(vc>L?4:0)|(vd>L?8:0);
-          if(m===0||m===15)continue;
-          const e0=x0+sp*(L-va)/(vb-va||1e-9);      // top    a-b
-          const e1=y0+sp*(L-vb)/(vc-vb||1e-9);      // right  b-c
-          const e2=x0+sp*(L-vd)/(vc-vd||1e-9);      // bottom d-c
-          const e3=y0+sp*(L-va)/(vd-va||1e-9);      // left   a-d
-          switch(m){
-            case 1: case 14: ctx.moveTo(x0,e3);ctx.lineTo(e0,y0);break;
-            case 2: case 13: ctx.moveTo(e0,y0);ctx.lineTo(x1,e1);break;
-            case 3: case 12: ctx.moveTo(x0,e3);ctx.lineTo(x1,e1);break;
-            case 4: case 11: ctx.moveTo(x1,e1);ctx.lineTo(e2,y1);break;
-            case 6: case 9:  ctx.moveTo(e0,y0);ctx.lineTo(e2,y1);break;
-            case 7: case 8:  ctx.moveTo(x0,e3);ctx.lineTo(e2,y1);break;
-            case 5:  ctx.moveTo(x0,e3);ctx.lineTo(e0,y0);ctx.moveTo(x1,e1);ctx.lineTo(e2,y1);break;
-            case 10: ctx.moveTo(e0,y0);ctx.lineTo(x1,e1);ctx.moveTo(x0,e3);ctx.lineTo(e2,y1);break;
-          }
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+      const k=j*nx+i,A=buf[k],B=buf[k+1],C=buf[k+nx+1],D=buf[k+nx];
+      const hi=Math.floor(Math.max(A,B,C,D));
+      for(let L=Math.ceil(Math.min(A,B,C,D));L<=hi;L++){
+        const m=(A>L?1:0)|(B>L?2:0)|(C>L?4:0)|(D>L?8:0);
+        if(m===0||m===15)continue;
+        const x=i*s,y=j*s;
+        const tx=x+s*(L-A)/(B-A),ry=y+s*(L-B)/(C-B),bx=x+s*(L-D)/(C-D),ly=y+s*(L-A)/(D-A);
+        switch(m){
+          case 1:case 14:ctx.moveTo(x,ly);ctx.lineTo(tx,y);break;
+          case 2:case 13:ctx.moveTo(tx,y);ctx.lineTo(x+s,ry);break;
+          case 3:case 12:ctx.moveTo(x,ly);ctx.lineTo(x+s,ry);break;
+          case 4:case 11:ctx.moveTo(x+s,ry);ctx.lineTo(bx,y+s);break;
+          case 6:case 9:ctx.moveTo(tx,y);ctx.lineTo(bx,y+s);break;
+          case 7:case 8:ctx.moveTo(x,ly);ctx.lineTo(bx,y+s);break;
+          case 5:ctx.moveTo(x,ly);ctx.lineTo(tx,y);ctx.moveTo(x+s,ry);ctx.lineTo(bx,y+s);break;
+          case 10:ctx.moveTo(tx,y);ctx.lineTo(x+s,ry);ctx.moveTo(x,ly);ctx.lineTo(bx,y+s);break;
         }
       }
     }
-    ctx.strokeStyle='rgba('+rgb+','+alpha+')';ctx.lineWidth=lw;ctx.stroke();
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }
 
-  /* ---- layers ----------------------------------------------------- */
-  const flowLevels=[],bLevels=[];
-  function drawFlow(alpha){
-    const d=h/13;flowLevels.length=0;
-    for(let k=-9;k<=9;k++)flowLevels.push(k*d);
-    sampleField(psiFlow,15);
-    strokeContours(flowLevels,'17,17,17',alpha,.72);
+  /* ---- tracers: cyan strokes carried along the streamlines ---- */
+  let tracers=[];const vel={x:0,y:0};
+  function seed(t,anywhere){
+    t.x=anywhere?Math.random()*w:-20;t.y=Math.random()*h;t.age=0;t.life=9+Math.random()*9;t.path=[];return t;
   }
-  function drawFluxLines(alpha){
-    const r=sampleField(psiB,15);
-    const s=1-Math.exp(-1/6);
-    bLo+=(r.lo-bLo)*s;bHi+=(r.hi-bHi)*s;
-    const n=13,step=(bHi-bLo)/(n+1);bLevels.length=0;
-    for(let k=1;k<=n;k++)bLevels.push(bLo+k*step);
-    strokeContours(bLevels,'13,217,210',alpha,.7);
+  function advect(dt){
+    for(const t of tracers){
+      velocity(t.x,t.y,vel);
+      const mx=t.x+vel.x*SPEED*dt/2,my=t.y+vel.y*SPEED*dt/2;velocity(mx,my,vel);
+      t.x+=vel.x*SPEED*dt;t.y+=vel.y*SPEED*dt;t.age+=dt;
+      t.path.push(t.x,t.y);if(t.path.length>76)t.path.splice(0,2);
+      const dx=t.x-cx,dy=t.y-cy;
+      if(t.x>w+80||t.y<-60||t.y>h+60||t.age>t.life||dx*dx+dy*dy<a*a)seed(t,false);
+    }
   }
-  const bv={x:0,y:0,m:0};
-  function drawFieldArrows(alpha){
-    if(alpha<.03)return;
-    const sp=Math.max(34,Math.min(54,Math.min(w,h)/15));
-    const bref=I1/(a*1.15),aa=a*a;
+  function drawTracers(){
     ctx.beginPath();
-    for(let gx=sp*.5;gx<w;gx+=sp){
-      for(let gy=sp*.5;gy<h;gy+=sp){
-        const dx=gx-cx,dy=gy-cy;
-        if(dx*dx+dy*dy<aa)continue;                // inside the conductor
-        bvec(gx,gy,bv);
-        const L=sp*.56*Math.min(1,bv.m/bref);
-        if(L<3)continue;
-        const ux=bv.x/bv.m,uy=bv.y/bv.m;
-        const hx=gx-ux*L*.5,hy=gy-uy*L*.5,ex=gx+ux*L*.5,ey=gy+uy*L*.5;
-        ctx.moveTo(hx,hy);ctx.lineTo(ex,ey);
-        const bl=Math.min(4.2,L*.42),bw=bl*.55;
-        ctx.moveTo(ex,ey);ctx.lineTo(ex-ux*bl-uy*bw,ey-uy*bl+ux*bw);
-        ctx.moveTo(ex,ey);ctx.lineTo(ex-ux*bl+uy*bw,ey-uy*bl-ux*bw);
-      }
+    for(const t of tracers){const p=t.path;if(p.length<4)continue;ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);}
+    ctx.strokeStyle=CYAN;ctx.lineWidth=2.6;ctx.stroke();
+  }
+
+  /* ---- marks ---- */
+  function disc(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill();}
+  function head(x,y,ux,uy,len,half){
+    ctx.moveTo(x,y);ctx.lineTo(x-ux*len-uy*half,y-uy*len+ux*half);
+    ctx.lineTo(x-ux*len*.78,y-uy*len*.78);ctx.lineTo(x-ux*len+uy*half,y-uy*len-ux*half);ctx.closePath();
+  }
+  // a dot is current out of the page, a cross is current into it
+  function wire(x,y,r,s){
+    disc(x,y,r+3,'#fff');disc(x,y,r,INK);
+    if(s>=0)disc(x,y,Math.max(4,r*.075),CYAN);
+    else{const d=r*.34;ctx.beginPath();ctx.moveTo(x-d,y-d);ctx.lineTo(x+d,y+d);ctx.moveTo(x+d,y-d);ctx.lineTo(x-d,y+d);ctx.strokeStyle=CYAN;ctx.lineWidth=2.4;ctx.stroke();}
+  }
+  function drawField(){
+    const s=w<640?24:28,o={x:0,y:0};
+    ctx.beginPath();
+    const heads=[];
+    for(let y=(h%s)/2;y<h+s;y+=s)for(let x=(w%s)/2;x<w+s;x+=s){
+      if(Math.hypot(x-cx,y-cy)<a+10||Math.hypot(x-probe.x,y-probe.y)<rc+10)continue;
+      bvec(x,y,o);const m=Math.hypot(o.x,o.y);if(m<.02)continue;
+      const ux=o.x/m,uy=o.y/m,L=s*(.28+.56*Math.min(1,Math.sqrt(m)));
+      ctx.moveTo(x-ux*L/2,y-uy*L/2);ctx.lineTo(x+ux*(L/2-3),y+uy*(L/2-3));
+      heads.push(x+ux*L/2,y+uy*L/2,ux,uy);
     }
-    ctx.strokeStyle='rgba(13,217,210,'+alpha+')';ctx.lineWidth=.85;ctx.stroke();
+    ctx.strokeStyle=CYAN;ctx.lineWidth=1.5;ctx.stroke();
+    ctx.beginPath();for(let i=0;i<heads.length;i+=4)head(heads[i],heads[i+1],heads[i+2],heads[i+3],6.5,2.8);
+    ctx.fillStyle=CYAN;ctx.fill();
   }
-  function currentMark(x,y,r,into,alpha){
-    ctx.beginPath();ctx.arc(x,y,r,0,TAU);
-    ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill();
-    ctx.strokeStyle='rgba(17,17,17,'+alpha+')';ctx.lineWidth=1.1;ctx.stroke();
-    if(into){                                       // current into the page
-      const d=r*.62;ctx.beginPath();
-      ctx.moveTo(x-d,y-d);ctx.lineTo(x+d,y+d);ctx.moveTo(x+d,y-d);ctx.lineTo(x-d,y+d);
-      ctx.strokeStyle='rgba(17,17,17,'+alpha+')';ctx.lineWidth=1;ctx.stroke();
-    }else{                                          // current out of the page
-      ctx.beginPath();ctx.arc(x,y,Math.max(1.5,r*.26),0,TAU);
-      ctx.fillStyle='rgba(13,217,210,.95)';ctx.fill();
-    }
+  function forceArrow(x,y,r,ux,uy,len){
+    const x0=x+ux*(r+3),y0=y+uy*(r+3),x1=x0+ux*len,y1=y0+uy*len;
+    for(const [c,lw] of [['#fff',11],[INK,4]]){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-ux*14,y1-uy*14);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.stroke();}
+    ctx.beginPath();head(x1+ux*8,y1+uy*8,ux,uy,28,11);ctx.fillStyle=CYAN;ctx.fill();
   }
-  function drawBodies(alpha){
-    ctx.beginPath();ctx.arc(cx,cy,a,0,TAU);
-    ctx.fillStyle='rgba(255,255,255,.90)';ctx.fill();
-    ctx.strokeStyle='rgba(17,17,17,'+(.30+alpha*.34)+')';ctx.lineWidth=1.15;ctx.stroke();
-    currentMark(cx,cy,7.4,false,.82);
-    currentMark(ptr.x,ptr.y,rc*.58,polarity<0,.72);
-  }
-  function forceOnCylinder(){
-    const dx=ptr.x-cx,dy=ptr.y-cy,d=Math.max(a*1.05,Math.hypot(dx,dy));
-    const b1=I1/(d/a);                              // |B1| at the probe, lengths in a
-    const f=i2*polarity*b1;                         // Ampere force per unit length
-    return{fx:dx/d,fy:dy/d,d:d/a,b1,f};
-  }
-  function drawForce(alpha,F){
-    if(alpha<.05)return;
-    const s=F.f<0?-1:1,mag=Math.min(1,Math.abs(F.f)/1.5);
-    const L=Math.min(w,h)*(.07+.20*mag);
-    const ex=cx+F.fx*L*s,ey=cy+F.fy*L*s;
-    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);
-    ctx.strokeStyle='rgba(17,17,17,'+(alpha*.95)+')';ctx.lineWidth=1.7;ctx.stroke();
-    const ux=F.fx*s,uy=F.fy*s,nx=-uy,ny=ux;
-    ctx.beginPath();ctx.moveTo(ex,ey);
-    ctx.lineTo(ex-ux*14+nx*7,ey-uy*14+ny*7);
-    ctx.lineTo(ex-ux*14-nx*7,ey-uy*14-ny*7);
-    ctx.closePath();ctx.fillStyle='rgba(13,217,210,'+Math.min(1,alpha*1.2)+')';ctx.fill();
+  function drawForce(){
+    const dx=probe.x-cx,dy=probe.y-cy,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,f=spin*a/d;
+    // parallel currents attract: the arrows share the gap without crossing
+    const room=(d-a-rc)/2-16,len=Math.abs(f)*a*2.1;
+    const L=f>0?Math.min(len,Math.max(0,room)):len,s=f>0?1:-1;
+    if(L<14)return;
+    forceArrow(cx,cy,a,s*ux,s*uy,L);forceArrow(probe.x,probe.y,rc,-s*ux,-s*uy,L);
   }
 
-  /* ---- readout ----------------------------------------------------- */
-  const out={};
-  function bindReadout(){
-    ['dLens','dGamma','dI2','dB1','dF','dU'].forEach(id=>{out[id]=document.getElementById(id)});
-  }
-  function updateReadout(F){
-    if(!out.dLens)return;
-    out.dLens.textContent=mode;
-    out.dGamma.textContent=(gamma>=0?'+':'')+gamma.toFixed(2);
-    out.dI2.textContent=(i2*polarity>=0?'+':'')+(i2*polarity).toFixed(2);
-    out.dB1.textContent=F.b1.toFixed(3);
-    out.dF.textContent=(F.f>=0?'+':'')+F.f.toFixed(3);
-    out.dU.textContent=speedAt(ptr.x,ptr.y).toFixed(3);
+  /* ---- caption ---- */
+  function caption(){
+    const d=Math.hypot(probe.x-cx,probe.y-cy)/a,same=sign>0;
+    const c={
+      FLOW:['Streamlines past a cylinder. Where they crowd, the flow is faster. The small disc is a vortex; click to reverse it.','Peak speed on the cylinder',peakSpeed().toFixed(2)+' U'],
+      FLUX:['Field lines of two '+(same?'parallel':'opposite')+' currents, one line per equal step of flux.','Wire separation',d.toFixed(2)+' a'],
+      FIELD:['Direction and strength of B around two '+(same?'parallel':'opposite')+' currents.','Cylinder’s field at the wire',(1/d).toFixed(2)+' B₀'],
+      FORCE:[same?'Parallel currents attract, equally and oppositely.':'Opposite currents repel, equally and oppositely.','Force per length',(1/d).toFixed(2)+' I₂B₀']
+    }[mode];
+    captionEl.textContent=c[0];valueEl.innerHTML=c[1]+' <b>'+c[2]+'</b>';
   }
 
-  /* ---- frame -------------------------------------------------------- */
-  function draw(t){
-    if(!ctx)return;
-    const dt=Math.min(64,Math.max(1,t-(prev||t-16)));prev=t;
-    const ease=x=>1-Math.exp(-dt/x);
-
-    ptr.x+=(ptr.tx-ptr.x)*(reduced?1:ease(90));
-    ptr.y+=(ptr.ty-ptr.y)*(reduced?1:ease(90));
-    const decay=Math.exp(-dt/110);ptr.vx*=decay;ptr.vy*=decay;
-    ptr.speed+=(Math.hypot(ptr.vx,ptr.vy)-ptr.speed)*ease(110);
-    ptr.vys+=(ptr.vy-ptr.vys)*ease(130);
-    const drive=Math.max(-1,Math.min(1,-ptr.vys/7));
-    gamma+=((ptr.inside?GMAX*drive:0)-gamma)*ease(190);
-    i2+=((ptr.inside?I2MAX*(.55+.45*Math.min(1,ptr.speed/8)):I2MAX*.5)-i2)*ease(190);
-
-    cx=w*.655;cy=h*.46;
-    a=Math.max(46,Math.min(134,Math.min(w,h)*.115));
-    rc=a*.20;
-
+  /* ---- frame ---- */
+  function target(){
+    if(pointer.inside)return[pointer.x,pointer.y];
+    const t=clock*.22;      // idle: a slow drift so the figure is never frozen
+    return[cx+a*(2.35+.35*Math.cos(t)),cy-a*(1.05+.5*Math.sin(t*1.3))];
+  }
+  function place(k){
+    let [tx,ty]=target();
+    let dx=tx-cx,dy=ty-cy,d=Math.hypot(dx,dy);const min=a+rc+14;
+    if(d<1){dx=0;dy=-1;d=1}
+    if(d<min){tx=cx+dx/d*min;ty=cy+dy/d*min}
+    probe.x+=(tx-probe.x)*k;probe.y+=(ty-probe.y)*k;
+    dx=probe.x-cx;dy=probe.y-cy;d=Math.hypot(dx,dy)||1;      // easing across the cylinder
+    if(d<min){probe.x=cx+dx/d*min;probe.y=cy+dy/d*min}
+  }
+  function draw(t,still){
+    const dt=still?0:Math.min(.05,(t-(prev||t))/1000);prev=t;clock+=dt;
+    place(still?1:1-Math.exp(-dt/.09));
+    spin+=(sign-spin)*(still?1:1-Math.exp(-dt/.16));
     ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
-    const wt=weights[mode]||weights.AUTO;
-    drawFieldArrows(.05+wt.field*.42);
-    drawFluxLines(.06+wt.flux*.46);
-    drawFlow(.10+wt.flow*.26);
-    const F=forceOnCylinder();
-    drawBodies(wt.force);
-    drawForce(.30+wt.force*.62,F);
-    if(t-readAt>110){readAt=t;updateReadout(F)}
+    if(mode==='FLOW'){
+      contours(psiFlow,gap,INK,.9);
+      if(!reduced){advect(dt);drawTracers()}
+    }else if(mode==='FLUX')contours(psiB,.11,INK,.95);
+    else if(mode==='FIELD')drawField();
+    else{contours(psiB,.16,PALE,.9);drawForce()}
+    wire(cx,cy,a,1);wire(probe.x,probe.y,rc,spin);
+    if(still||t-readAt>120){readAt=t;caption()}
   }
-  function loop(t){raf=0;if(!active)return;draw(t);raf=requestAnimationFrame(loop)}
+  // most of 30 frames slower than 40 fps: drop the canvas resolution one step
+  function pace(gap){
+    if(gap<=0||gap>250)return;
+    seen++;if(gap>25)slow++;
+    if(seen<30)return;
+    const dpr=Math.min(devicePixelRatio||1,maxDpr);
+    if(slow>20&&dpr>1){maxDpr=Math.max(1,dpr-.5);scale()}
+    seen=slow=0;
+  }
+  function loop(t){raf=0;if(!active)return;if(prev)pace(t-prev);draw(t);raf=requestAnimationFrame(loop)}
+  const still=()=>{if(active&&reduced)draw(performance.now(),true)};
 
-  /* ---- lifecycle ---------------------------------------------------- */
-  function resize(){
-    if(!stage||!ctx)return;
-    const r=stage.getBoundingClientRect();
-    w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,2);
+  function scale(){
+    const dpr=Math.min(devicePixelRatio||1,maxDpr);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-    canvas.style.width=w+'px';canvas.style.height=h+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.lineCap='round';ctx.lineJoin='round';
-    if(!ptr.inside){ptr.x=ptr.tx=w*.80;ptr.y=ptr.ty=h*.26}
-    prev=0;draw(performance.now());
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineJoin='round';
+  }
+  function resize(){
+    const r=figure.getBoundingClientRect();if(!active||r.width<2||r.height<2)return;
+    w=r.width;h=r.height;scale();
+    a=Math.max(44,Math.min(w*.115,h*.21));rc=a*.24;gap=w<640?9:11;
+    cx=w*(w<640?.4:.5);cy=h*.54;
+    [probe.x,probe.y]=target();
+    tracers=Array.from({length:Math.round(Math.min(26,w*h/26000))},()=>seed({},true));
+    prev=0;draw(performance.now(),true);
   }
   function setActive(v){
-    active=!!v;
-    if(active){resize();if(!raf&&!reduced)raf=requestAnimationFrame(loop)}
+    if(v===active)return;
+    active=v;
+    if(active){resize();if(!reduced)raf=requestAnimationFrame(loop)}
     else if(raf){cancelAnimationFrame(raf);raf=0}
   }
   function setMode(next){
-    mode=weights[next]?next:'AUTO';
-    modeButtons.forEach(b=>b.classList.toggle('act',b.dataset.heroMode===mode));
-    if(!active||reduced)draw(performance.now());
+    mode=next;tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.heroMode===mode));
+    readAt=-1e9;caption();still();
   }
-  if(stage){
-    modeButtons.forEach(b=>b.addEventListener('click',e=>{
-      const next=e.currentTarget.dataset.heroMode;
-      state.lens=next==='AUTO'?null:next;
-      setMode(next);renderLens();
-    }));
-    stage.addEventListener('pointermove',e=>{
-      const r=stage.getBoundingClientRect();
-      const nx=e.clientX-r.left,ny=e.clientY-r.top;
-      ptr.vx=nx-ptr.lx;ptr.vy=ny-ptr.ly;ptr.lx=nx;ptr.ly=ny;
-      ptr.tx=nx;ptr.ty=ny;ptr.inside=true;
-      if(reduced)draw(performance.now());
-    });
-    stage.addEventListener('pointerleave',()=>{
-      ptr.inside=false;ptr.tx=w*.80;ptr.ty=h*.26;
-      if(reduced)draw(performance.now());
-    });
-    // antiparallel currents repel: flip the probe current to reverse the force
-    stage.addEventListener('pointerdown',e=>{
-      if(e.target.closest('a,button'))return;              // the lens buttons sit inside the stage
-      polarity=-polarity;if(reduced)draw(performance.now());
-    });
-    bindReadout();
-    if('ResizeObserver'in window){ro=new ResizeObserver(resize);ro.observe(stage)}
-    else window.addEventListener('resize',resize);
-  }
-  return{setActive,setMode,resize};
+  function track(e){const r=figure.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.inside=true;still()}
+  tabs.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.heroMode)));
+  figure.addEventListener('pointermove',track);
+  figure.addEventListener('pointerleave',()=>{pointer.inside=false;still()});
+  figure.addEventListener('click',e=>{track(e);sign=-sign;still()});
+  new ResizeObserver(resize).observe(figure);
+  return{setActive,setMode};
 })();
 
 /* ===================================================================
@@ -1273,13 +1172,12 @@ const LOGO={
 };
 let logoFileLoaded=false;       // committed lockup resolved (for About)
 let resolvedLockupPath='';      // committed lockup path
-let resolvedMarkPath='';        // committed square mark path (for rail)
 function getStoredLogo(){try{return localStorage.getItem('ffp-logo')}catch(e){return null}}
 
-/* rail mark: local upload > committed mark.png > inline SVG fallback */
+/* rail mark: local upload > inline SVG. The PNG mark includes the wordmark, unreadable at rail size. */
 const brandSlotEl=document.getElementById('brandSlot');
 const RAIL_SVG=brandSlotEl?brandSlotEl.innerHTML:'';   // captured once, used to restore
-function railLogoSrc(){return getStoredLogo()||resolvedMarkPath||'';}
+function railLogoSrc(){return getStoredLogo()||'';}
 function paintRailLogo(){
   if(!brandSlotEl)return;
   const src=railLogoSrc();
@@ -1304,7 +1202,6 @@ function probeCandidates(list,onResolve){
 }
 function applyLogo(){
   paintRailLogo();   // show stored upload or SVG immediately
-  probeCandidates(LOGO.markCandidates,p=>{resolvedMarkPath=p;paintRailLogo();});
   probeCandidates(LOGO.lockupCandidates,p=>{resolvedLockupPath=p;logoFileLoaded=!!p;if(state.page==='about')renderAbout();});
 }
 async function initialize(){
