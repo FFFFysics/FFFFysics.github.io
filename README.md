@@ -33,8 +33,9 @@ FFFFysics.github.io/
 ├── sample-knowledge.json
 ├── README.md
 ├── journal/
-│   ├── prandtl-boundary-layer.en.html
-│   └── prandtl-boundary-layer.ko.html
+│   ├── <slug>.ko.html
+│   ├── <slug>.en.html
+│   └── zonal-flow.json
 └── assets/
     ├── ffffysics-mark.svg
     └── ffffysics-lockup.png
@@ -50,7 +51,8 @@ hold the reader at the same paragraph. To add an entry, create both files and pu
 and its Korean and English title, summary, topic, and date at the top of the `JOURNAL` list
 in `index.html`. Its address is `https://ffffysics.github.io/#journal/<slug>/ko` or `/en`;
 without a language, the reader's last choice or browser language decides. An element
-with `data-figure="name"` is drawn by the function of that name in `FIGURES`.
+with `data-figure="name"` is drawn by the function of that name in `FIGURES`. The two plasma
+figures read `journal/zonal-flow.json`, which holds precomputed simulation results.
 
 ## Knowledge archive
 
