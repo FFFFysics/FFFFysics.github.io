@@ -206,6 +206,11 @@ button{border:0;background:none}
 .home-intro a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
 .home-intro a:hover{text-decoration-color:var(--ac)}
 /* ---- journal ---- */
+.lang-toggle{display:flex;gap:22px;margin-left:28px;font-size:14px}
+.lang-toggle button{position:relative;color:var(--muted);cursor:pointer;padding:0;transition:color .12s}
+.lang-toggle button::before{content:'';position:absolute;left:50%;top:-8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac);opacity:0;transition:opacity .16s}
+.lang-toggle button::after{content:'';position:absolute;inset:-14px -11px}
+.lang-toggle button:hover,.lang-toggle button[aria-pressed=true]{color:var(--ink)}.lang-toggle button[aria-pressed=true]::before{opacity:1}
 .repo,.desc,.row .ttl,.row .sub{word-break:keep-all}
 a.row{color:inherit;text-decoration:none}
 .row.plain{cursor:default}.row.plain .arr,.row.plain .trail{display:none}
@@ -224,6 +229,7 @@ a.row{color:inherit;text-decoration:none}
 .fig-control{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
 .fig-control input{flex:1 1 220px;max-width:340px;height:28px;accent-color:var(--ink);cursor:pointer}
 .fig-control output{color:var(--ink);min-width:15em}
+.list{position:relative}
 .article .refs{margin-top:4.5em;font-size:14px;line-height:1.75;color:var(--muted)}
 .article .refs h2{font-size:14px;color:var(--muted);margin:0 0 .8em}.article .refs ol{padding-left:1.4em}.article .refs li{margin-bottom:.5em}
 .article .back{display:inline-block;margin-top:2em;font-size:15px}
@@ -301,6 +307,7 @@ a.row{color:inherit;text-decoration:none}
     <div class="toolbar">
       <button class="open-btn" id="openBtn" aria-label="Open sidebar" title="Open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button>
       <span class="crumb" id="crumb"><b>FFFFysics</b> / research</span>
+        <div class="lang-toggle hidden" id="langToggle" role="group" aria-label="Language"><button data-lang="ko" lang="ko" aria-pressed="false">한국어</button><button data-lang="en" aria-pressed="false">English</button></div>
       <div class="toolbar-spacer"></div>
       <div class="search-wrap" id="searchWrap"><label class="sr-only" for="searchInput">Search notes</label><input class="search" id="searchInput" placeholder="Search notes, equations, tags"><button class="search-x" id="searchClear" aria-label="Clear search">×</button></div>
       <button class="action-btn primary" id="addNoteBtn">New note</button>
@@ -445,7 +452,7 @@ const toastEl=document.getElementById('toast');
 
 let hasLocalDB=false;
 let db=loadDB();
-let state={page:'home',view:'list',lens:null,search:'',relationTypes:new Set(['direct','analogy','hypothesis']),selected:null,selectedKind:null,zoom:1,panX:0,panY:0};
+let state={page:'home',entry:null,lang:null,view:'list',lens:null,search:'',relationTypes:new Set(['direct','analogy','hypothesis']),selected:null,selectedKind:null,zoom:1,panX:0,panY:0};
 let drag=null;
 let editing=null;
 
@@ -501,10 +508,10 @@ function navigateFromHash(){
   const parts=h.split('/');if(parts[0]==='writing')parts[0]='journal';   // old address
   const page=['home','research','knowledge','journal','about'].includes(parts[0])?parts[0]:'home';
   state.page=page;state.entry=page==='journal'?JOURNAL.find(e=>e.slug===parts[1])||null:null;
+  if(page==='journal')state.lang=LANGS.includes(parts[2])?parts[2]:state.lang||preferredLang();
   if(!['research','knowledge'].includes(page))state.view='list';
   if(page!=='knowledge')closeInspector(false);
   renderAll();document.querySelector('.main').scrollTop=0;
-  document.title=state.entry?state.entry.title+' | FFFFysics':SITE_TITLE;
   if(page==='knowledge'&&parts[1]&&parts[2]){
     if(parts[1]==='note'&&byId(parts[2]))openInspector('note',parts[2],false);
     if(parts[1]==='relation'&&relById(parts[2]))openInspector('relation',parts[2],false);
@@ -518,6 +525,8 @@ function renderNav(){document.querySelectorAll('[data-page]').forEach(a=>a.class
 function renderHeader(){
   const title=document.getElementById('pageTitle'),desc=document.getElementById('pageDesc'),meta=document.getElementById('pageMeta'),listLabel=document.getElementById('listLabel');
   document.querySelector('.main').classList.toggle('home-view',state.page==='home');
+  const text=state.entry&&state.entry[state.lang];
+  document.title=text?text.title+' | FFFFysics':SITE_TITLE;title.lang=desc.lang=meta.lang=text?state.lang:'en';
   if(state.page==='home'){
     title.textContent='FFFFysics';desc.textContent='Potential flow past a current-carrying cylinder, solved in closed form.';meta.innerHTML='';listLabel.textContent='Index';
   }else if(state.page==='research'){
@@ -527,7 +536,7 @@ function renderHeader(){
     title.textContent='Knowledge';desc.textContent='Atomic notes, derivations, known analogies, and unverified intuitions kept at distinct epistemic levels.';
     const counts=countVisibleRelations(false);meta.innerHTML='<span><b>'+db.notes.length+'</b> notes</span><span><b>'+db.relations.length+'</b> relations</span><span><b>'+counts.hypothesis+'</b> active hypotheses</span><span>local-first JSON</span>';listLabel.textContent='Index';
   }else if(state.entry){
-    title.textContent=state.entry.title;desc.textContent=state.entry.summary;meta.innerHTML='<span>'+state.entry.date+'</span>';
+    title.textContent=text.title;desc.textContent=text.summary;meta.innerHTML='<span>'+text.date+'</span>';
   }else if(state.page==='journal'){
     title.textContent='Journal';desc.textContent='Longer notes on research papers, classic results, and the physics behind them.';meta.innerHTML='';
   }else{
@@ -539,6 +548,8 @@ function renderToolbar(){
   const graphPage=state.page==='research'||state.page==='knowledge';
   document.getElementById('searchWrap').classList.toggle('show',knowledge);
   ['addNoteBtn','addRelationBtn','exportBtn','importBtn','publishBtn'].forEach(id=>document.getElementById(id).classList.toggle('show',knowledge));
+  const langToggle=document.getElementById('langToggle');langToggle.classList.toggle('hidden',state.page!=='journal');
+  langToggle.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===state.lang));
   document.getElementById('lensPanel').classList.toggle('hidden',!graphPage);
   document.getElementById('viewToggle').classList.toggle('hidden',!graphPage);
   document.getElementById('subbar').classList.toggle('show',knowledge&&state.view==='graph');
@@ -570,35 +581,89 @@ function renderResearch(){
 }
 function renderPlaceholder(){if(state.page==='about')renderAbout();else if(state.entry)renderEntry(state.entry);else renderJournal();}
 
-/* Journal: each entry is an HTML fragment in journal/<slug>.html, listed here newest first */
+/* Journal: each entry has one HTML fragment per language, journal/<slug>.<lang>.html,
+   listed here newest first. Both files hold the same sequence of blocks, so switching
+   language can keep the reader at the same paragraph. */
+const LANGS=['ko','en'];
 const JOURNAL=[
-  {slug:'prandtl-boundary-layer',title:'얇은 층 하나가 항력을 만든다',summary:'1904년 Prandtl은 표면에 붙은 얇은 층으로 점성 없는 이론과 실제 흐름 사이의 간극을 메웠다.',topic:'경계층, 유체역학의 역사',year:'2027',date:'2027년 1월'}
+  {slug:'prandtl-boundary-layer',year:'2027',
+   ko:{title:'얇은 층 하나가 항력을 만든다',summary:'1904년 Prandtl은 표면에 붙은 얇은 층으로 점성 없는 이론과 실제 흐름 사이의 간극을 메웠다.',topic:'경계층, 유체역학의 역사',date:'2027년 1월'},
+   en:{title:'One thin layer creates drag',summary:'In 1904, Prandtl closed the gap between the theory without viscosity and real flows with a thin layer on the surface.',topic:'Boundary layer, history of fluid mechanics',date:'January 2027'}}
 ];
+function preferredLang(){
+  let saved=null;try{saved=localStorage.getItem('ffp-lang')}catch(e){}
+  return LANGS.includes(saved)?saved:(navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en';
+}
 function renderJournal(){
-  listEl.innerHTML=JOURNAL.map(e=>'<a class="row" href="#journal/'+e.slug+'"><span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="yr">'+e.year+'</span><div class="ttl">'+esc(e.title)+'</div><div class="sub">'+esc(e.topic)+'</div><div class="rt"><span>&nbsp;</span><span>'+e.date+'</span><span class="arr">↗</span></div></a>').join('');
+  const lang=state.lang;
+  listEl.innerHTML=JOURNAL.map(e=>'<a class="row" lang="'+lang+'" href="#journal/'+e.slug+'/'+lang+'"><span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="yr">'+e.year+'</span><div class="ttl">'+esc(e[lang].title)+'</div><div class="sub">'+esc(e[lang].topic)+'</div><div class="rt"><span>&nbsp;</span><span>'+e[lang].date+'</span><span class="arr">↗</span></div></a>').join('');
 }
+function typesetMath(box){
+  const run=()=>box.isConnected?window.MathJax.typesetPromise([box]).catch(()=>{}):null;
+  if(window.MathJax?.typesetPromise)return run();
+  return new Promise(r=>window.addEventListener('load',()=>r(window.MathJax?.startup?.promise?.then(run)),{once:true}));
+}
+async function loadArticle(entry,lang){
+  const r=await fetch('journal/'+entry.slug+'.'+lang+'.html');if(!r.ok)throw new Error(r.status);
+  const box=document.createElement('article');box.className='article';box.lang=lang;
+  box.innerHTML=await r.text()+'<a class="back" href="#journal">'+(lang==='ko'?'Journal 목록':'All Journal entries')+'</a>';
+  return box;
+}
+function drawFigures(box){box.querySelectorAll('[data-figure]').forEach(f=>FIGURES[f.dataset.figure](f,box.lang));}
 async function renderEntry(entry){
-  listEl.innerHTML='<article class="article" lang="ko"></article>';
-  const box=listEl.firstChild;
-  try{
-    const r=await fetch('journal/'+entry.slug+'.html');if(!r.ok)throw new Error(r.status);
-    box.innerHTML=await r.text()+'<a class="back" href="#journal">Journal 목록</a>';
-  }catch(e){box.innerHTML='<p>글을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';return;}
-  box.querySelectorAll('[data-figure]').forEach(f=>FIGURES[f.dataset.figure](f));
-  const typeset=()=>{if(box.isConnected)window.MathJax.typesetPromise([box]).catch(()=>{})};
-  if(window.MathJax?.typesetPromise)typeset();else window.addEventListener('load',()=>window.MathJax?.startup?.promise?.then(typeset),{once:true});
+  const lang=state.lang;listEl.innerHTML='';
+  let box;try{box=await loadArticle(entry,lang)}catch(e){box=document.createElement('article');box.className='article';box.innerHTML='<p>'+(lang==='ko'?'글을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.':'This entry could not be loaded. Please refresh the page in a moment.')+'</p>';}
+  if(state.entry!==entry||state.lang!==lang)return;
+  listEl.replaceChildren(box);drawFigures(box);typesetMath(box);
 }
+// Where the reader is: the block under the toolbar and how far through it
+function readingPlace(box){
+  const top=document.querySelector('.toolbar').getBoundingClientRect().bottom+8,blocks=[...box.children];
+  const i=blocks.findIndex(b=>b.getBoundingClientRect().bottom>top);if(i<0)return null;
+  const r=blocks[i].getBoundingClientRect();
+  return i===0&&r.top>top?null:{i,part:(top-r.top)/r.height};
+}
+function restorePlace(box,place){
+  if(!place||!box.children[place.i])return;
+  const top=document.querySelector('.toolbar').getBoundingClientRect().bottom+8,r=box.children[place.i].getBoundingClientRect();
+  document.querySelector('.main').scrollTop+=r.top+Math.min(1,place.part)*r.height-top;
+}
+async function setLang(lang){
+  if(lang===state.lang)return;
+  const entry=state.entry,old=listEl.querySelector('.article');
+  state.lang=lang;try{localStorage.setItem('ffp-lang',lang)}catch(e){}
+  renderToolbar();
+  if(!entry){renderJournal();return;}
+  history.replaceState(null,'','#journal/'+entry.slug+'/'+lang);
+  let box;try{box=await loadArticle(entry,lang)}catch(e){box=null}
+  if(state.entry!==entry||state.lang!==lang)return;
+  if(!box||!old||!old.isConnected){renderHeader();renderEntry(entry);return;}
+  // lay the new text out fully before it replaces the old one
+  const slider=old.querySelector('figure input');
+  box.style.cssText='position:absolute;visibility:hidden;left:0;right:0';listEl.append(box);
+  await typesetMath(box);
+  if(!box.isConnected||state.lang!==lang){box.remove();return;}
+  const place=readingPlace(old);
+  renderHeader();old.remove();box.style.cssText='';drawFigures(box);
+  const input=box.querySelector('figure input');if(slider&&input){input.value=slider.value;input.dispatchEvent(new Event('input'))}
+  restorePlace(box,place);
+}
+document.getElementById('langToggle').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 
 /* Figures used by journal entries */
 const FIGURES={
   // Laminar flow over a flat plate, drawn to scale from the Blasius solution
-  blasius(host){
+  blasius(host,lang){
+    const T=lang==='ko'?{plate:'평판 위 경계층의 속도 분포와 두께',re:'레이놀즈수 Re',lead:'앞전',trail:'판 끝',out:p=>'판 끝의 두께는 길이의 '+p+'%',
+      caption:'평판 위의 속도 분포. 화살표의 길이는 속도, 시안 곡선은 속도가 바깥 흐름의 99%가 되는 높이다. 가로와 세로의 비율은 실제와 같다. 레이놀즈수가 커지면 층은 선처럼 얇아지지만, 표면의 속도는 항상 0이다.'}
+      :{plate:'Velocity profiles and thickness of the boundary layer on a flat plate',re:'Reynolds number Re',lead:'Leading edge',trail:'Trailing edge',out:p=>'thickness at the trailing edge is '+p+'% of the length',
+      caption:'Velocity profiles over a flat plate. The length of each arrow is the velocity. The cyan curve is the height where the velocity reaches 99% of the outer flow. The figure is drawn to scale. As the Reynolds number grows, the layer becomes as thin as a line, but the velocity at the surface is always zero.'};
     const h=.02,N=500,fp=new Float64Array(N+1);
     let s=[0,0,.332057336];const d=q=>[q[1],q[2],-.5*q[0]*q[2]],ax=(q,k,c)=>q.map((v,i)=>v+c*k[i]);
     for(let i=1;i<=N;i++){const a=d(s),b=d(ax(s,a,h/2)),c=d(ax(s,b,h/2)),e=d(ax(s,c,h));s=s.map((v,j)=>v+h/6*(a[j]+2*b[j]+2*c[j]+e[j]));fp[i]=s[1];}
     const u=eta=>{const t=eta/h,i=Math.floor(t);return i>=N?1:fp[i]+(t-i)*(fp[i+1]-fp[i])};
     const X0=1,Y0=166,TOP=150;
-    host.innerHTML='<svg height="196" role="img" aria-label="평판 위 경계층의 속도 분포와 두께"></svg><div class="fig-control"><label for="reSlider">레이놀즈수 Re</label><input id="reSlider" type="range" min="3" max="5.7" step="0.01" value="3.6"><output for="reSlider"></output></div><figcaption>평판 위의 속도 분포. 화살표의 길이는 속도, 시안 곡선은 속도가 바깥 흐름의 99%가 되는 높이다. 가로와 세로의 비율은 실제와 같다. 레이놀즈수가 커지면 층은 선처럼 얇아지지만, 표면의 속도는 항상 0이다.</figcaption>';
+    host.innerHTML='<svg height="196" role="img" aria-label="'+T.plate+'"></svg><div class="fig-control"><label for="reSlider">'+T.re+'</label><input id="reSlider" type="range" min="3" max="5.7" step="0.01" value="3.6"><output for="reSlider"></output></div><figcaption>'+T.caption+'</figcaption>';
     const g=host.querySelector('svg'),input=host.querySelector('input'),out=host.querySelector('output');
     const sup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
     function render(){
@@ -613,9 +678,9 @@ const FIGURES={
         profiles+='M'+n2(x)+' '+Y0+'V'+(Y0-TOP);
       }
       const edgeLabel=Math.min(Y0-y(1,4.90999)+4,Y0-10);
-      g.innerHTML='<g fill="none" stroke="#111"><path stroke="#bdbdbd" d="'+shafts+'"/><path d="'+profiles+'"/><path stroke-width="1.6" d="M'+X0+' '+Y0+'h'+L+'"/></g><path fill="#8a8a8a" d="'+heads+'"/><path fill="none" stroke="#0dd9d2" stroke-width="1.8" d="'+edge+'"/><g font-size="14" fill="#111"><text x="'+(X0+L+10)+'" y="'+n2(edgeLabel)+'">δ₉₉</text><text x="'+X0+'" y="'+(Y0+24)+'" fill="#666">앞전</text><text x="'+(X0+L)+'" y="'+(Y0+24)+'" fill="#666" text-anchor="end">판 끝</text></g>';
+      g.innerHTML='<g fill="none" stroke="#111"><path stroke="#bdbdbd" d="'+shafts+'"/><path d="'+profiles+'"/><path stroke-width="1.6" d="M'+X0+' '+Y0+'h'+L+'"/></g><path fill="#8a8a8a" d="'+heads+'"/><path fill="none" stroke="#0dd9d2" stroke-width="1.8" d="'+edge+'"/><g font-size="14" fill="#111"><text x="'+(X0+L+10)+'" y="'+n2(edgeLabel)+'">δ₉₉</text><text x="'+X0+'" y="'+(Y0+24)+'" fill="#666">'+T.lead+'</text><text x="'+(X0+L)+'" y="'+(Y0+24)+'" fill="#666" text-anchor="end">'+T.trail+'</text></g>';
       let k=Math.floor(Math.log10(Re)+1e-9),m=(Re/10**k).toFixed(1);if(m==='10.0'){m='1.0';k++}
-      out.textContent=m+'×10'+sup(k)+',  판 끝의 두께는 길이의 '+(490.999/Math.sqrt(Re)).toFixed(1)+'%';
+      out.textContent=m+'×10'+sup(k)+',  '+T.out((490.999/Math.sqrt(Re)).toFixed(1));
     }
     input.addEventListener('input',render);new ResizeObserver(render).observe(host);
   }

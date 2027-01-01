@@ -33,7 +33,8 @@ FFFFysics.github.io/
 ├── sample-knowledge.json
 ├── README.md
 ├── journal/
-│   └── prandtl-boundary-layer.html
+│   ├── prandtl-boundary-layer.en.html
+│   └── prandtl-boundary-layer.ko.html
 └── assets/
     ├── ffffysics-mark.svg
     └── ffffysics-lockup.png
@@ -43,9 +44,12 @@ FFFFysics.github.io/
 
 ## Journal
 
-Each entry is an HTML fragment in `journal/<slug>.html`. To add one, create the file and
-put its slug, title, summary, topic, and date at the top of the `JOURNAL` list in
-`index.html`. Its address is `https://ffffysics.github.io/#journal/<slug>`. An element
+Each entry has two HTML fragments, `journal/<slug>.ko.html` and `journal/<slug>.en.html`.
+Keep the same sequence of top-level blocks in both, because the language switch uses it to
+hold the reader at the same paragraph. To add an entry, create both files and put its slug
+and its Korean and English title, summary, topic, and date at the top of the `JOURNAL` list
+in `index.html`. Its address is `https://ffffysics.github.io/#journal/<slug>/ko` or `/en`;
+without a language, the reader's last choice or browser language decides. An element
 with `data-figure="name"` is drawn by the function of that name in `FIGURES`.
 
 ## Knowledge archive
