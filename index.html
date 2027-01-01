@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FFFFysics — Interactive Research & Knowledge Archive</title>
-<!-- Logo assets: commit these files to the repo so the live site can serve them.
-     Falls back to the inline SVG mark if the files are absent. -->
 <link rel="icon" type="image/png" href="assets/ffffysics-mark.png">
 <link rel="canonical" href="https://ffffysics.github.io/">
 <meta property="og:title" content="FFFFysics — Interactive Research & Knowledge Archive">
@@ -58,23 +56,15 @@ button{border:0;background:none}
 .rail-top{display:flex;align-items:flex-start;justify-content:space-between}
 .brand{flex:none;line-height:0;display:inline-flex;text-decoration:none;transition:opacity .12s}
 .brand:hover{opacity:.7}
-.brand .brand-img{height:52px;width:auto;max-width:120px;display:block}
 .brand{flex:none;line-height:0;display:inline-flex}
 .symbol{flex:none}
-.brand-img{height:48px;width:auto;max-width:150px;display:block;object-fit:contain}
-/* About page brand panel + logo upload */
-.brand-panel{padding:0 36px 48px;max-width:680px}
-.brand-lockup{display:flex}
-.brand-lockup img{max-width:340px;width:100%;height:auto;display:block}
-.brand-lockup .placeholder{font-size:13px;color:var(--muted2);text-align:center;line-height:1.7}
-.brand-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-.brand-ctl .file-btn{border:1px solid var(--ac);color:var(--acd);background:#fff;padding:7px 12px;cursor:pointer;font-size:13px}
-.brand-ctl .file-btn:hover{background:var(--tint)}
-.brand-ctl .reset-btn{border:1px solid var(--line);color:var(--muted);background:#fff;padding:7px 12px;cursor:pointer;font-size:13px}
-.brand-ctl .reset-btn:hover{border-color:var(--line2);color:var(--ink)}
-.brand-hint{font-size:13px;color:var(--muted);line-height:1.7;margin-top:14px}
-.brand-hint code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--paper2);border:1px solid var(--line);padding:1px 5px}
-.brand-src{font-size:13px;color:var(--muted2);margin-top:8px}
+.about{padding:0 36px 48px;max-width:760px;font-size:15px;line-height:1.55}
+.about section{padding:10px 0 34px}
+.about h2{font-size:14px;font-weight:400;color:var(--muted);margin-bottom:12px}
+.about dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 20px}
+.about dd{color:var(--muted);margin:0}.about p{margin-top:16px}
+.about a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
+.about a:hover{text-decoration-color:var(--ac)}
 .icon-btn,.collapse-btn,.open-btn{background:none;border:none;cursor:pointer;color:var(--muted);padding:5px;line-height:0;transition:.12s}
 .icon-btn:hover,.collapse-btn:hover,.open-btn:hover{color:var(--ink);background:rgba(17,17,17,.05)}
 .name{font-weight:500;font-size:15px;line-height:1.3}
@@ -211,6 +201,7 @@ button{border:0;background:none}
 .home-tabs button::after{content:'';position:absolute;inset:-12px -10px}
 .home-tabs button:hover{color:var(--ink)}
 .home-tabs button[aria-pressed=true]{color:var(--ink)}.home-tabs button[aria-pressed=true]::before{opacity:1}
+.home-intro .intro{color:var(--muted);margin-top:12px}
 .home-intro nav{display:flex;gap:24px;margin-top:12px}
 .home-intro a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
 .home-intro a:hover{text-decoration-color:var(--ac)}
@@ -237,7 +228,7 @@ button{border:0;background:none}
   .app{display:block}
   .main{height:100vh}
   .app{grid-template-columns:0 1fr}.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}.rail-inner{opacity:1}.app.mobile-open .rail{transform:translateX(0)}.open-btn{display:inline-flex!important}.scrim{display:none;position:fixed;inset:0;background:rgba(17,17,17,.25);z-index:11}.app.mobile-open .scrim{display:block}
-  .toolbar{padding:10px 18px;flex-wrap:wrap}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:20px 18px 24px}.toggle{padding:0 18px;top:0;position:static}.subbar{padding:14px 18px 0}.subnote{width:100%;margin-left:0}.row{padding-left:18px;padding-right:18px}.brand-panel{padding:0 18px 40px}.empty{padding:18px}.graph{padding:10px 18px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
+  .toolbar{padding:10px 18px;flex-wrap:wrap}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:20px 18px 24px}.toggle{padding:0 18px;top:0;position:static}.subbar{padding:14px 18px 0}.subnote{width:100%;margin-left:0}.row{padding-left:18px;padding-right:18px}.about{padding:0 18px 40px}.empty{padding:18px}.graph{padding:10px 18px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
 }
 </style>
 </head>
@@ -269,10 +260,8 @@ button{border:0;background:none}
       <nav class="nav" id="nav">
         <a class="on" href="#home" data-page="home"><span class="dot"></span>Home</a>
         <a href="#research" data-page="research"><span class="dot"></span>Research</a>
-        <a href="#projects" data-page="projects"><span class="dot"></span>Projects</a>
         <a href="#knowledge" data-page="knowledge"><span class="dot"></span>Knowledge</a>
-        <a href="#education" data-page="education"><span class="dot"></span>Education</a>
-        <a href="#writing" data-page="writing"><span class="dot"></span>Writing</a>
+        <a href="#journal" data-page="journal"><span class="dot"></span>Journal</a>
         <a href="#about" data-page="about"><span class="dot"></span>About</a>
       </nav>
       <div class="lens" id="lensPanel">
@@ -336,7 +325,8 @@ button{border:0;background:none}
             <p class="fig-value" id="figValue"></p>
           </div>
           <div class="home-intro">
-            <p>Continuum mechanics, plasma physics, and electromagnetic propulsion, reconstructed through computation, experiment, theory, and linked notes.</p>
+            <p class="slogan">The physics of a world in motion.</p>
+            <p class="intro">Continuum mechanics, plasma physics, and electromagnetic propulsion, reconstructed through computation, experiment, theory, and linked notes.</p>
             <nav aria-label="Start here"><a href="#research">Research</a><a href="#knowledge">Knowledge</a></nav>
           </div>
         </div>
@@ -485,8 +475,8 @@ try{if(localStorage.getItem('ffp-rail')==='1'&&!isMobile())app.classList.add('co
 
 function navigateFromHash(){
   const h=(location.hash||'#home').replace(/^#/,'');
-  const parts=h.split('/');
-  const page=['home','research','projects','knowledge','education','writing','about'].includes(parts[0])?parts[0]:'home';
+  const parts=h.split('/');if(parts[0]==='writing')parts[0]='journal';   // old address
+  const page=['home','research','knowledge','journal','about'].includes(parts[0])?parts[0]:'home';
   state.page=page;
   if(!['research','knowledge'].includes(page))state.view='list';
   if(page!=='knowledge')closeInspector(false);
@@ -512,8 +502,10 @@ function renderHeader(){
   }else if(state.page==='knowledge'){
     title.textContent='Knowledge';desc.textContent='Atomic notes, derivations, known analogies, and unverified intuitions kept at distinct epistemic levels.';
     const counts=countVisibleRelations(false);meta.innerHTML='<span><b>'+db.notes.length+'</b> notes</span><span><b>'+db.relations.length+'</b> relations</span><span><b>'+counts.hypothesis+'</b> active hypotheses</span><span>local-first JSON</span>';listLabel.textContent='Index';
+  }else if(state.page==='journal'){
+    title.textContent='Journal';desc.textContent='Longer notes on research papers, classic results, and the physics behind them.';meta.innerHTML='';
   }else{
-    title.textContent=state.page[0].toUpperCase()+state.page.slice(1);desc.textContent='Section scaffold retained for the portfolio. Content can be connected to the same archive model later.';meta.innerHTML='<span><b>0</b> published entries</span><span>scaffold</span>';listLabel.textContent='Index';
+    title.textContent='About';desc.textContent='FFFFysics is the research and knowledge archive of Ho\u2011Kyung Jwa, at the intersection of continuum mechanics and plasma physics.';meta.innerHTML='';
   }
 }
 function renderToolbar(){
@@ -550,35 +542,15 @@ function renderResearch(){
   });
   applyLensDim();
 }
-function renderPlaceholder(){if(state.view==='graph')return;if(state.page==='about'){renderAbout();return;}listEl.innerHTML='<div class="empty">This section is intentionally left as a scaffold.</div>';}
+function renderPlaceholder(){if(state.page==='about')renderAbout();else listEl.innerHTML='<div class="empty">No entries yet.</div>';}
 
 function renderAbout(){
-  const stored=getStoredLogo();
-  const publicLogo=resolvedLockupPath||LOGO.lockupCandidates[0];
-  const lockup=stored?'<img src="'+stored+'" alt="FFFFysics logo">':(logoFileLoaded?'<img src="'+publicLogo+'" alt="FFFFysics logo">':'<div class="placeholder">no logo file found<br>commit '+LOGO.lockupCandidates[0]+' to the repo,<br>or upload one below for local preview</div>');
-  const srcLabel=stored?'local upload (this browser only)':(logoFileLoaded?'committed file · '+publicLogo:'inline SVG fallback');
-  listEl.innerHTML=
-    '<div class="brand-panel">'+
-      '<div class="brand-lockup" id="brandLockup">'+lockup+'</div>'+
-      '<div class="brand-ctl">'+
-        '<button class="file-btn" id="logoUploadBtn">↑ upload logo</button>'+
-        (stored?'<button class="reset-btn" id="logoResetBtn">reset to committed file</button>':'')+
-        '<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>'+
-      '</div>'+
-      '<div class="brand-src">source: '+srcLabel+'</div>'+
-      '<div class="brand-hint">The public files are <code>'+LOGO.lockupCandidates[0]+'</code> (full lockup) and <code>'+LOGO.markCandidates[0]+'</code> (favicon). A locally uploaded preview overrides the rail mark only in this browser.</div>'+
-    '</div>';
-  const fileInput=document.getElementById('logoFile');
-  document.getElementById('logoUploadBtn').onclick=()=>fileInput.click();
-  fileInput.onchange=e=>{
-    const f=e.target.files&&e.target.files[0];if(!f)return;
-    if(f.size>2*1024*1024){showToast('Image is over 2 MB — commit it to the repo instead');e.target.value='';return;}
-    const r=new FileReader();
-    r.onload=()=>{try{localStorage.setItem('ffp-logo',r.result)}catch(err){showToast('Could not save (storage full)')}paintRailLogo();renderAbout();showToast('Logo updated (local preview)');};
-    r.readAsDataURL(f);
-  };
-  const reset=document.getElementById('logoResetBtn');
-  if(reset)reset.onclick=()=>{try{localStorage.removeItem('ffp-logo')}catch(e){}paintRailLogo();renderAbout();showToast('Reverted to committed file');};
+  const lenses=[['Flow','How a fluid moves, and what shapes its path.'],['Flux','How much passes through a surface.'],['Field','What fills the space between bodies.'],['Force','What changes the motion.']];
+  listEl.innerHTML='<div class="about">'+
+    '<section><h2>Four lenses</h2><dl>'+lenses.map(l=>'<dt>'+l[0]+'</dt><dd>'+l[1]+'</dd>').join('')+'</dl><p>The same four questions run through everything here, toward electromagnetic space propulsion.</p></section>'+
+    '<section><h2>What is here</h2><dl><dt><a href="#research">Research</a></dt><dd>Systems studied through computation, experiment, and theory.</dd><dt><a href="#knowledge">Knowledge</a></dt><dd>Linked notes that keep derivations, analogies, and hypotheses apart.</dd><dt><a href="#journal">Journal</a></dt><dd>Longer notes on papers and classic results.</dd></dl></section>'+
+    '<section><h2>Contact</h2><dl><dt>GitHub</dt><dd><a href="https://github.com/FFFFysics" target="_blank" rel="noopener noreferrer">github.com/FFFFysics</a></dd><dt>Email</dt><dd><a href="mailto:iron7344@gmail.com">iron7344@gmail.com</a></dd></dl></section>'+
+  '</div>';
 }
 
 function filteredNotes(){
@@ -1209,52 +1181,12 @@ const homeMHD=(()=>{
   return{setActive,setMode};
 })();
 
-/* ===================================================================
-   Logo system
-   rail mark = inline SVG (always, sharp at small size).
-   About lockup = local upload (localStorage) > committed file > placeholder.
-   =================================================================== */
-const LOGO={
-  markCandidates:['assets/ffffysics-mark.png','ffffysics-mark.png'],
-  lockupCandidates:['assets/ffffysics-lockup.png','ffffysics-lockup.png']
-};
-let logoFileLoaded=false;       // committed lockup resolved (for About)
-let resolvedLockupPath='';      // committed lockup path
-function getStoredLogo(){try{return localStorage.getItem('ffp-logo')}catch(e){return null}}
-
-/* rail mark: local upload > inline SVG. The PNG mark includes the wordmark, unreadable at rail size. */
-const brandSlotEl=document.getElementById('brandSlot');
-const RAIL_SVG=brandSlotEl?brandSlotEl.innerHTML:'';   // captured once, used to restore
-function railLogoSrc(){return getStoredLogo()||'';}
-function paintRailLogo(){
-  if(!brandSlotEl)return;
-  const src=railLogoSrc();
-  brandSlotEl.innerHTML=src?'<img class="brand-img" src="'+src+'" alt="FFFFysics">':RAIL_SVG;
-}
 /* clicking the logo goes home; close the mobile rail on the way */
 const brandLink=document.getElementById('brandLink');
 if(brandLink)brandLink.addEventListener('click',()=>{if(isMobile())app.classList.remove('mobile-open');});
 
-/* probe a candidate list, resolve to first that loads */
-function probeCandidates(list,onResolve){
-  const candidates=[...list];
-  const tryNext=()=>{
-    const path=candidates.shift();
-    if(!path){onResolve('');return;}
-    const probe=new Image();
-    probe.onload=()=>onResolve(path);
-    probe.onerror=tryNext;
-    probe.src=path;
-  };
-  tryNext();
-}
-function applyLogo(){
-  paintRailLogo();   // show stored upload or SVG immediately
-  probeCandidates(LOGO.lockupCandidates,p=>{resolvedLockupPath=p;logoFileLoaded=!!p;if(state.page==='about')renderAbout();});
-}
 async function initialize(){
   await loadPublishedSeed();
-  applyLogo();
   navigateFromHash();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});
