@@ -1,0 +1,70 @@
+<p>A long pendulum swings in Seoul while the Earth completes exactly one rotation relative to the stars. Seoul returns to its initial position. However, the swing direction of the pendulum has turned clockwise by approximately 220°, although nothing has twisted the pendulum.</p>
+
+<p>The same question applies to a vortex. When the axis of a vortex traces a cone and returns to its initial direction, does the vortex also return to its initial state? Viúdez [1] solved this problem analytically in a paper published in the <i>Journal of Fluid Mechanics</i> in December 2026.</p>
+
+<h2>Angle left by a closed path</h2>
+
+<p>Consider an arrow on the surface of a sphere. The arrow moves along a circle, and it always stays tangent to the surface without rotating about the surface normal. This motion is called parallel transport. When the arrow returns to the starting point, it points in a different direction. The difference is equal to the solid angle enclosed by the circle and is given by</p>
+
+<div class="eq">$$\Theta=2\pi\,(1-\cos\vartheta)$$</div>
+
+<p>where ϑ is the half-angle of the cone. The equation contains neither time nor velocity. A slow motion and a fast motion leave the same angle, because the angle is determined only by the path. It is therefore called a geometric phase. The Berry phase [2] in quantum mechanics and the Hannay angle [3] in classical mechanics belong to this class.</p>
+
+<figure data-figure="holonomy"></figure>
+
+<p>The 220° of the pendulum is obtained from the same equation [4]. Seoul is located at a latitude of 37.6°, and the half-angle of its cone is approximately 52.4°. The equation then gives approximately 140°. A counterclockwise rotation of 140° is identical to a clockwise rotation of 220°.</p>
+
+<h2>Strain required to tilt the axis</h2>
+
+<p>An arrow can be moved freely, whereas a vortex in a fluid cannot. In an inviscid fluid, the vorticity follows the motion of the fluid. When the vorticity vector ω is uniform in space, its change is governed by</p>
+
+<div class="eq">$$\frac{d\vec\omega}{dt}=\mathsf{L}\,\vec\omega$$</div>
+
+<p>where L is the velocity gradient, which consists of a rotation and a strain. The rotation is about the vorticity vector itself, and it cannot tilt this vector. Only the strain tilts the axis.</p>
+
+<p>Viúdez [1] found the smallest strain that moves the axis along a cone. Its strength is determined by the tilting rate q&nbsp;=&nbsp;ν&nbsp;sin&nbsp;ϑ and does not depend on the magnitude of the vorticity. Here, ν is the angular velocity of the axis around the cone. The resulting background flow is an exact solution of the Euler equations.</p>
+
+<h2>Shear during one cycle</h2>
+
+<p>The strain also deforms the vortex. A boundary that is initially spherical becomes an inclined ellipsoid. When all rotations are removed, only a simple shear remains, and the volume does not change. The magnitude of the shear is given by</p>
+
+<div class="eq">$$\begin{aligned}&\chi(t)=4\left|\frac{q}{\delta}\right|\left|\sin\frac{\delta t}{2}\right|\\[4pt]&\delta=\Omega_0-\nu\cos\vartheta\end{aligned}$$</div>
+
+<p>where Ω₀ is the angular velocity due to the vorticity and δ is the relative rotation rate observed while following the axis. Due to the relative rotation, the direction of the strain changes continuously, and the deformation generated first is reversed later. When the relative rotation completes an integer number of turns during one cycle of the axis, the shear cancels out completely.</p>
+
+<p>In contrast, no rotation cancels the shear when δ is zero. The strain always acts in the same direction, and the shear increases in proportion to time. This is a resonance.</p>
+
+<figure data-figure="recurrence"></figure>
+
+<p>In Fig. 2, the ellipse returns to a circle after one cycle when the number of relative turns d&nbsp;=&nbsp;δ/ν is 1, 2 or 3. For the values between them, the ellipse remains deformed at the end of the cycle. When d is zero, the shear reaches approximately 6.3 after only one cycle.</p>
+
+<h2>Two types of rotation</h2>
+
+<p>Let T be the time for one cycle of the axis. The rotation of the vortex about its axis during this time consists of two parts as follows:</p>
+
+<div class="eq">$$\delta T=\Omega_0T+\Theta\quad(\mathrm{mod}\ 2\pi)$$</div>
+
+<p>where the first part increases with time and the second part is the angle left by the path. When d is an integer, the sum is a whole number of turns, and both the shape and the orientation return to the initial state. However, Ω₀T alone is generally not a whole number of turns, and Θ provides the remaining angle. The position does not return, because the vortex is displaced along its axis.</p>
+
+<p>This angle is not always visible. A vortex that is symmetric about its axis looks the same after a rotation, and the spherical vortex in the paper is of this type. When a pattern repeats m times around the axis, the pattern rotates by Θ and its phase changes by m times this angle. Thus, an experiment requires a pattern without axial symmetry.</p>
+
+<h2>Limitations</h2>
+
+<p>The background flow is exact, whereas the vortex inside it is an approximation. The paper uses a Beltrami vortex, in which the velocity and the vorticity are parallel, and assumes that this property is retained during the motion. The shear gradually breaks this property. To keep the maximum mismatch within 10%, the tilting rate must be smaller than 3.6% of the relative rotation rate. The value of 10% is an example given in the paper.</p>
+
+<p>Viscosity, the exterior flow and the instability of the deformed boundary are not included. In a real fluid, these effects are likely to limit the observation time. The measurement of this angle in a fluid experiment remains as future work.</p>
+
+<h2>Summary</h2>
+
+<p>The Flow figure on the <a href="#home">home page</a> also contains a small vortex. This vortex is in a plane, and its axis is always normal to the screen. When the axis is free to tilt in three dimensions, strain is unavoidable. In addition, one angle remains after the axis returns to its initial direction.</p>
+
+<section class="refs">
+<h2>References</h2>
+<ol>
+<li>Á. Viúdez, “Deformation, recurrence and geometric phase of a spherical Beltrami vortex in a precessing-vorticity flow,” <i>J. Fluid Mech.</i> 1050, A9 (2027). Published online on 29 December 2026, <a href="https://doi.org/10.1017/jfm.2026.12482" target="_blank" rel="noopener noreferrer">full text</a> (CC BY 4.0).</li>
+<li>M. V. Berry, “Quantal phase factors accompanying adiabatic changes,” <i>Proc. R. Soc. Lond. A</i> 392, 45–57 (1984).</li>
+<li>J. H. Hannay, “Angle variable holonomy in adiabatic excursion of an integrable Hamiltonian,” <i>J. Phys. A</i> 18, 221–230 (1985).</li>
+<li>J. Sommeria, “Foucault and the rotation of the Earth,” <i>C. R. Phys.</i> 18, 520–525 (2017).</li>
+</ol>
+<p>References [2–4] are cited in [1], and this entry is based on [1] only. Both figures were drawn from Eqs. (3.17), (3.19), (6.7) and (6.9) of [1]. The background flow was also integrated directly, and the shear, the recurrence after one cycle and the remaining angle are consistent with these equations. The angle of the pendulum was calculated for a latitude of 37.57°.</p>
+</section>
