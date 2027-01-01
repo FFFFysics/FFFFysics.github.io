@@ -1,0 +1,76 @@
+<p>A small charged sphere moves along a charged wall in water. Although the motion is parallel to the wall, the sphere also experiences a force away from the wall. This is a lift force, and it is generated without a wing and almost without inertia.</p>
+
+<p>The force was predicted about forty years ago. However, all previous measurements were indirect. Zhang et al. [1] measured it directly using atomic force microscopy and reported the results in <i>Physical Review Letters</i> in December 2026.</p>
+
+<h2>Zero lift without surface charge</h2>
+
+<p>The boundary layer in the <a href="#journal/prandtl-boundary-layer/en">previous entry</a> is determined by both inertia and viscosity. In contrast, viscosity is dominant here. For a gap of 100&nbsp;nm and a velocity of 4.3&nbsp;mm/s, the Reynolds number based on the gap is approximately 0.0004.</p>
+
+<p>The problem is equivalent to a fixed sphere above a moving wall. When the wall moves in the x direction with a velocity V, the pressure in a narrow gap without surface charge is given by</p>
+
+<div class="eq">$$p=-\frac{6}{5}\,\frac{\eta V x}{h^2}$$</div>
+
+<p>where η is the viscosity, h is the local height of the gap and x is the distance from the point directly below the center of the sphere. When the sign of x is reversed, only the sign of the pressure changes. The sphere is pushed on one side and pulled equally on the other side. As a result, the net lift is exactly zero.</p>
+
+<figure data-figure="gap"></figure>
+
+<h2>Disturbance of the ion layers</h2>
+
+<p>The glass sphere and the mica wall in the experiment are both negatively charged in water. Cations therefore gather near the two surfaces and form thin layers. The thickness of each layer is represented by the Debye length λ. It increases as the ion concentration decreases, and it is approximately 28&nbsp;nm in the 0.1&nbsp;mM NaCl solution of this experiment.</p>
+
+<p>The two layers repel each other even when the sphere and the wall are at rest. This static force decreases by a factor of approximately 2.7 each time the distance increases by λ. Thus, it disappears quickly.</p>
+
+<p>When the wall moves, another force is added. The flow draws ions out of the layers or pushes them into the layers, and the ion concentration outside the layers becomes nonuniform. The flow also carries these ions downstream, which breaks the balance between the front and the rear. The concentration gradients then drive a weak flow along the surfaces. Because the pressure due to this flow does not cancel out, the sphere is pushed away from the wall.</p>
+
+<h2>Three different predictions</h2>
+
+<p>Prieve and co-workers [2,3] proposed that the electric field induced by the flow pushes the sphere directly. Cox [4] pointed out in 1997 that this electric field also moves the fluid, and that the resulting viscous stress is larger than the electric stress. Subsequent theories were based on the method of Cox. However, their predictions did not agree with each other.</p>
+
+<p>Zhang et al. [1] attached glass spheres with radii of 56.6 and 24.4&nbsp;µm to thin cantilevers and oscillated a mica plate below them. The velocity amplitude V₀ was varied from 1.3 to 8.1&nbsp;mm/s. The lift force is the difference between the force measured during the motion and the static force. For the larger sphere at 4.3&nbsp;mm/s, the lift is approximately 0.6&nbsp;nN at a distance of 100&nbsp;nm. This force bends the cantilever by only 1.5&nbsp;nm.</p>
+
+<p>The existing theories cannot explain this result. When only the electric stress is included, the predicted lift is negligible. The theory of Warszyński and van de Ven [5] gives a value approximately ten times larger than the measurement. In contrast, the theory of Tabatabaei et al. [6] predicts an attractive force for these conditions.</p>
+
+<h2>Saturation of the lift at high velocity</h2>
+
+<p>Zhang et al. [1] solved the equations of Cox [4] for a narrow gap. The result depends on the Peclet number, which compares the transport of ions by the flow to the transport by diffusion. It is defined as</p>
+
+<div class="eq">$$Pe=\frac{V\sqrt{Rd}}{D_e}$$</div>
+
+<p>where R is the radius of the sphere, d is the minimum distance and D<sub>e</sub> is the effective diffusion coefficient of the ions. When Pe is small, the lift is proportional to the square of the velocity as follows:</p>
+
+<div class="eq">$$F\approx C\,\epsilon\left(\frac{k_BT}{e}\,\frac{\lambda V R}{D_e\,d}\right)^2$$</div>
+
+<p>where ε is the permittivity of water, k<sub>B</sub>T is the thermal energy and e is the elementary charge. The constant C depends on the type of ions and the potentials of the two surfaces. The velocity appears twice because the flow acts twice. It first disturbs the ions, and it then carries them downstream.</p>
+
+<p>The behavior is different when Pe is large. A faster flow draws more ions out of the layers, but it also sweeps them away more rapidly. As a result, the concentration gradients stop increasing, and the lift approaches a constant value given by</p>
+
+<div class="eq">$$F\to C_\infty\,\epsilon\left(\frac{k_BT}{e}\,\lambda\right)^2\frac{R}{d^3}$$</div>
+
+<p>which does not contain the velocity V. The constant C<sub>∞</sub> is approximately 100 for the conditions of this experiment. According to the authors, this saturation had not been identified before.</p>
+
+<figure data-figure="lift"></figure>
+
+<p>In Fig. 2, the static force decreases by a factor of approximately 150 as the distance increases from 60 to 200&nbsp;nm. In contrast, the lift at 4.3&nbsp;mm/s decreases by a factor of only about 20. As a result, the lift is larger than the static force at large distances. At the same velocity and a distance of 100&nbsp;nm, the V² law overestimates the lift by a factor of 2.7.</p>
+
+<h2>Limitations</h2>
+
+<p>At distances larger than 60&nbsp;nm, the measurements are consistent with the new theory without any fitting parameter. However, the experiment does not reach full saturation. A larger distance increases Pe, but the force then becomes too small compared to the noise. The experiment shows a clear deviation from the V² law, and the constant value itself remains to be measured.</p>
+
+<p>The theory is valid only when the gap is much wider than the ion layers and much narrower than the radius of the sphere. At short distances, the measured lift is smaller than the prediction. In addition, all experiments used a 0.1&nbsp;mM NaCl solution. Other electrolytes and surfaces have not been examined yet.</p>
+
+<h2>Summary</h2>
+
+<p>The layer in the previous entry is approximately 2&nbsp;mm thick and generates drag. The layer in this entry is approximately 28&nbsp;nm thick and generates lift. Both layers are very thin compared to the entire flow, and it is tempting to neglect them. However, the force disappears when the layer is neglected.</p>
+
+<section class="refs">
+<h2>References</h2>
+<ol>
+<li>H. Zhang, Z. Zhang, T. Guérin, A. Maali, “Nanoscale Electroviscous Lift Force,” <i>Phys. Rev. Lett.</i> 137, 244001 (2026). <a href="https://doi.org/10.1103/chpr-nmhf" target="_blank" rel="noopener noreferrer">Published version</a>, <a href="https://arxiv.org/abs/2602.12832" target="_blank" rel="noopener noreferrer">arXiv:2602.12832</a>.</li>
+<li>B. M. Alexander, D. C. Prieve, “A hydrodynamic technique for measurement of colloidal forces,” <i>Langmuir</i> 3, 788–795 (1987).</li>
+<li>S. G. Bike, D. C. Prieve, “Electrohydrodynamic lubrication with thin double layers,” <i>J. Colloid Interface Sci.</i> 136, 95–112 (1990).</li>
+<li>R. Cox, “Electroviscous forces on a charged particle suspended in a flowing liquid,” <i>J. Fluid Mech.</i> 338, 1–34 (1997).</li>
+<li>P. Warszyński, T. van de Ven, “Electroviscous forces on a charged cylinder moving near a charged wall,” <i>J. Colloid Interface Sci.</i> 223, 1–15 (2000).</li>
+<li>S. Tabatabaei, T. van de Ven, A. Rey, “Electroviscous sphere–wall interactions,” <i>J. Colloid Interface Sci.</i> 301, 291–301 (2006).</li>
+</ol>
+<p>This entry is based on the preprint (v1) of [1], and the published version may be different in some details. The descriptions of [2–6] follow [1]. Fig. 2 is a calculation and does not show measured data. Eqs. (2), (4), (5), (7) and (10) of the preprint were solved numerically with R&nbsp;=&nbsp;56.6&nbsp;µm, λ&nbsp;=&nbsp;28&nbsp;nm and surface potentials of −36 and −100&nbsp;mV. The temperature is not given in the preprint and is assumed to be 25&nbsp;°C. The static force uses the standard expression with tanh(eψ/4k<sub>B</sub>T). The factor of 4 is missing in Eq. (1) of the preprint, but it is necessary to reproduce Fig. 2 of the preprint.</p>
+</section>
