@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
 window.MathJax = {
   tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
@@ -42,7 +42,7 @@ window.MathJax = {
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body{font-family:'IBM Plex Sans','IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:0;background:none}
 .mono{font-family:'IBM Plex Mono',monospace}
@@ -205,6 +205,28 @@ button{border:0;background:none}
 .home-intro nav{display:flex;gap:24px;margin-top:12px}
 .home-intro a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
 .home-intro a:hover{text-decoration-color:var(--ac)}
+/* ---- journal ---- */
+.repo,.desc,.row .ttl,.row .sub{word-break:keep-all}
+a.row{color:inherit;text-decoration:none}
+.row.plain{cursor:default}.row.plain .arr,.row.plain .trail{display:none}
+.crumb a{color:inherit;text-decoration:none}.crumb a:hover{color:var(--ink)}
+.article{padding:0 36px 96px;font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word}
+.article>*{max-width:660px}
+.article p{margin:0 0 1.15em}
+.article h2{font-size:21px;font-weight:400;line-height:1.4;margin:2.3em 0 .7em}
+.article sup,.article sub{font-size:.7em;line-height:0}
+.article .eq{margin:1.5em 0;overflow-x:auto;overflow-y:hidden}.article .eq mjx-container{margin:0!important;text-align:left!important}
+.article a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
+.article a:hover{text-decoration-color:var(--ac)}
+.article figure{max-width:860px;margin:2.6em 0}
+.article figure svg{display:block;width:100%;overflow:visible}
+.article figcaption{max-width:660px;font-size:14px;line-height:1.7;color:var(--muted);margin-top:14px}
+.fig-control{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+.fig-control input{flex:1 1 220px;max-width:340px;height:28px;accent-color:var(--ink);cursor:pointer}
+.fig-control output{color:var(--ink);min-width:15em}
+.article .refs{margin-top:4.5em;font-size:14px;line-height:1.75;color:var(--muted)}
+.article .refs h2{font-size:14px;color:var(--muted);margin:0 0 .8em}.article .refs ol{padding-left:1.4em}.article .refs li{margin-bottom:.5em}
+.article .back{display:inline-block;margin-top:2em;font-size:15px}
 :focus-visible{outline:2px solid var(--acd);outline-offset:3px}
 .main.home-view .toolbar{position:absolute;padding:14px;min-height:0;background:none}
 .main.home-view .toolbar .open-btn{background:#fff}
@@ -228,7 +250,7 @@ button{border:0;background:none}
   .app{display:block}
   .main{height:100vh}
   .app{grid-template-columns:0 1fr}.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}.rail-inner{opacity:1}.app.mobile-open .rail{transform:translateX(0)}.open-btn{display:inline-flex!important}.scrim{display:none;position:fixed;inset:0;background:rgba(17,17,17,.25);z-index:11}.app.mobile-open .scrim{display:block}
-  .toolbar{padding:10px 18px;flex-wrap:wrap}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:20px 18px 24px}.toggle{padding:0 18px;top:0;position:static}.subbar{padding:14px 18px 0}.subnote{width:100%;margin-left:0}.row{padding-left:18px;padding-right:18px}.about{padding:0 18px 40px}.empty{padding:18px}.graph{padding:10px 18px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
+  .toolbar{padding:10px 18px;flex-wrap:wrap}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:20px 18px 24px}.toggle{padding:0 18px;top:0;position:static}.subbar{padding:14px 18px 0}.subnote{width:100%;margin-left:0}.row{padding-left:18px;padding-right:18px}.about{padding:0 18px 40px}.article{padding:0 18px 64px}.empty{padding:18px}.graph{padding:10px 18px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
 }
 </style>
 </head>
@@ -327,7 +349,7 @@ button{border:0;background:none}
           <div class="home-intro">
             <p class="slogan">The physics of a world in motion.</p>
             <p class="intro">Continuum mechanics, plasma physics, and electromagnetic propulsion, reconstructed through computation, experiment, theory, and linked notes.</p>
-            <nav aria-label="Start here"><a href="#research">Research</a><a href="#knowledge">Knowledge</a></nav>
+            <nav aria-label="Start here"><a href="#research">Research</a><a href="#knowledge">Knowledge</a><a href="#journal">Journal</a></nav>
           </div>
         </div>
       </section>
@@ -473,14 +495,16 @@ document.getElementById('openBtn').onclick=()=>setCollapsed(false);
 document.getElementById('scrim').onclick=()=>app.classList.remove('mobile-open');
 try{if(localStorage.getItem('ffp-rail')==='1'&&!isMobile())app.classList.add('collapsed')}catch(e){}
 
+const SITE_TITLE=document.title;
 function navigateFromHash(){
   const h=(location.hash||'#home').replace(/^#/,'');
   const parts=h.split('/');if(parts[0]==='writing')parts[0]='journal';   // old address
   const page=['home','research','knowledge','journal','about'].includes(parts[0])?parts[0]:'home';
-  state.page=page;
+  state.page=page;state.entry=page==='journal'?JOURNAL.find(e=>e.slug===parts[1])||null:null;
   if(!['research','knowledge'].includes(page))state.view='list';
   if(page!=='knowledge')closeInspector(false);
-  renderAll();
+  renderAll();document.querySelector('.main').scrollTop=0;
+  document.title=state.entry?state.entry.title+' | FFFFysics':SITE_TITLE;
   if(page==='knowledge'&&parts[1]&&parts[2]){
     if(parts[1]==='note'&&byId(parts[2]))openInspector('note',parts[2],false);
     if(parts[1]==='relation'&&relById(parts[2]))openInspector('relation',parts[2],false);
@@ -490,7 +514,7 @@ window.addEventListener('hashchange',navigateFromHash);
 document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('[data-page]');if(!a)return;if(isMobile())app.classList.remove('mobile-open')});
 
 function renderAll(){renderNav();renderHeader();renderToolbar();renderView();renderLens();}
-function renderNav(){document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===state.page));document.getElementById('crumb').innerHTML='FFFFysics / <b>'+state.page[0].toUpperCase()+state.page.slice(1)+'</b>';}
+function renderNav(){document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===state.page));document.getElementById('crumb').innerHTML='FFFFysics / '+(state.entry?'<a href="#journal"><b>Journal</b></a>':'<b>'+state.page[0].toUpperCase()+state.page.slice(1)+'</b>');}
 function renderHeader(){
   const title=document.getElementById('pageTitle'),desc=document.getElementById('pageDesc'),meta=document.getElementById('pageMeta'),listLabel=document.getElementById('listLabel');
   document.querySelector('.main').classList.toggle('home-view',state.page==='home');
@@ -502,6 +526,8 @@ function renderHeader(){
   }else if(state.page==='knowledge'){
     title.textContent='Knowledge';desc.textContent='Atomic notes, derivations, known analogies, and unverified intuitions kept at distinct epistemic levels.';
     const counts=countVisibleRelations(false);meta.innerHTML='<span><b>'+db.notes.length+'</b> notes</span><span><b>'+db.relations.length+'</b> relations</span><span><b>'+counts.hypothesis+'</b> active hypotheses</span><span>local-first JSON</span>';listLabel.textContent='Index';
+  }else if(state.entry){
+    title.textContent=state.entry.title;desc.textContent=state.entry.summary;meta.innerHTML='<span>'+state.entry.date+'</span>';
   }else if(state.page==='journal'){
     title.textContent='Journal';desc.textContent='Longer notes on research papers, classic results, and the physics behind them.';meta.innerHTML='';
   }else{
@@ -538,11 +564,62 @@ function renderResearch(){
   RESEARCH_DATA.forEach(d=>{
     const row=document.createElement('div');row.className='row';row.dataset.lens=d.lens.join(' ');
     row.innerHTML='<span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="yr">'+esc(d.y)+'</span><div class="ttl">'+esc(d.t)+'</div><div class="sub">'+esc(d.lens.map(x=>x[0]+x.slice(1).toLowerCase()).join(', '))+'</div><div class="rt"><span>'+esc(d.lang)+'</span><span>'+esc(d.st)+'</span><span class="arr">↗</span></div>';
-    row.onclick=()=>showToast('Project page hook: '+d.t);listEl.appendChild(row);
+    row.classList.add('plain');listEl.appendChild(row);
   });
   applyLensDim();
 }
-function renderPlaceholder(){if(state.page==='about')renderAbout();else listEl.innerHTML='<div class="empty">No entries yet.</div>';}
+function renderPlaceholder(){if(state.page==='about')renderAbout();else if(state.entry)renderEntry(state.entry);else renderJournal();}
+
+/* Journal: each entry is an HTML fragment in journal/<slug>.html, listed here newest first */
+const JOURNAL=[
+  {slug:'prandtl-boundary-layer',title:'얇은 층 하나가 항력을 만든다',summary:'1904년 Prandtl은 표면에 붙은 얇은 층으로 점성 없는 이론과 실제 흐름 사이의 간극을 메웠다.',topic:'경계층, 유체역학의 역사',year:'2027',date:'2027년 1월'}
+];
+function renderJournal(){
+  listEl.innerHTML=JOURNAL.map(e=>'<a class="row" href="#journal/'+e.slug+'"><span class="trail" aria-hidden="true"><i></i><i></i><i></i></span><span class="yr">'+e.year+'</span><div class="ttl">'+esc(e.title)+'</div><div class="sub">'+esc(e.topic)+'</div><div class="rt"><span>&nbsp;</span><span>'+e.date+'</span><span class="arr">↗</span></div></a>').join('');
+}
+async function renderEntry(entry){
+  listEl.innerHTML='<article class="article" lang="ko"></article>';
+  const box=listEl.firstChild;
+  try{
+    const r=await fetch('journal/'+entry.slug+'.html');if(!r.ok)throw new Error(r.status);
+    box.innerHTML=await r.text()+'<a class="back" href="#journal">Journal 목록</a>';
+  }catch(e){box.innerHTML='<p>글을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';return;}
+  box.querySelectorAll('[data-figure]').forEach(f=>FIGURES[f.dataset.figure](f));
+  const typeset=()=>{if(box.isConnected)window.MathJax.typesetPromise([box]).catch(()=>{})};
+  if(window.MathJax?.typesetPromise)typeset();else window.addEventListener('load',()=>window.MathJax?.startup?.promise?.then(typeset),{once:true});
+}
+
+/* Figures used by journal entries */
+const FIGURES={
+  // Laminar flow over a flat plate, drawn to scale from the Blasius solution
+  blasius(host){
+    const h=.02,N=500,fp=new Float64Array(N+1);
+    let s=[0,0,.332057336];const d=q=>[q[1],q[2],-.5*q[0]*q[2]],ax=(q,k,c)=>q.map((v,i)=>v+c*k[i]);
+    for(let i=1;i<=N;i++){const a=d(s),b=d(ax(s,a,h/2)),c=d(ax(s,b,h/2)),e=d(ax(s,c,h));s=s.map((v,j)=>v+h/6*(a[j]+2*b[j]+2*c[j]+e[j]));fp[i]=s[1];}
+    const u=eta=>{const t=eta/h,i=Math.floor(t);return i>=N?1:fp[i]+(t-i)*(fp[i+1]-fp[i])};
+    const X0=1,Y0=166,TOP=150;
+    host.innerHTML='<svg height="196" role="img" aria-label="평판 위 경계층의 속도 분포와 두께"></svg><div class="fig-control"><label for="reSlider">레이놀즈수 Re</label><input id="reSlider" type="range" min="3" max="5.7" step="0.01" value="3.6"><output for="reSlider"></output></div><figcaption>평판 위의 속도 분포. 화살표의 길이는 속도, 시안 곡선은 속도가 바깥 흐름의 99%가 되는 높이다. 가로와 세로의 비율은 실제와 같다. 레이놀즈수가 커지면 층은 선처럼 얇아지지만, 표면의 속도는 항상 0이다.</figcaption>';
+    const g=host.querySelector('svg'),input=host.querySelector('input'),out=host.querySelector('output');
+    const sup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+    function render(){
+      const W=Math.max(280,host.clientWidth),L=W-46,ARROW=Math.min(84,L*.17);g.setAttribute('viewBox','0 0 '+W+' 196');
+      const Re=10**input.value,n2=v=>v.toFixed(1),y=(xi,eta)=>eta*L*Math.sqrt(xi/Re);
+      let edge='M'+X0+' '+Y0,shafts='',heads='',profiles='';
+      for(let i=1;i<=120;i++){const xi=(i/120)**2;edge+='L'+n2(X0+xi*L)+' '+n2(Y0-y(xi,4.90999));}
+      for(const xi of [.12,.36,.6,.84]){
+        const x=X0+xi*L,eta=v=>v/(L*Math.sqrt(xi/Re));
+        for(let v=10;v<=TOP;v+=14){const q=ARROW*u(eta(v));if(q<7)continue;shafts+='M'+n2(x)+' '+(Y0-v)+'h'+n2(q-5);heads+='M'+n2(x+q)+' '+(Y0-v)+'l-7 -2.6l1.6 2.6l-1.6 2.6z';}
+        profiles+='M'+n2(x)+' '+Y0;for(let v=.25;v<=TOP;v+=v<12?.25:1.5)profiles+='L'+n2(x+ARROW*u(eta(v)))+' '+(Y0-v).toFixed(2);
+        profiles+='M'+n2(x)+' '+Y0+'V'+(Y0-TOP);
+      }
+      const edgeLabel=Math.min(Y0-y(1,4.90999)+4,Y0-10);
+      g.innerHTML='<g fill="none" stroke="#111"><path stroke="#bdbdbd" d="'+shafts+'"/><path d="'+profiles+'"/><path stroke-width="1.6" d="M'+X0+' '+Y0+'h'+L+'"/></g><path fill="#8a8a8a" d="'+heads+'"/><path fill="none" stroke="#0dd9d2" stroke-width="1.8" d="'+edge+'"/><g font-size="14" fill="#111"><text x="'+(X0+L+10)+'" y="'+n2(edgeLabel)+'">δ₉₉</text><text x="'+X0+'" y="'+(Y0+24)+'" fill="#666">앞전</text><text x="'+(X0+L)+'" y="'+(Y0+24)+'" fill="#666" text-anchor="end">판 끝</text></g>';
+      let k=Math.floor(Math.log10(Re)+1e-9),m=(Re/10**k).toFixed(1);if(m==='10.0'){m='1.0';k++}
+      out.textContent=m+'×10'+sup(k)+',  판 끝의 두께는 길이의 '+(490.999/Math.sqrt(Re)).toFixed(1)+'%';
+    }
+    input.addEventListener('input',render);new ResizeObserver(render).observe(host);
+  }
+};
 
 function renderAbout(){
   const lenses=[['Flow','How a fluid moves, and what shapes its path.'],['Flux','How much passes through a surface.'],['Field','What fills the space between bodies.'],['Force','What changes the motion.']];
@@ -614,7 +691,7 @@ function renderResearchGraph(){
     const a=RESEARCH_DATA.find(d=>d.id===aId),b=RESEARCH_DATA.find(d=>d.id===bId);const ln=svg('line',{x1:a.x*1.8,y1:a.gy*1.7,x2:b.x*1.8,y2:b.gy*1.7,stroke:'rgba(17,17,17,.3)','stroke-width':1});edgesG.appendChild(ln);lines.push([a.x*1.8,a.gy*1.7,b.x*1.8,b.gy*1.7]);
   });
   const labels=placeLabels(data.map(d=>({x:d.x*1.8,y:d.gy*1.7,label:d.t})),lines);
-  data.forEach((d,i)=>{const g=svg('g',{class:'gnode'}),c=svg('circle',{cx:d.x*1.8,cy:d.gy*1.7,r:5}),t=labels[i];g.append(c,t);g.onclick=()=>showToast('Project page hook: '+d.t);nodesG.appendChild(g)});
+  data.forEach((d,i)=>{const g=svg('g',{class:'gnode'}),c=svg('circle',{cx:d.x*1.8,cy:d.gy*1.7,r:5}),t=labels[i];g.append(c,t);g.style.cursor='default';nodesG.appendChild(g)});
 }
 function renderKnowledgeGraph(){
   clearGraph();applyTransform();const notes=filteredNotes();const rels=visibleRelations(notes);const ids=new Set(notes.map(n=>n.id));

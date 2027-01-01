@@ -32,12 +32,21 @@ FFFFysics.github.io/
 ├── index.html
 ├── sample-knowledge.json
 ├── README.md
+├── journal/
+│   └── prandtl-boundary-layer.html
 └── assets/
     ├── ffffysics-mark.svg
     └── ffffysics-lockup.png
 ```
 
 `assets` is a **folder inside the `main` branch**, not a separate branch.
+
+## Journal
+
+Each entry is an HTML fragment in `journal/<slug>.html`. To add one, create the file and
+put its slug, title, summary, topic, and date at the top of the `JOURNAL` list in
+`index.html`. Its address is `https://ffffysics.github.io/#journal/<slug>`. An element
+with `data-figure="name"` is drawn by the function of that name in `FIGURES`.
 
 ## Knowledge archive
 
