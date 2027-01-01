@@ -1,60 +1,60 @@
-<p>The Flow figure on the home page shows a fluid with no viscosity. The streamlines pass smoothly around the cylinder, and the fluid slides along its surface. There is an old problem here. Place a single cylinder in a uniform stream, calculate the flow this way, and the drag is exactly zero. That cannot be right.</p>
+<p>The Flow figure on the <a href="#home">home page</a> shows an inviscid flow around a cylinder. The streamlines pass smoothly around the body, and the fluid slides along the surface. However, this solution has a well-known problem. When a single cylinder is placed in a uniform flow, the calculated drag is exactly zero, whereas a real cylinder experiences drag.</p>
 
-<p>In 1904, Ludwig Prandtl presented a paper on this problem at the International Congress of Mathematicians in Heidelberg. He pointed out that solutions for a fluid without viscosity agree poorly with experience. His example was a sphere that, according to the theory, should move without friction. He found the answer in a thin layer on the surface.</p>
+<p>Prandtl [1] examined this problem in a paper presented at the International Congress of Mathematicians in Heidelberg in 1904. He pointed out that inviscid solutions generally agree poorly with experience. For example, a sphere should move without friction according to the theory. He found the answer in a thin layer on the surface, where the viscosity cannot be neglected. The history of this idea is reviewed by Anderson [3].</p>
 
-<h2>The fluid stops at the surface, however small the viscosity</h2>
+<h2>Velocity near the surface</h2>
 
-<p>The viscosity of air and water is small. It is tempting to ignore it. But the fluid touching a surface moves at the same velocity as the surface. If the body is at rest, that velocity is zero. A short distance away, the fluid is back to the velocity of the outer flow.</p>
+<p>The viscosity of air and water is small, and it is tempting to neglect it. However, the fluid in contact with a surface moves at the same velocity as the surface. When the body is at rest, this velocity is zero. At a short distance from the surface, the velocity recovers to that of the outer flow.</p>
 
-<p>So the velocity changes a great deal over a very short distance. The shear stress from viscosity is proportional to this rate of change.</p>
+<p>As a result, the velocity changes significantly over a very short distance. The shear stress due to viscosity is proportional to this velocity gradient and is given by</p>
 
 <div class="eq">$$\tau=\mu\,\frac{\partial u}{\partial y}$$</div>
 
-<p>Even when the viscosity μ is small, τ cannot be ignored if the gradient is large enough. Prandtl wrote that the large velocity differences in this thin layer produce noticeable effects in spite of the small viscosity.<sup>1</sup> The English translation mostly calls it the transition layer. Today it is called the boundary layer.</p>
+<p>where μ is the viscosity, u is the velocity along the surface and y is the distance from the surface. Although μ is small, τ is not negligible when the gradient is sufficiently large. Prandtl [1] showed that the large velocity differences in this thin layer produce noticeable effects in spite of the small viscosity. The English translation mostly calls it the transition layer. It is now called the boundary layer.</p>
 
-<h2>How thin is it?</h2>
+<h2>Thickness of the boundary layer</h2>
 
-<p>The influence of the surface spreads outward through viscosity. In a time t it spreads a distance of about √(νt). Fluid moving at speed U takes a time x/U to travel a distance x from the leading edge. The thickness of the boundary layer is therefore proportional to √(νx/U).</p>
+<p>The influence of the surface spreads outward due to viscosity. During a time t, it spreads over a distance of approximately √(νt), where ν is the kinematic viscosity. The fluid with a velocity U takes a time x/U to travel a distance x from the leading edge. Thus, the thickness of the boundary layer is proportional to √(νx/U).</p>
 
-<p>The constant comes from solving the equations. In 1908, Prandtl’s student Blasius reduced laminar flow over a flat plate to a single ordinary differential equation.</p>
+<p>The constant of proportionality is obtained by solving the governing equations. Blasius [2], a student of Prandtl, reduced the laminar flow over a flat plate to a single ordinary differential equation in 1908 as follows:</p>
 
 <div class="eq">$$\begin{aligned}&f'''+\tfrac12\,f f''=0\\[4pt]&f(0)=f'(0)=0,\quad f'(\infty)=1\end{aligned}$$</div>
 
-<p>Here f′ is u/U, and the variable is η = y√(U/νx). Define the thickness δ₉₉ as the height where the velocity reaches 99% of the outer velocity. This gives the following.</p>
+<p>where f′ is the normalized velocity u/U and the variable is η = y√(U/νx). Here, the thickness δ₉₉ is defined as the height at which the velocity reaches 99% of the outer velocity. The solution gives</p>
 
 <div class="eq">$$\delta_{99}\approx 4.91\,\sqrt{\frac{\nu x}{U}}=\frac{4.91\,x}{\sqrt{Re_x}}$$</div>
 
-<p>Re<sub>x</sub> = Ux/ν is the Reynolds number based on the distance from the leading edge.</p>
+<p>where Re<sub>x</sub> = Ux/ν is the Reynolds number based on the distance from the leading edge.</p>
 
 <figure data-figure="blasius"></figure>
 
-<p>When air flows over a flat plate at 10&nbsp;m/s, the layer is about 1.9&nbsp;mm thick at 10&nbsp;cm from the leading edge. For water at 1&nbsp;m/s, it is about 1.6&nbsp;mm at the same place. Within that thin layer, the velocity rises from zero to the outer velocity.</p>
+<p>In Fig. 1, the boundary layer becomes thinner as the Reynolds number increases, whereas the velocity at the surface remains zero. When air flows at 10&nbsp;m/s, the thickness is approximately 1.9&nbsp;mm at 10&nbsp;cm from the leading edge. For water at 1&nbsp;m/s, it is approximately 1.6&nbsp;mm at the same position. The velocity increases from zero to the outer velocity within this thin layer.</p>
 
-<p>This formula applies only to laminar flow over a smooth flat plate at constant pressure. The flow usually starts to become turbulent when Re<sub>x</sub> is near 5×10⁵. After that, the layer thickens faster.</p>
+<p>Note that this relation is valid only for a laminar flow over a smooth flat plate at constant pressure. The flow usually starts to become turbulent when Re<sub>x</sub> is near 5×10⁵. The layer then thickens more rapidly.</p>
 
-<h2>The first drag calculation</h2>
+<h2>Drag on a flat plate</h2>
 
-<p>Prandtl had already calculated the drag on a flat plate in his 1904 paper. For a plate of width b and length ℓ, he gave this formula.</p>
+<p>Prandtl [1] had already calculated the drag on a flat plate in the 1904 paper. For a plate with a width b and a length ℓ, the drag is given by</p>
 
 <div class="eq">$$R=1.1\,b\,\sqrt{\mu\rho\,\ell\,U^3}$$</div>
 
-<p>An accurate solution of the Blasius equation gives a coefficient of 1.328 for both sides of the plate together. Prandtl’s value is about 17% lower. That is how close a numerical calculation came in the days before computers.</p>
+<p>where ρ is the density. An accurate solution of the Blasius equation gives a coefficient of 1.328 for both sides of the plate. The value of Prandtl is approximately 17% lower, although it was obtained before computers were available.</p>
 
-<h2>Why does the flow separate?</h2>
+<h2>Flow separation due to a pressure increase</h2>
 
-<p>The effect of the boundary layer does not end with surface friction. Consider a region where the pressure rises along the flow, such as the rear of a cylinder. The outer fluid spends its kinetic energy to move into the higher pressure. The fluid in the boundary layer has already lost much of its energy. It cannot go in, so it is pushed aside. This is separation.</p>
+<p>The effect of the boundary layer is not limited to surface friction. On the rear side of a cylinder, the pressure increases along the flow. The outer fluid uses its kinetic energy to move into the region of higher pressure. In contrast, the fluid in the boundary layer has already lost a large part of its kinetic energy. As a result, it cannot enter this region and is deflected away from the surface. This is flow separation.</p>
 
-<p>Separation leaves a wide wake behind the body and changes the whole flow. Prandtl argued that changing the viscosity changes only the thickness of the layer, and everything else stays the same. The pattern of the flow remains even as the viscosity approaches zero. This is why the theory without viscosity was so far from reality.</p>
+<p>The separation generates a wide wake behind the body and changes the entire flow. Prandtl [1] argued that a change in viscosity affects only the thickness of the layer. The flow pattern is retained even when the viscosity approaches zero. This is why the inviscid solution is significantly different from the real flow.</p>
 
-<h2>A 1.5&nbsp;m tank</h2>
+<h2>Experiments in a 1.5&nbsp;m tank</h2>
 
-<p>He compared the theory with experiments. A paddle wheel drove water through a tank 1.5&nbsp;m long, and fine, mica-like scales of iron ore were suspended in the water. The way the scales reflect light reveals the vortices.</p>
+<p>Prandtl [1] compared the theory with experiments. A paddle wheel drove water through a tank with a length of 1.5&nbsp;m, and fine scales of micaceous iron ore were suspended in the water. Because the reflection of light depends on the orientation of the scales, the vortices become visible.</p>
 
-<p>The most striking experiment used a narrow slot in a cylinder. When a little water was drawn out through the slot, the boundary layer on that side disappeared, and the separation disappeared with it. The flow stayed on the surface until it reached the slot. Only a very little water entered the cylinder.</p>
+<p>The most striking experiment used a cylinder with a narrow slot. When a small amount of water was drawn out through the slot, the boundary layer on that side was removed. As a result, the separation was eliminated. The flow closely followed the surface up to the slot, although only a very little water entered the cylinder.</p>
 
-<h2>Back to the home page</h2>
+<h2>Summary</h2>
 
-<p>The streamlines on the <a href="#home">home page</a> show the flow outside the boundary layer. They are close to reality as long as the flow stays attached to the surface. What is missing is one thin layer around the cylinder. That layer creates friction, makes the flow separate, and produces drag.</p>
+<p>The streamlines on the <a href="#home">home page</a> represent the flow outside the boundary layer. They are close to the real flow when the flow is attached to the surface. However, one thin layer around the cylinder is missing. This layer generates friction, causes the flow to separate and thereby produces drag.</p>
 
 <section class="refs">
 <h2>References</h2>
@@ -63,5 +63,5 @@
 <li>H. Blasius, “Grenzschichten in Flüssigkeiten mit kleiner Reibung,” <i>Z. Math. Phys.</i> 56, 1–37 (1908). English translation: NACA TM 1256 (1950).</li>
 <li>J. D. Anderson Jr., <a href="https://physicstoday.aip.org/features/ludwig-prandtls-boundary-layer" target="_blank" rel="noopener noreferrer">“Ludwig Prandtl’s Boundary Layer,”</a> <i>Physics Today</i>, December 2005.</li>
 </ol>
-<p>The figure and the values 4.91 and 1.328 come from direct integration of the Blasius equation. The thickness examples use ν&nbsp;=&nbsp;1.5×10⁻⁵&nbsp;m²/s for air and ν&nbsp;=&nbsp;1.0×10⁻⁶&nbsp;m²/s for water.</p>
+<p>Fig. 1 and the values of 4.91 and 1.328 were obtained by direct integration of the Blasius equation. In the thickness examples, ν is 1.5×10⁻⁵&nbsp;m²/s for air and 1.0×10⁻⁶&nbsp;m²/s for water.</p>
 </section>
