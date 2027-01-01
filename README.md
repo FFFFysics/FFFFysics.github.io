@@ -3,7 +3,10 @@
 > Chasing **Flow, Flux, Field, and Force** — toward electromagnetic space propulsion.
 
 <p align="center">
-  <img src="assets/ffffysics-lockup.png" alt="FFFFysics" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/SVG/FFFFysics_logo_white.svg">
+    <img src="logo/SVG/FFFFysics_logo_color.svg" alt="FFFFysics" width="420">
+  </picture>
 </p>
 
 A static research and knowledge archive at the intersection of continuum mechanics and plasma physics.
@@ -35,8 +38,9 @@ FFFFysics.github.io/
 ├── journal/
 │   ├── prandtl-boundary-layer.en.html
 │   └── prandtl-boundary-layer.ko.html
+├── logo/            vector logo, icons and favicon set (see logo/README.md)
 └── assets/
-    ├── ffffysics-mark.svg
+    ├── ffffysics-mark.png
     └── ffffysics-lockup.png
 ```
 
