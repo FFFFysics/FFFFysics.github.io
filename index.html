@@ -345,7 +345,7 @@ a.row{color:inherit;text-decoration:none}
     <div class="content-shell">
 
       <section class="home-stage" id="homeStage">
-        <div class="home-figure" id="homeFigure"><canvas id="mhdCanvas" role="img" aria-label="Interactive figure: flow and magnetic field around a current-carrying cylinder"></canvas></div>
+        <div class="home-figure" id="homeFigure"><canvas id="mhdCanvas" role="img" aria-label="Interactive figure: flow around a cylinder, magnetic flux through a surface, magnetic field, and the force between two currents"></canvas></div>
         <div class="home-foot">
           <h1 class="home-title"><strong>FFFF</strong>ysics</h1>
           <div class="home-lens">
@@ -1260,9 +1260,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.
    Flow    contours of psi: stream + doublet + vortex with its
            Milne-Thomson images, so r = a stays an exact streamline
    Flux    contours of psi_B, the flux function of two line currents
-           with uniform-density cores
+           with uniform-density cores. The pointer moves a surface; the
+           flux through it is the difference of psi_B between its ends,
+           and the tube of field lines that it catches is filled
    Field   B = grad(psi_B) x z on a lattice
-   Force   Ampere's force between the two wires, F ~ I1 I2 / d
+   Force   Ampere's force between two thin wires. The arrows are all
+           there is, and their length is proportional to I1 I2 / d
 
    Contours are evenly spaced in psi, so line density is speed (Flow) or
    field strength (Flux). Flow draws only the few lines that meet the
@@ -1280,9 +1283,14 @@ const homeMHD=(()=>{
   const RAKE=5;           // streamlines on each side of the axis
   const FAINT=.52;        // field arrows stop below this fraction of B0
   const SPEED=70;         // free stream on screen, px/s
+  const STEP=.17;         // flux between neighbouring field lines, in a B0
+  const NEAR=.8;          // closest approach of the wires in the force figure, in a
+  const PULL=1.5;         // length of a force arrow at distance a, in a
+  const SPAN=1.15;        // width of the surface in the flux figure, in a
 
   let active=false,raf=0,w=1,h=1,prev=0,clock=0,mode='FLOW',readAt=-1e9;
   let cx=0,cy=0,a=60,rc=16,gap=11;
+  let body=60;            // drawn radius of the cylinder; it shrinks to a thin wire for Force
   let spin=1,sign=1;      // eased and target orientation of the probe
   let maxDpr=2,slow=0,seen=0;   // canvas resolution, lowered on machines that cannot keep up
   const probe={x:0,y:0},pointer={x:0,y:0,inside:false};
@@ -1321,33 +1329,95 @@ const homeMHD=(()=>{
   }
 
   /* ---- contours at ref + (n + 1/2) step, lo <= n <= hi (marching squares) ---- */
-  let buf=new Float32Array(0);
-  function contours(fn,step,color,width,ref=0,lo=-1e4,hi=1e4){
-    const s=4,nx=Math.ceil(w/s)+1,ny=Math.ceil(h/s)+1;
-    if(buf.length<nx*ny)buf=new Float32Array(nx*ny);
-    for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++)buf[k++]=(fn(i*s,j*s)-ref)/step-.5;
-    ctx.beginPath();
+  const CELL=4;let buf=new Float32Array(0);
+  function trace(path,f,nx,ny,lo,hi,keep){
+    const s=CELL;
     for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
-      const k=j*nx+i,A=buf[k],B=buf[k+1],C=buf[k+nx+1],D=buf[k+nx];
+      const k=j*nx+i,A=f[k],B=f[k+1],C=f[k+nx+1],D=f[k+nx];
       const top=Math.min(hi,Math.floor(Math.max(A,B,C,D)));
       for(let L=Math.max(lo,Math.ceil(Math.min(A,B,C,D)));L<=top;L++){
         const m=(A>L?1:0)|(B>L?2:0)|(C>L?4:0)|(D>L?8:0);
-        if(m===0||m===15)continue;
+        if(m===0||m===15||keep&&!keep(L,i*s,j*s))continue;
         const x=i*s,y=j*s;
         const tx=x+s*(L-A)/(B-A),ry=y+s*(L-B)/(C-B),bx=x+s*(L-D)/(C-D),ly=y+s*(L-A)/(D-A);
         switch(m){
-          case 1:case 14:ctx.moveTo(x,ly);ctx.lineTo(tx,y);break;
-          case 2:case 13:ctx.moveTo(tx,y);ctx.lineTo(x+s,ry);break;
-          case 3:case 12:ctx.moveTo(x,ly);ctx.lineTo(x+s,ry);break;
-          case 4:case 11:ctx.moveTo(x+s,ry);ctx.lineTo(bx,y+s);break;
-          case 6:case 9:ctx.moveTo(tx,y);ctx.lineTo(bx,y+s);break;
-          case 7:case 8:ctx.moveTo(x,ly);ctx.lineTo(bx,y+s);break;
-          case 5:ctx.moveTo(x,ly);ctx.lineTo(tx,y);ctx.moveTo(x+s,ry);ctx.lineTo(bx,y+s);break;
-          case 10:ctx.moveTo(tx,y);ctx.lineTo(x+s,ry);ctx.moveTo(x,ly);ctx.lineTo(bx,y+s);break;
+          case 1:case 14:path.moveTo(x,ly);path.lineTo(tx,y);break;
+          case 2:case 13:path.moveTo(tx,y);path.lineTo(x+s,ry);break;
+          case 3:case 12:path.moveTo(x,ly);path.lineTo(x+s,ry);break;
+          case 4:case 11:path.moveTo(x+s,ry);path.lineTo(bx,y+s);break;
+          case 6:case 9:path.moveTo(tx,y);path.lineTo(bx,y+s);break;
+          case 7:case 8:path.moveTo(x,ly);path.lineTo(bx,y+s);break;
+          case 5:path.moveTo(x,ly);path.lineTo(tx,y);path.moveTo(x+s,ry);path.lineTo(bx,y+s);break;
+          case 10:path.moveTo(tx,y);path.lineTo(x+s,ry);path.moveTo(x,ly);path.lineTo(bx,y+s);break;
         }
       }
     }
+  }
+  function contours(fn,step,color,width,ref=0,lo=-1e4,hi=1e4){
+    const s=CELL,nx=Math.ceil(w/s)+1,ny=Math.ceil(h/s)+1;
+    if(buf.length<nx*ny)buf=new Float32Array(nx*ny);
+    for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++)buf[k++]=(fn(i*s,j*s)-ref)/step-.5;
+    ctx.beginPath();trace(ctx,buf,nx,ny,lo,hi);
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+
+  /* ---- flux through a surface ---- */
+  const gate={x:0,y:0};           // centre of the surface; it points at the cylinder
+  const map={key:'',f:new Float32Array(0),lines:null,nx:0,ny:0};
+  const level=(x,y)=>psiB(x,y)/STEP-.5;
+  function surface(){
+    const dx=gate.x-cx,dy=gate.y-cy,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,l=a*SPAN/2;
+    const x1=gate.x-ux*l,y1=gate.y-uy*l,x2=gate.x+ux*l,y2=gate.y+uy*l;
+    return{x1,y1,x2,y2,v1:level(x1,y1),v2:level(x2,y2)};
+  }
+  const flux=()=>{const g=surface();return Math.abs(g.v2-g.v1)*STEP;};     // in a B0, per unit length
+  function drawFlux(){
+    const s=CELL,nx=Math.ceil(w/s)+1,ny=Math.ceil(h/s)+1,key=[w,h,probe.x.toFixed(1),probe.y.toFixed(1),spin.toFixed(3)].join();
+    if(key!==map.key){            // the wires rarely move here, so the lines are kept
+      if(map.f.length<nx*ny)map.f=new Float32Array(nx*ny);
+      for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++)map.f[k++]=level(i*s,j*s);
+      map.key=key;map.lines=new Path2D();trace(map.lines,map.f,nx,ny,-1e4,1e4);
+    }
+    ctx.strokeStyle=PALE;ctx.lineWidth=1;ctx.stroke(map.lines);
+    const g=surface(),lo=Math.min(g.v1,g.v2),hi=Math.max(g.v1,g.v2),f=map.f;
+    // Above the saddle, parallel currents have two separate loops per level: keep the one on this side.
+    let keep=null,roof=()=>hi;      // roof: where the tube ends on the other side of the saddle
+    if(spin>.02){
+      const q=1/(1+spin),px=probe.x-cx,py=probe.y-cy,sx=cx+px*q,sy=cy+py*q,vs=level(sx,sy);
+      const side=(x,y)=>(x-sx)*px+(y-sy)*py>0,mine=g.v1>g.v2?side(g.x1,g.y1):side(g.x2,g.y2);
+      keep=(v,x,y)=>v<=vs||side(x,y)===mine;
+      roof=(x,y)=>side(x,y)===mine?hi:Math.min(hi,vs);
+    }
+    // the tube: every cell clipped to lo <= psi <= hi
+    const cut=(P,c,up)=>{const o=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],p=up?A[2]>=c:A[2]<=c,q=up?B[2]>=c:B[2]<=c;if(p)o.push(A);if(p!==q){const t=(c-A[2])/(B[2]-A[2]);o.push([A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1]),c]);}}return o;};
+    ctx.beginPath();
+    for(let j=0;j<ny-1;j++){
+      let run=-1;const y=j*s,flush=i=>{if(run>=0){ctx.rect(run*s,y,(i-run)*s,s);run=-1;}};
+      for(let i=0;i<nx-1;i++){
+        const k=j*nx+i,A=f[k],B=f[k+1],C=f[k+nx+1],D=f[k+nx],mn=Math.min(A,B,C,D),mx=Math.max(A,B,C,D),x=i*s;
+        const top=mx<lo?lo:roof(x+s/2,y+s/2);
+        if(mx<lo||mn>top){flush(i);continue;}
+        if(mn>=lo&&mx<=top){if(run<0)run=i;continue;}
+        flush(i);
+        const P=cut(cut([[x,y,A],[x+s,y,B],[x+s,y+s,C],[x,y+s,D]],lo,true),top,false);
+        if(P.length>2){ctx.moveTo(P[0][0],P[0][1]);for(let n=1;n<P.length;n++)ctx.lineTo(P[n][0],P[n][1]);ctx.closePath();}
+      }
+      flush(nx-1);
+    }
+    ctx.fillStyle='rgba(13,217,210,.11)';ctx.fill();
+    ctx.beginPath();trace(ctx,f,nx,ny,Math.ceil(lo),Math.floor(hi),keep);ctx.strokeStyle=CYAN;ctx.lineWidth=1.4;ctx.stroke();
+    fade();
+    // the surface seen edge-on, and the sense in which each line passes it
+    ctx.beginPath();ctx.moveTo(g.x1,g.y1);ctx.lineTo(g.x2,g.y2);ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.stroke();
+    const o={x:0,y:0};let lx=-99,ly=-99;ctx.beginPath();
+    for(let L=Math.ceil(lo);L<=hi;L++){
+      let p=0,q=1;const up=g.v2>g.v1;
+      for(let n=0;n<18;n++){const t=(p+q)/2;if(level(g.x1+t*(g.x2-g.x1),g.y1+t*(g.y2-g.y1))<L===up)p=t;else q=t;}
+      const x=g.x1+p*(g.x2-g.x1),y=g.y1+p*(g.y2-g.y1);if(Math.hypot(x-lx,y-ly)<9)continue;      // no room for another arrowhead
+      lx=x;ly=y;bvec(x,y,o);const m=Math.hypot(o.x,o.y)||1;
+      head(x+o.x/m*15,y+o.y/m*15,o.x/m,o.y/m,11,4.4);
+    }
+    ctx.fillStyle=CYAN;ctx.fill();
   }
 
   /* ---- tracers: cyan strokes carried along the streamlines ---- */
@@ -1412,18 +1482,18 @@ const homeMHD=(()=>{
     ctx.beginPath();for(let i=0;i<heads.length;i+=4)head(heads[i],heads[i+1],heads[i+2],heads[i+3],6,2.4);
     ctx.fillStyle=CYAN;ctx.fill();
   }
-  function forceArrow(x,y,r,ux,uy,len){
-    const x0=x+ux*(r+3),y0=y+uy*(r+3),x1=x0+ux*len,y1=y0+uy*len;
-    for(const [c,lw] of [['#fff',9],[INK,1.6]]){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-ux*4,y1-uy*4);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.stroke();}
-    ctx.beginPath();head(x1+ux*6,y1+uy*6,ux,uy,16,6);ctx.fillStyle=CYAN;ctx.fill();
+  // The arrow lies outside the pair, so nothing limits its length. inward: the tip touches the wire.
+  function forceArrow(x,y,ux,uy,len,inward){
+    const s=inward?-1:1,r=rc+4,H=Math.min(20,len*.7),p=inward?r+len:r,q=inward?r:r+len;
+    ctx.beginPath();ctx.moveTo(x+ux*p,y+uy*p);ctx.lineTo(x+ux*(q-s*H*.7),y+uy*(q-s*H*.7));
+    ctx.strokeStyle=INK;ctx.lineWidth=1.6+len/a*.5;ctx.stroke();
+    ctx.beginPath();head(x+ux*q,y+uy*q,s*ux,s*uy,H,H*.38);ctx.fillStyle=CYAN;ctx.fill();
   }
+  // exactly 1/d: the length is never clipped
   function drawForce(){
-    const dx=probe.x-cx,dy=probe.y-cy,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,f=spin*a/d;
-    // parallel currents attract: the arrows share the gap without crossing
-    const room=(d-a-rc)/2-16,len=Math.abs(f)*a*2.1;
-    const L=f>0?Math.min(len,Math.max(0,room)):len,s=f>0?1:-1;
-    if(L<14)return;
-    forceArrow(cx,cy,a,s*ux,s*uy,L);forceArrow(probe.x,probe.y,rc,-s*ux,-s*uy,L);
+    const dx=probe.x-cx,dy=probe.y-cy,d=Math.hypot(dx,dy),len=PULL*a*a/d*Math.abs(spin),ux=dx/d,uy=dy/d;
+    if(len<1)return;
+    forceArrow(cx,cy,-ux,-uy,len,spin>0);forceArrow(probe.x,probe.y,ux,uy,len,spin>0);
   }
 
   // contours run off the sides but fade out above and below
@@ -1440,40 +1510,56 @@ const homeMHD=(()=>{
     const d=Math.hypot(probe.x-cx,probe.y-cy)/a,same=sign>0;
     const c={
       FLOW:['Where streamlines crowd, the flow is faster. The small ring is a vortex; click to reverse it.','Peak speed on the cylinder',peakSpeed().toFixed(2)+' U'],
-      FLUX:['Field lines of two '+(same?'parallel':'opposite')+' currents, at equal steps of flux.','Wire separation',d.toFixed(2)+' a'],
+      FLUX:['Flux is how much passes through a surface. The more lines it catches, the larger the flux.','Flux through the surface',flux().toFixed(2)+' aB₀'],
       FIELD:['Direction and strength of B around two '+(same?'parallel':'opposite')+' currents, drawn where it is strong.','Cylinder’s field at the wire',(1/d).toFixed(2)+' B₀'],
-      FORCE:[same?'Parallel currents attract, equally and oppositely.':'Opposite currents repel, equally and oppositely.','Force per length',(1/d).toFixed(2)+' I₂B₀']
+      FORCE:[(same?'Parallel currents attract':'Opposite currents repel')+', equally and oppositely. Halve the distance and the force doubles.','Distance '+d.toFixed(2)+', force',(1/d).toFixed(2)]
     }[mode];
     captionEl.textContent=c[0];valueEl.innerHTML=c[1]+' <b>'+c[2]+'</b>';
   }
 
   /* ---- frame ---- */
+  // where the second wire goes: the pointer, or a slow drift so the figure is never frozen
   function target(){
+    const t=clock*.22;
+    if(mode==='FLUX')return[cx+a*2.5,cy-a*.9];          // at rest; here the pointer moves the surface
+    if(mode==='FORCE'){
+      const q=-.3+.12*Math.sin(t*1.7),r=a*(2.4-1.3*Math.cos(t*2.4));
+      const dx=pointer.inside?pointer.x-cx:r*Math.cos(q),dy=pointer.inside?pointer.y-cy:r*Math.sin(q),d=Math.hypot(dx,dy)||1;
+      // stop where the outer end of the arrow, at d + rc + 4 + K/d, would leave the page
+      const E=Math.min((dx>0?w-cx:cx)/Math.abs(dx/d||1e-9),(dy>0?h-cy:cy)/Math.abs(dy/d||1e-9))-rc-12;
+      const m=Math.min(d,(E+Math.sqrt(Math.max(0,E*E-4*PULL*a*a)))/2)/d;
+      return[cx+dx*m,cy+dy*m];
+    }
     if(pointer.inside)return[pointer.x,pointer.y];
-    const t=clock*.22;      // idle: a slow drift so the figure is never frozen
     return[cx+a*(2.35+.35*Math.cos(t)),cy-a*(1.05+.5*Math.sin(t*1.3))];
   }
-  function place(k){
-    let [tx,ty]=target();
-    let dx=tx-cx,dy=ty-cy,d=Math.hypot(dx,dy);const min=a+rc+14;
+  // ease p towards a point, but never closer than min to the cylinder axis
+  function approach(p,to,min,k){
+    let [tx,ty]=to,dx=tx-cx,dy=ty-cy,d=Math.hypot(dx,dy);
     if(d<1){dx=0;dy=-1;d=1}
     if(d<min){tx=cx+dx/d*min;ty=cy+dy/d*min}
-    probe.x+=(tx-probe.x)*k;probe.y+=(ty-probe.y)*k;
-    dx=probe.x-cx;dy=probe.y-cy;d=Math.hypot(dx,dy)||1;      // easing across the cylinder
-    if(d<min){probe.x=cx+dx/d*min;probe.y=cy+dy/d*min}
+    p.x+=(tx-p.x)*k;p.y+=(ty-p.y)*k;
+    dx=p.x-cx;dy=p.y-cy;d=Math.hypot(dx,dy)||1;              // easing across the cylinder
+    if(d<min){p.x=cx+dx/d*min;p.y=cy+dy/d*min}
+  }
+  function place(k){
+    approach(probe,target(),mode==='FORCE'?NEAR*a:a+rc+14,k);
+    const q=-2.2+.75*Math.sin(clock*.3),r=a*(2+.3*Math.sin(clock*.41));
+    approach(gate,pointer.inside?[pointer.x,pointer.y]:[cx+r*Math.cos(q),cy+r*Math.sin(q)],a*(1+SPAN/2)+5,k);
   }
   function draw(t,still){
     const dt=still?0:Math.min(.05,(t-(prev||t))/1000);prev=t;clock+=dt;
     place(still?1:1-Math.exp(-dt/.09));
     spin+=(sign-spin)*(still?1:1-Math.exp(-dt/.16));
+    body+=((mode==='FORCE'?rc:a)-body)*(still?1:1-Math.exp(-dt/.12));
     ctx.fillStyle='#fff';ctx.fillRect(0,0,w+1,h+1);
     if(mode==='FLOW'){
       contours(psiFlow,gap,INK,1,psiFlow(0,cy),-RAKE,RAKE-1);
       if(!reduced){advect(dt);drawTracers()}
-    }else if(mode==='FLUX'){contours(psiB,.36,INK,1);fade()}
+    }else if(mode==='FLUX')drawFlux();
     else if(mode==='FIELD')drawField();
-    else{contours(psiB,.5,PALE,1);fade();drawForce()}
-    wire(cx,cy,a,1);wire(probe.x,probe.y,rc,spin);
+    else drawForce();
+    wire(cx,cy,body,1);wire(probe.x,probe.y,rc,spin);
     if(still||t-readAt>120){readAt=t;caption()}
   }
   // most of 30 frames slower than 40 fps: drop the canvas resolution one step
@@ -1498,7 +1584,7 @@ const homeMHD=(()=>{
     w=r.width;h=r.height;scale();
     a=Math.max(40,Math.min(w*.085,h*.16));rc=a*.17;gap=a*.27;
     cx=w*(w<640?.4:.5);cy=h*.53;
-    [probe.x,probe.y]=target();
+    [probe.x,probe.y]=target();gate.x=cx-a*2;gate.y=cy-a;body=mode==='FORCE'?rc:a;
     tracers=Array.from({length:3},(_,i)=>seed({},i*4));
     prev=0;draw(performance.now(),true);
   }
@@ -1516,7 +1602,11 @@ const homeMHD=(()=>{
   tabs.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.heroMode)));
   figure.addEventListener('pointermove',track);
   figure.addEventListener('pointerleave',()=>{pointer.inside=false;still()});
-  figure.addEventListener('click',e=>{track(e);sign=-sign;still()});
+  figure.addEventListener('click',e=>{
+    track(e);
+    if(mode!=='FLUX'||e.pointerType!=='touch')sign=-sign;    // a tap only moves the surface
+    still();
+  });
   new ResizeObserver(resize).observe(figure);
   return{setActive,setMode};
 })();
