@@ -14,6 +14,30 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ffffysics.github.io/assets/ffffysics-lockup.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<script>
+/* Colour theme: the reader's choice, or else the system setting. Set here, before the first paint. */
+window.theme=(()=>{
+  const KEY='ffp-theme',root=document.documentElement,system=matchMedia('(prefers-color-scheme: dark)');
+  let choice=null;try{choice=localStorage.getItem(KEY)}catch(e){}
+  if(choice!=='light'&&choice!=='dark')choice=null;
+  const auto=()=>system.matches?'dark':'light';
+  const api={name:'',color:n=>getComputedStyle(root).getPropertyValue('--'+n).trim(),
+    set(t){
+      choice=t===auto()?null:t;              // the same as the system: follow it again
+      try{choice?localStorage.setItem(KEY,choice):localStorage.removeItem(KEY)}catch(e){}
+      apply();
+    }};
+  function apply(){
+    const t=choice||auto();if(t===api.name)return;
+    api.name=root.dataset.theme=t;
+    document.querySelector('meta[name=theme-color]').content=t==='dark'?'#111111':'#ffffff';
+    dispatchEvent(new Event('themechange'));
+  }
+  system.addEventListener('change',apply);apply();
+  return api;
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,9 +63,48 @@ window.MathJax = {
   --paper:#ffffff;
   --paper2:#fafafa;
   --tint:rgba(13,217,210,.035);
+  --ink2:#333333;
+  --danger:#9c3333;
+  --hover:rgba(17,17,17,.05);
+  --haze:rgba(255,255,255,.8);
+  --veil:rgba(17,17,17,.28);
+  /* figures: secondary lines, axes, lines behind, filled areas, negative contours */
+  --g1:#8a8a8a;
+  --g2:#bdbdbd;
+  --g3:#d5d5d5;
+  --fill:#f2f2f2;
+  --neg:#9a9a9a;
   --rail-w:220px;
   --inspector-w:390px;
 }
+/* screen only, so that a page printed from the dark theme is still black on white */
+@media screen{:root[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#ededed;
+  --muted:#a3a3a3;
+  --muted2:#8f8f8f;
+  --line:rgba(255,255,255,.15);
+  --line2:rgba(255,255,255,.36);
+  --acd:#0dd9d2;
+  --analogy:#a99be8;
+  --hyp:#dba24a;
+  --reject:#7d7d7d;
+  --paper:#111111;
+  --paper2:#191919;
+  --tint:rgba(13,217,210,.07);
+  --ink2:#cfcfcf;
+  --danger:#e48b8b;
+  --hover:rgba(255,255,255,.08);
+  --haze:rgba(17,17,17,.8);
+  --veil:rgba(0,0,0,.62);
+  --g1:#8a8a8a;
+  --g2:#565656;
+  --g3:#474747;
+  --fill:#242424;
+  --neg:#6e6e6e;
+}
+:root[data-theme=dark] .if-light,:root:not([data-theme=dark]) .if-dark{display:none}}
+@media print{.if-dark{display:none}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:'IBM Plex Sans','IBM Plex Sans KR',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
@@ -53,7 +116,7 @@ button{border:0;background:none}
 .app{display:grid;grid-template-columns:var(--rail-w) 1fr;height:100vh;transition:grid-template-columns .26s cubic-bezier(.4,0,.2,1)}
 .app.collapsed{grid-template-columns:0 1fr}
 .rail{border-right:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-width:0;white-space:nowrap;background:var(--paper);z-index:12}
-.rail-inner{width:var(--rail-w);padding:24px 22px 24px;display:flex;flex-direction:column;gap:30px;height:100%;opacity:1;transition:opacity .18s}
+.rail-inner{width:var(--rail-w);padding:24px 22px 24px;display:flex;flex-direction:column;gap:30px;height:100%;overflow-y:auto;scrollbar-width:none;opacity:1;transition:opacity .18s}
 .app.collapsed .rail-inner{opacity:0}
 .rail-top{display:flex;align-items:flex-start;justify-content:space-between}
 .brand{flex:none;line-height:0;display:inline-flex;text-decoration:none;transition:opacity .12s}
@@ -71,7 +134,7 @@ button{border:0;background:none}
 .about a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
 .about a:hover{text-decoration-color:var(--ac)}
 .icon-btn,.collapse-btn,.open-btn{background:none;border:none;cursor:pointer;color:var(--muted);padding:5px;line-height:0;transition:.12s}
-.icon-btn:hover,.collapse-btn:hover,.open-btn:hover{color:var(--ink);background:rgba(17,17,17,.05)}
+.icon-btn:hover,.collapse-btn:hover,.open-btn:hover{color:var(--ink);background:var(--hover)}
 .name{font-weight:500;font-size:15px;line-height:1.3}
 .name b{font-weight:600}
 .role{font-size:13px;color:var(--muted);margin-top:2px}
@@ -85,17 +148,18 @@ button{border:0;background:none}
 .pill{font-size:15px;color:var(--muted);padding:4px 0;cursor:pointer;transition:.12s}
 .pill:hover{color:var(--ink)}
 .pill.act{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px var(--ac)}
-.links{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:auto}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px;font-size:13px}
+.links{color:var(--muted);display:flex;flex-wrap:wrap;gap:5px 12px}
 .links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--acd)}
 
 .main{display:flex;flex-direction:column;min-width:0;overflow:auto;position:relative}
-.toolbar{display:flex;align-items:center;gap:8px;padding:0 36px;min-height:60px;position:sticky;top:0;background:#fff;z-index:9}
+.toolbar{display:flex;align-items:center;gap:8px;padding:0 36px;min-height:60px;position:sticky;top:0;background:var(--paper);z-index:9}
 .open-btn{display:none}.app.collapsed .open-btn{display:inline-flex}
 .crumb{font-size:14px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:500}
 .toolbar-spacer{flex:1}
 .search-wrap{display:none;position:relative;min-width:250px;margin-right:12px}
 .search-wrap.show{display:block}
-.search{width:100%;border:0;border-bottom:1px solid var(--line);padding:7px 28px 7px 0;font-size:14px;outline:none;background:#fff}
+.search{width:100%;border:0;border-bottom:1px solid var(--line);padding:7px 28px 7px 0;font-size:14px;outline:none;background:var(--paper)}
 .search:focus{border-color:var(--ink)}
 .search-x{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted);cursor:pointer;display:none}
 .search-wrap.has-value .search-x{display:block}
@@ -107,7 +171,7 @@ button{border:0;background:none}
 .desc{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55;max-width:62ch}
 .meta{display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
 .meta b{color:inherit;font-weight:400}
-.toggle{display:flex;border-bottom:1px solid var(--line);padding:0 36px;position:sticky;top:60px;background:#fff;z-index:8}
+.toggle{display:flex;border-bottom:1px solid var(--line);padding:0 36px;position:sticky;top:60px;background:var(--paper);z-index:8}
 .toggle button{border-bottom:1px solid transparent;margin:0 24px -1px 0;padding:8px 0 10px;cursor:pointer;font-size:15px;color:var(--muted)}
 .toggle button .n{display:none}
 .toggle button.act{color:var(--ink);border-bottom-color:var(--ink)}
@@ -149,12 +213,12 @@ button{border:0;background:none}
 .graph{padding:14px 36px 36px;display:none}.graph.show{display:block}
 .graph-frame{position:relative;min-height:560px;overflow:hidden}
 .graph-tools{position:absolute;right:0;top:0;display:flex;gap:2px;z-index:3}
-.graph-tools button{min-width:36px;height:36px;background:#fff;cursor:pointer;color:var(--muted);font-size:15px}
+.graph-tools button{min-width:36px;height:36px;background:var(--paper);cursor:pointer;color:var(--muted);font-size:15px}
 .graph-tools button:hover{border-color:var(--line2);color:var(--ink)}
 .graph svg{display:block;width:100%;height:560px;touch-action:none;user-select:none}
-.edge{cursor:pointer;transition:opacity .12s,stroke-width .12s}.edge:hover{stroke-width:2.2!important}.edge-label{font-size:12px;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.gnode{cursor:grab}.gnode:active{cursor:grabbing}.gnode circle{fill:#fff;stroke:var(--ink);stroke-width:1.2;transition:fill .12s}.gnode:hover circle{fill:var(--ac)}.glabel{font-size:13px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.gnode.selected circle{fill:var(--ac)}.gnode.selected .glabel{font-weight:500}
-.graph-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted);font-size:13px;background:rgba(255,255,255,.8)}.graph-empty.show{display:flex}
+.edge{cursor:pointer;transition:opacity .12s,stroke-width .12s}.edge:hover{stroke-width:2.2!important}.edge-label{font-size:12px;pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.gnode{cursor:grab}.gnode:active{cursor:grabbing}.gnode circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.2;transition:fill .12s}.gnode:hover circle{fill:var(--ac)}.glabel{font-size:13px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}.gnode.selected circle{fill:var(--ac)}.gnode.selected .glabel{font-weight:500}
+.graph-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted);font-size:13px;background:var(--haze)}.graph-empty.show{display:flex}
 
 .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:3px 7px;font-size:12px;color:var(--muted)}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--line2)}
@@ -163,35 +227,35 @@ button{border:0;background:none}
 .badge.hypothesis{color:var(--hyp);border-color:rgba(184,121,22,.35)}.badge.hypothesis::before{background:var(--hyp)}
 .badge.rejected{color:var(--reject)}.badge.rejected::before{background:var(--reject)}
 
-.inspector{position:fixed;right:0;top:0;bottom:0;width:min(var(--inspector-w),100vw);background:#fff;border-left:1px solid var(--line);z-index:30;transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.inspector{position:fixed;right:0;top:0;bottom:0;width:min(var(--inspector-w),100vw);background:var(--paper);border-left:1px solid var(--line);z-index:30;transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
 .inspector.open{transform:translateX(0);box-shadow:-8px 0 30px rgba(17,17,17,.06)}
 .inspector-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
 .inspector-kind{font-size:13px;color:var(--muted);}.inspector-close{margin-left:auto}
-.inspector-body{padding:20px 18px 60px;overflow:auto}.inspector-title{font-size:26px;font-weight:300;line-height:1.25;letter-spacing:-.02em}.inspector-id{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:13px;margin-top:6px;word-break:break-all}.inspector-summary{margin-top:18px;color:#333;font-size:15px;line-height:1.65}
+.inspector-body{padding:20px 18px 60px;overflow:auto}.inspector-title{font-size:26px;font-weight:300;line-height:1.25;letter-spacing:-.02em}.inspector-id{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:13px;margin-top:6px;word-break:break-all}.inspector-summary{margin-top:18px;color:var(--ink2);font-size:15px;line-height:1.65}
 .section{margin-top:24px}.section-h{font-size:13px;color:var(--muted);margin-bottom:8px}.section-p{font-size:15px;line-height:1.65;white-space:pre-wrap}.equation{font-family:'IBM Plex Mono',monospace;border-left:2px solid var(--ac);padding:12px 14px;background:var(--paper2);overflow:auto;font-size:13px}.taglist{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 6px;}
 .connection{border-top:1px solid var(--line);padding:10px 0;cursor:pointer}.connection:first-child{border-top:0}.connection:hover .connection-title{color:var(--acd)}.connection-top{display:flex;align-items:center;gap:8px}.connection-title{font-size:15px}.connection-note{font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
-.inspect-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}.small-btn{border:1px solid var(--line);padding:6px 8px;font-size:13px;cursor:pointer;color:var(--muted)}.small-btn:hover{border-color:var(--line2);color:var(--ink)}.small-btn.ac{border-color:var(--ac);color:var(--acd)}.small-btn.warn{border-color:rgba(184,121,22,.35);color:var(--hyp)}.small-btn.danger{border-color:rgba(160,50,50,.25);color:#9c3333}
+.inspect-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}.small-btn{border:1px solid var(--line);padding:6px 8px;font-size:13px;cursor:pointer;color:var(--muted)}.small-btn:hover{border-color:var(--line2);color:var(--ink)}.small-btn.ac{border-color:var(--ac);color:var(--acd)}.small-btn.warn{border-color:rgba(184,121,22,.35);color:var(--hyp)}.small-btn.danger{border-color:rgba(160,50,50,.25);color:var(--danger)}
 
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,17,17,.28)}.modal.open{display:flex}
-.modal-card{width:min(640px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 20px 70px rgba(17,17,17,.16)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:var(--veil)}.modal.open{display:flex}
+.modal-card{width:min(640px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 70px rgba(17,17,17,.16)}
 .modal-head{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.modal-title{font-size:16px;font-weight:500}.modal-close{margin-left:auto}
 .form{padding:18px 16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted);}.field input,.field textarea,.field select{border:1px solid var(--line);padding:8px 9px;outline:none;background:#fff;font-size:15px}.field textarea{min-height:86px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(13,217,210,.07)}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:var(--muted);}.field input,.field textarea,.field select{border:1px solid var(--line);padding:8px 9px;outline:none;background:var(--paper);font-size:15px}.field textarea{min-height:86px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(13,217,210,.07)}
 .form-note{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.75;border:1px solid var(--line);border-left:2px solid var(--ac);padding:10px 12px;background:var(--paper2)}
-.form-note code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:#fff;border:1px solid var(--line);padding:1px 5px}
+.form-note code{font-family:'IBM Plex Mono',monospace;font-size:13px;background:var(--paper);border:1px solid var(--line);padding:1px 5px}
 .form-note a{color:var(--acd)}
 .form-result{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
 .form-result .form-note{grid-column:auto}
 .form-result .ok{font-size:13px}
 .form-result .ok b{color:var(--acd)}
-.form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:4px}.form-actions button{border:1px solid var(--line);padding:9px 16px;font-size:13px;cursor:pointer}.form-actions .save{background:var(--ink);border-color:var(--ink);color:#fff}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;z-index:80;background:#111;color:#fff;padding:8px 12px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:4px}.form-actions button{border:1px solid var(--line);padding:9px 16px;font-size:13px;cursor:pointer}.form-actions .save{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;z-index:80;background:var(--ink);color:var(--paper);padding:8px 12px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 .scrim{display:none}
 
 
 /* ---- home: the figure, then the name under it, as in the logo ---- */
 .hidden{display:none!important}
-.home-stage{display:none;height:100vh;height:100svh;min-height:640px;flex-direction:column;background:#fff}
+.home-stage{display:none;height:100vh;height:100svh;min-height:640px;flex-direction:column;background:var(--paper)}
 .home-stage.show{display:flex}
 .home-figure{flex:1;min-height:0;position:relative;overflow:hidden;cursor:crosshair;touch-action:pan-y}
 .home-figure canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -211,11 +275,11 @@ button{border:0;background:none}
 .home-intro a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:5px}
 .home-intro a:hover{text-decoration-color:var(--ac)}
 /* ---- journal ---- */
-.lang-toggle{display:flex;gap:22px;margin-left:28px;font-size:14px}
-.lang-toggle button{position:relative;color:var(--muted);cursor:pointer;padding:0;transition:color .12s}
-.lang-toggle button::before{content:'';position:absolute;left:50%;top:-8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac);opacity:0;transition:opacity .16s}
-.lang-toggle button::after{content:'';position:absolute;inset:-14px -11px}
-.lang-toggle button:hover,.lang-toggle button[aria-pressed=true]{color:var(--ink)}.lang-toggle button[aria-pressed=true]::before{opacity:1}
+.lang-toggle{display:flex;gap:22px;margin-left:28px;font-size:14px}.theme-toggle{display:flex;gap:16px}
+.lang-toggle button,.theme-toggle button{position:relative;color:var(--muted);cursor:pointer;padding:0;transition:color .12s}
+.lang-toggle button::before,.theme-toggle button::before{content:'';position:absolute;left:50%;top:-8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac);opacity:0;transition:opacity .16s}
+.lang-toggle button::after{content:'';position:absolute;inset:-14px -11px}.theme-toggle button::after{content:'';position:absolute;inset:-12px -8px -6px}
+.lang-toggle button:hover,.lang-toggle button[aria-pressed=true],.theme-toggle button:hover,.theme-toggle button[aria-pressed=true]{color:var(--ink)}.lang-toggle button[aria-pressed=true]::before,.theme-toggle button[aria-pressed=true]::before{opacity:1}
 .repo,.desc,.row .ttl,.row .sub{word-break:keep-all}
 a.row{color:inherit;text-decoration:none}
 .row.plain{cursor:default}.row.plain .arr,.row.plain .trail{display:none}
@@ -243,7 +307,7 @@ a.row{color:inherit;text-decoration:none}
 .article .back{display:inline-block;margin-top:2em;font-size:15px}
 :focus-visible{outline:2px solid var(--acd);outline-offset:3px}
 .main.home-view .toolbar{position:absolute;padding:14px;min-height:0;background:none}
-.main.home-view .toolbar .open-btn{background:#fff}
+.main.home-view .toolbar .open-btn{background:var(--paper)}
 .main.home-view .crumb,.main.home-view .hd,.main.home-view .toggle,.main.home-view .subbar{display:none!important}
 
 @media(max-width:1100px){
@@ -263,7 +327,7 @@ a.row{color:inherit;text-decoration:none}
 @media(max-width:680px){
   .app{display:block}
   .main{height:100vh}
-  .app{grid-template-columns:0 1fr}.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}.rail-inner{opacity:1}.app.mobile-open .rail{transform:translateX(0)}.open-btn{display:inline-flex!important}.scrim{display:none;position:fixed;inset:0;background:rgba(17,17,17,.25);z-index:11}.app.mobile-open .scrim{display:block}
+  .app{grid-template-columns:0 1fr}.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1)}.rail-inner{opacity:1}.app.mobile-open .rail{transform:translateX(0)}.open-btn{display:inline-flex!important}.scrim{display:none;position:fixed;inset:0;background:var(--veil);z-index:11}.app.mobile-open .scrim{display:block}
   .toolbar{padding:10px 18px;flex-wrap:wrap}.search-wrap.show{display:block;order:3;flex:1 0 100%;min-width:0}.hd{padding:20px 18px 24px}.toggle{padding:0 18px;top:0;position:static}.subbar{padding:14px 18px 0}.subnote{width:100%;margin-left:0}.row{padding-left:18px;padding-right:18px}.about{padding:0 18px 40px}.about .lenses{gap:28px 20px}.article{padding:0 18px 64px}.empty{padding:18px}.graph{padding:10px 18px}.graph-frame{min-height:470px}.graph svg{height:470px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{grid-column:auto}.inspector{width:100vw}.action-btn.mobile-hide{display:none!important}
 }
 @media(max-width:359px){.about .lenses{grid-template-columns:minmax(0,240px)}}
@@ -276,16 +340,16 @@ a.row{color:inherit;text-decoration:none}
       <div class="rail-top">
         <a class="brand" id="brandLink" href="#home" aria-label="FFFFysics — home">
         <span id="brandSlot">
-        <svg class="symbol" width="104" height="66" viewBox="172 206 858 540" fill="none" stroke="#111" stroke-width="9" aria-hidden="true">
+        <svg class="symbol" width="104" height="66" viewBox="172 206 858 540" fill="none" stroke="var(--ink)" stroke-width="9" aria-hidden="true">
           <path d="M539 262V690M539 212v26M539 714v26" stroke-width="10"/>
           <path d="M539 362C560 300 615 268 672 268C770 268 833 372 833 487C833 610 755 707 662 707C605 707 556 670 539 616"/>
           <path d="M539 428C552 372 592 341 640 341C703 341 745 408 745 490C745 575 702 638 640 638C592 638 552 602 539 548"/>
           <path d="M660 495H900" stroke-dasharray="26 18"/>
           <path d="M180 502C390 518 400 420 505 420C570 420 610 480 668 537M180 541C390 548 400 446 508 446C570 446 610 500 668 537M180 580C390 584 400 473 510 473C560 473 610 505 668 537C780 590 880 614 1000 614"/>
           <path d="M644 487L892 320" stroke-width="13"/>
-          <path d="M919 298L875 311L891 320L896 340Z" fill="#0dd9d2" stroke="none"/>
-          <path d="M1024 614L994 600L1002 614L994 628Z" fill="#111" stroke="none"/>
-          <circle cx="633" cy="495" r="17" fill="#fff" stroke-width="10"/><circle cx="633" cy="495" r="8" fill="#0dd9d2" stroke="none"/>
+          <path d="M919 298L875 311L891 320L896 340Z" fill="var(--ac)" stroke="none"/>
+          <path d="M1024 614L994 600L1002 614L994 628Z" fill="var(--ink)" stroke="none"/>
+          <circle cx="633" cy="495" r="17" fill="var(--paper)" stroke-width="10"/><circle cx="633" cy="495" r="8" fill="var(--ac)" stroke="none"/>
         </svg>
         </span>
         </a>
@@ -308,7 +372,10 @@ a.row{color:inherit;text-decoration:none}
         <button class="pill" data-lens="FIELD">Field</button>
         <button class="pill" data-lens="FORCE">Force</button>
       </div>
-      <div class="links"><a href="https://github.com/FFFFysics/FFFFysics.github.io" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:iron7344@gmail.com">Email</a></div>
+      <div class="rail-foot">
+        <div class="theme-toggle" role="group" aria-label="Colour theme"><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div>
+        <div class="links"><a href="https://github.com/FFFFysics/FFFFysics.github.io" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:iron7344@gmail.com">Email</a></div>
+      </div>
     </div>
   </aside>
 
@@ -507,6 +574,13 @@ function today(){return new Date().toISOString().slice(0,10);}
 function isMobile(){return matchMedia('(max-width:680px)').matches;}
 function setCollapsed(c){if(isMobile())app.classList.toggle('mobile-open',!c);else{app.classList.toggle('collapsed',c);try{localStorage.setItem('ffp-rail',c?'1':'0')}catch(e){}}}
 document.getElementById('collapseBtn').onclick=()=>setCollapsed(true);
+const themeButtons=[...document.querySelectorAll('[data-set-theme]')];
+function showTheme(){
+  themeButtons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===theme.name));
+  document.querySelectorAll('[data-logo]').forEach(i=>{i.src=topicLogo(i.dataset.logo)});
+}
+themeButtons.forEach(b=>{b.onclick=()=>theme.set(b.dataset.setTheme)});
+addEventListener('themechange',showTheme);showTheme();
 document.getElementById('openBtn').onclick=()=>setCollapsed(false);
 document.getElementById('scrim').onclick=()=>app.classList.remove('mobile-open');
 try{if(localStorage.getItem('ffp-rail')==='1'&&!isMobile())app.classList.add('collapsed')}catch(e){}
@@ -669,6 +743,8 @@ async function setLang(lang){
 document.getElementById('langToggle').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 
 /* Figures used by journal entries */
+// a colour named in a caption: ink is black on white and white on black
+const inkWord=(light,dark)=>'<span class="if-light">'+light+'</span><span class="if-dark">'+dark+'</span>';
 const FIGURES={
   // Laminar flow over a flat plate, drawn to scale from the Blasius solution
   blasius(host,lang){
@@ -696,7 +772,7 @@ const FIGURES={
         profiles+='M'+n2(x)+' '+Y0+'V'+(Y0-TOP);
       }
       const edgeLabel=Math.min(Y0-y(1,4.90999)+4,Y0-10);
-      g.innerHTML='<g fill="none" stroke="#111"><path stroke="#bdbdbd" d="'+shafts+'"/><path d="'+profiles+'"/><path stroke-width="1.6" d="M'+X0+' '+Y0+'h'+L+'"/></g><path fill="#8a8a8a" d="'+heads+'"/><path fill="none" stroke="#0dd9d2" stroke-width="1.8" d="'+edge+'"/><g font-size="14" fill="#111"><text x="'+(X0+L+10)+'" y="'+n2(edgeLabel)+'">δ₉₉</text><text x="'+X0+'" y="'+(Y0+24)+'" fill="#666">'+T.lead+'</text><text x="'+(X0+L)+'" y="'+(Y0+24)+'" fill="#666" text-anchor="end">'+T.trail+'</text></g>';
+      g.innerHTML='<g fill="none" stroke="var(--ink)"><path stroke="var(--g2)" d="'+shafts+'"/><path d="'+profiles+'"/><path stroke-width="1.6" d="M'+X0+' '+Y0+'h'+L+'"/></g><path fill="var(--g1)" d="'+heads+'"/><path fill="none" stroke="var(--ac)" stroke-width="1.8" d="'+edge+'"/><g font-size="14" fill="var(--ink)"><text x="'+(X0+L+10)+'" y="'+n2(edgeLabel)+'">δ₉₉</text><text x="'+X0+'" y="'+(Y0+24)+'" fill="var(--muted)">'+T.lead+'</text><text x="'+(X0+L)+'" y="'+(Y0+24)+'" fill="var(--muted)" text-anchor="end">'+T.trail+'</text></g>';
       let k=Math.floor(Math.log10(Re)+1e-9),m=(Re/10**k).toFixed(1);if(m==='10.0'){m='1.0';k++}
       out.textContent=m+'×10'+sup(k)+',  '+T.out((490.999/Math.sqrt(Re)).toFixed(1));
     }
@@ -721,10 +797,10 @@ const FIGURES={
       for(let k=-Math.floor((3.15-30/S)/gapX);k<=3.1/gapX;k++)if(k)plus(px(k*gapX),Y-8);
       for(const q of [-1,1]){let X=gapX*q;while(Math.abs(X)<XM-.04){const m=-D*X/S,c=Math.hypot(1,m);plus(px(X)-8*m/c,py(X)+8/c);X+=q*15/(S*c);}}
       const x0=px(-3.15),x1=px(3.15);
-      g.innerHTML='<path fill="none" stroke="#8a8a8a" d="'+ions+'"/><g fill="none" stroke="#111"><path stroke-width="1.6" d="'+ball+'M'+n1(x0)+' '+Y+'H'+n1(x1)+'"/><path d="M'+cx+' '+(Y-D+4)+'V'+(Y-4)+'"/><path stroke="#bdbdbd" d="M'+n1(x0)+' '+P0+'H'+n1(x1)+'"/><path d="'+press+'"/><path d="M'+n1(x1-64)+' '+(Y+18)+'h52"/><path d="M'+n1(x0+1)+' '+(Y-15)+'h8m-4 0v15"/></g>'+
-        '<path fill="#111" d="M'+cx+' '+(Y-D+1)+'l-2.6 7h5.2zM'+cx+' '+(Y-1)+'l-2.6 -7h5.2zM'+n1(x1-4)+' '+(Y+18)+'l-9 -3l2 3l-2 3z"/>'+
-        '<path fill="none" stroke="#0dd9d2" stroke-width="1.8" d="M'+cx+' '+(Y-D-8)+'v-52"/><path fill="#0dd9d2" d="M'+cx+' '+(Y-D-70)+'l-4 12l4 -3l4 3z"/>'+
-        '<g font-size="14" fill="#111"><text x="'+(cx+8)+'" y="'+(Y-D/2+5)+'">d</text><text x="'+(cx+12)+'" y="'+(Y-D-52)+'">F</text><text x="'+n1(x1-84)+'" y="'+(Y+23)+'">V</text><text x="'+n1(x0+1)+'" y="'+(Y-22)+'">λ</text><text x="'+n1(x0)+'" y="'+(Y+23)+'" fill="#666">'+T.wall+'</text><text x="'+cx+'" y="40" fill="#666" text-anchor="middle">'+T.ball+'</text><text x="'+n1(x0)+'" y="'+(P0+24)+'" fill="#666">'+T.p+'</text><text x="'+n1(px(-.816))+'" y="'+(P0-10)+'" text-anchor="middle">+</text><text x="'+n1(px(.816))+'" y="'+(P0+20)+'" text-anchor="middle">−</text></g>';
+      g.innerHTML='<path fill="none" stroke="var(--g1)" d="'+ions+'"/><g fill="none" stroke="var(--ink)"><path stroke-width="1.6" d="'+ball+'M'+n1(x0)+' '+Y+'H'+n1(x1)+'"/><path d="M'+cx+' '+(Y-D+4)+'V'+(Y-4)+'"/><path stroke="var(--g2)" d="M'+n1(x0)+' '+P0+'H'+n1(x1)+'"/><path d="'+press+'"/><path d="M'+n1(x1-64)+' '+(Y+18)+'h52"/><path d="M'+n1(x0+1)+' '+(Y-15)+'h8m-4 0v15"/></g>'+
+        '<path fill="var(--ink)" d="M'+cx+' '+(Y-D+1)+'l-2.6 7h5.2zM'+cx+' '+(Y-1)+'l-2.6 -7h5.2zM'+n1(x1-4)+' '+(Y+18)+'l-9 -3l2 3l-2 3z"/>'+
+        '<path fill="none" stroke="var(--ac)" stroke-width="1.8" d="M'+cx+' '+(Y-D-8)+'v-52"/><path fill="var(--ac)" d="M'+cx+' '+(Y-D-70)+'l-4 12l4 -3l4 3z"/>'+
+        '<g font-size="14" fill="var(--ink)"><text x="'+(cx+8)+'" y="'+(Y-D/2+5)+'">d</text><text x="'+(cx+12)+'" y="'+(Y-D-52)+'">F</text><text x="'+n1(x1-84)+'" y="'+(Y+23)+'">V</text><text x="'+n1(x0+1)+'" y="'+(Y-22)+'">λ</text><text x="'+n1(x0)+'" y="'+(Y+23)+'" fill="var(--muted)">'+T.wall+'</text><text x="'+cx+'" y="40" fill="var(--muted)" text-anchor="middle">'+T.ball+'</text><text x="'+n1(x0)+'" y="'+(P0+24)+'" fill="var(--muted)">'+T.p+'</text><text x="'+n1(px(-.816))+'" y="'+(P0-10)+'" text-anchor="middle">+</text><text x="'+n1(px(.816))+'" y="'+(P0+20)+'" text-anchor="middle">−</text></g>';
     }
     new ResizeObserver(render).observe(host);
   },
@@ -733,9 +809,9 @@ const FIGURES={
   // from a numerical solution of Eqs. (2), (4), (5), (7), (10) of arXiv:2602.12832
   lift(host,lang){
     const T=lang==='ko'?{alt:'거리에 따른 정지 상태의 힘과 양력',v:'최대 속도 V₀',x:'거리 d (nm)',y:'힘 (nN)',st:'정지 시',li:'양력',sq:'V² 법칙',out:(v,d)=>v+' mm/s,  '+(d?'약 '+d+' nm부터 양력이 더 크다':'200 nm까지 정지 시 힘이 더 크다'),
-      caption:'거리에 따라 구가 받는 두 가지 힘. 검은 선은 멈춰 있을 때의 힘, 시안 선은 벽이 진동할 때 더해지는 양력의 시간 평균, 회색 점선은 제곱 법칙으로 구한 양력이다. 세로축은 로그 눈금이다. 점은 두 힘이 같아지는 곳이다. 속도를 올리면 시안 선이 점선에서 점점 멀어진다.'}
+      caption:'거리에 따라 구가 받는 두 가지 힘. '+inkWord('검은','흰')+' 선은 멈춰 있을 때의 힘, 시안 선은 벽이 진동할 때 더해지는 양력의 시간 평균, 회색 점선은 제곱 법칙으로 구한 양력이다. 세로축은 로그 눈금이다. 점은 두 힘이 같아지는 곳이다. 속도를 올리면 시안 선이 점선에서 점점 멀어진다.'}
       :{alt:'Static force and lift force as a function of distance',v:'Velocity amplitude V₀',x:'Distance d (nm)',y:'Force (nN)',st:'Static',li:'Lift',sq:'V² law',out:(v,d)=>v+' mm/s,  '+(d?'lift exceeds static force beyond '+d+' nm':'static force is larger up to 200 nm'),
-      caption:'Fig. 2. Variations of the forces on the sphere as a function of the distance d. Black line, static force; cyan line, time-averaged lift force; dashed line, lift force from the V² law. The dot marks the distance at which the static and lift forces are equal.'};
+      caption:'Fig. 2. Variations of the forces on the sphere as a function of the distance d. '+inkWord('Black','White')+' line, static force; cyan line, time-averaged lift force; dashed line, lift force from the V² law. The dot marks the distance at which the static and lift forces are equal.'};
     const CORR=[-.0002,-.0002,-.0004,-.0007,-.0011,-.0019,-.0032,-.0055,-.0092,-.0151,-.0243,-.0383,-.0587,-.0877,-.1275,-.1800,-.2468,-.3290,-.4267,-.5393,-.6655,-.8038,-.9525,-1.1100,-1.2748,-1.4457,-1.6216,-1.8017];
     const kT=.0256926,eps=78.4*8.8541878e-12,R=56.6e-6,lam=28e-9,De=1.60708e-9,LOW=1.95355;
     const still=d=>64*eps*Math.PI*R/lam*kT*kT*Math.tanh(.036/4/kT)*Math.tanh(.1/4/kT)*Math.exp(-d/lam)*1e9;
@@ -752,11 +828,11 @@ const FIGURES={
       for(const F of [.01,.1,1,10]){ticks+='M'+X0+' '+n1(py(F))+'h-5';text+='<text x="'+(X0-9)+'" y="'+n1(py(F)+5)+'" text-anchor="end">'+F+'</text>';}
       let lo=60,hi=200,cross=0;const diff=d=>lift(d*1e-9,V)-still(d*1e-9);
       if(diff(hi)>0){for(let i=0;i<40;i++){const m=(lo+hi)/2;diff(m)>0?hi=m:lo=m}cross=hi;}
-      const tags=[[T.st,still(2e-7),'#111'],[T.li,lift(2e-7,V),'#111'],[T.sq,law(2e-7,V),'#666']].map(t=>({t:t[0],y:py(t[1])+5,c:t[2]})).sort((a,b)=>a.y-b.y);
+      const tags=[[T.st,still(2e-7),'var(--ink)'],[T.li,lift(2e-7,V),'var(--ink)'],[T.sq,law(2e-7,V),'var(--muted)']].map(t=>({t:t[0],y:py(t[1])+5,c:t[2]})).sort((a,b)=>a.y-b.y);
       for(let k=0;k<20;k++)for(let i=0;i<2;i++){const o=18-(tags[i+1].y-tags[i].y);if(o>0){tags[i].y-=o/2;tags[i+1].y+=o/2;}}
-      g.innerHTML='<g fill="none" stroke="#111"><path stroke="#bdbdbd" d="M'+X0+' '+Y1+'V'+Y0+'H'+n1(X1)+ticks+'"/><path stroke="#8a8a8a" stroke-dasharray="4 4" d="'+line(d=>law(d,V))+'"/><path stroke-width="1.4" d="'+line(still)+'"/><path stroke="#0dd9d2" stroke-width="2" d="'+line(d=>lift(d,V))+'"/></g>'+
-        (cross?'<circle cx="'+n1(px(cross))+'" cy="'+n1(py(still(cross*1e-9)))+'" r="4" fill="#111"/>':'')+
-        '<g font-size="14" fill="#666">'+text+'<text x="'+n1((X0+X1)/2)+'" y="'+(Y0+44)+'" text-anchor="middle">'+T.x+'</text><text x="0" y="16">'+T.y+'</text>'+tags.map(t=>'<text x="'+n1(X1+9)+'" y="'+n1(t.y)+'" fill="'+t.c+'">'+t.t+'</text>').join('')+'</g>';
+      g.innerHTML='<g fill="none" stroke="var(--ink)"><path stroke="var(--g2)" d="M'+X0+' '+Y1+'V'+Y0+'H'+n1(X1)+ticks+'"/><path stroke="var(--g1)" stroke-dasharray="4 4" d="'+line(d=>law(d,V))+'"/><path stroke-width="1.4" d="'+line(still)+'"/><path stroke="var(--ac)" stroke-width="2" d="'+line(d=>lift(d,V))+'"/></g>'+
+        (cross?'<circle cx="'+n1(px(cross))+'" cy="'+n1(py(still(cross*1e-9)))+'" r="4" fill="var(--ink)"/>':'')+
+        '<g font-size="14" fill="var(--muted)">'+text+'<text x="'+n1((X0+X1)/2)+'" y="'+(Y0+44)+'" text-anchor="middle">'+T.x+'</text><text x="0" y="16">'+T.y+'</text>'+tags.map(t=>'<text x="'+n1(X1+9)+'" y="'+n1(t.y)+'" fill="'+t.c+'">'+t.t+'</text>').join('')+'</g>';
       out.textContent=T.out((+input.value).toFixed(1),Math.round(cross));
     }
     input.addEventListener('input',render);new ResizeObserver(render).observe(host);
@@ -764,9 +840,9 @@ const FIGURES={
   // A tangent arrow carried around a circle on a sphere by parallel transport: psi = -phi cos(theta)
   holonomy(host,lang){
     const T=lang==='ko'?{alt:'구면 위의 원을 따라 평행 이동한 화살표',th:'원뿔의 반각 ϑ',a:'출발',b:'도착',out:(t,a)=>'ϑ = '+t+'°,  남는 각 '+a+'°',
-      caption:'구면 위의 원을 따라 평행 이동한 화살표. 검은 화살표에서 출발해 반시계 방향으로 한 바퀴 돌면 시안 화살표가 된다. 회색 면의 입체각이 두 화살표 사이의 각과 같다. 옅은 부분은 구의 뒤쪽이다.'}
+      caption:'구면 위의 원을 따라 평행 이동한 화살표. '+inkWord('검은','흰')+' 화살표에서 출발해 반시계 방향으로 한 바퀴 돌면 시안 화살표가 된다. 회색 면의 입체각이 두 화살표 사이의 각과 같다. 옅은 부분은 구의 뒤쪽이다.'}
       :{alt:'An arrow carried around a circle on a sphere by parallel transport',th:'Cone half-angle ϑ',a:'Start',b:'End',out:(t,a)=>'ϑ = '+t+'°,  remaining angle '+a+'°',
-      caption:'Fig. 1. Schematic of the parallel transport of an arrow along a circle on a sphere. Black arrow, start; cyan arrow, end after one counterclockwise cycle. The gray region indicates the enclosed solid angle. Light lines denote the rear side of the sphere.'};
+      caption:'Fig. 1. Schematic of the parallel transport of an arrow along a circle on a sphere. '+inkWord('Black','White')+' arrow, start; cyan arrow, end after one counterclockwise cycle. The gray region indicates the enclosed solid angle. Faint lines denote the rear side of the sphere.'};
     host.innerHTML='<svg height="312" role="img" aria-label="'+T.alt+'"></svg><div class="fig-control"><label for="coneSlider">'+T.th+'</label><input id="coneSlider" type="range" min="20" max="90" step="1" value="60"><output for="coneSlider"></output></div><figcaption>'+T.caption+'</figcaption>';
     const g=host.querySelector('svg'),input=host.querySelector('input'),out=host.querySelector('output'),n1=v=>v.toFixed(1);
     function render(){
@@ -783,11 +859,11 @@ const FIGURES={
         const A=P(v),B=P(v.map((x,i)=>x+len*a[i])),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,h=Math.min(8,L*.6);
         return '<path fill="none" stroke="'+col+'" stroke-width="'+w+'" d="M'+n1(A[0])+' '+n1(A[1])+'L'+n1(B[0]-ux*h*.7)+' '+n1(B[1]-uy*h*.7)+'"/><path fill="'+col+'" d="M'+n1(B[0])+' '+n1(B[1])+'L'+n1(B[0]-ux*h-uy*h*.38)+' '+n1(B[1]-uy*h+ux*h*.38)+'L'+n1(B[0]-ux*h+uy*h*.38)+' '+n1(B[1]-uy*h-ux*h*.38)+'z"/>';
       };
-      let steps='';for(let i=1;i<12;i++){const f=i*Math.PI/6;steps+=arrow(f,depth(pt(f))>0?'#8a8a8a':'#d6d6d6',1,Math.min(.3,.5*s));}
+      let steps='';for(let i=1;i<12;i++){const f=i*Math.PI/6;steps+=arrow(f,depth(pt(f))>0?'var(--g1)':'var(--g3)',1,Math.min(.3,.5*s));}
       let mer='';for(let i=0;i<=30;i++){const a=th*i/30;mer+=(i?'L':'M')+M([0,-Math.sin(a),Math.cos(a)]);}
       const pole=P([0,0,1]),mid=P([0,-Math.sin(th*.5),Math.cos(th*.5)]),p0=P(pt(0));
-      g.innerHTML='<path fill="#f4f4f4" d="'+cap+'z"/><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#bdbdbd"/><path fill="none" stroke="#d6d6d6" d="'+back+'"/><path fill="none" stroke="#111" d="'+front+'"/><path fill="none" stroke="#bdbdbd" d="'+mer+'"/><circle cx="'+n1(pole[0])+'" cy="'+n1(pole[1])+'" r="2.5" fill="#111"/>'+steps+
-        arrow(0,'#111',1.8,.42)+arrow(2*Math.PI,'#0dd9d2',2,.42)+'<circle cx="'+n1(p0[0])+'" cy="'+n1(p0[1])+'" r="3" fill="#111"/><text font-size="14" fill="#666" x="'+n1(mid[0]+8)+'" y="'+n1(mid[1]+2)+'">ϑ</text>';
+      g.innerHTML='<path fill="var(--fill)" d="'+cap+'z"/><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="var(--g2)"/><path fill="none" stroke="var(--g3)" d="'+back+'"/><path fill="none" stroke="var(--ink)" d="'+front+'"/><path fill="none" stroke="var(--g2)" d="'+mer+'"/><circle cx="'+n1(pole[0])+'" cy="'+n1(pole[1])+'" r="2.5" fill="var(--ink)"/>'+steps+
+        arrow(0,'var(--ink)',1.8,.42)+arrow(2*Math.PI,'var(--ac)',2,.42)+'<circle cx="'+n1(p0[0])+'" cy="'+n1(p0[1])+'" r="3" fill="var(--ink)"/><text font-size="14" fill="var(--muted)" x="'+n1(mid[0]+8)+'" y="'+n1(mid[1]+2)+'">ϑ</text>';
       out.textContent=T.out(input.value,Math.round(360*(1-c)))+(input.value==='90'?' = 0°':'');
     }
     input.addEventListener('input',render);new ResizeObserver(render).observe(host);
@@ -809,10 +885,10 @@ const FIGURES={
       [[0,'0'],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'1']].forEach(([t,l])=>{
         const x=px(t),c=chi(t,d);let e='';ticks+='M'+n1(x)+' '+Y0+'v5';text+='<text x="'+n1(x)+'" y="'+(Y0+21)+'" text-anchor="middle">'+l+'</text>';
         for(let i=0;i<72;i++){const a=i*Math.PI/36,u=Math.cos(a),w=Math.sin(a)+c*u;e+=(i?'L':'M')+n1(x+r*u)+' '+n1(CY-r*w);}
-        if(t===1)shapes+='<circle cx="'+n1(x)+'" cy="'+CY+'" r="'+r+'" stroke="#8a8a8a" stroke-dasharray="3 3"/>';
-        shapes+='<path stroke="'+(t===1?'#0dd9d2':'#111')+'" stroke-width="'+(t===1?1.8:1.2)+'" d="'+e+'z"/>';
+        if(t===1)shapes+='<circle cx="'+n1(x)+'" cy="'+CY+'" r="'+r+'" stroke="var(--g1)" stroke-dasharray="3 3"/>';
+        shapes+='<path stroke="'+(t===1?'var(--ac)':'var(--ink)')+'" stroke-width="'+(t===1?1.8:1.2)+'" d="'+e+'z"/>';
       });
-      g.innerHTML='<g fill="none" stroke="#111"><path stroke="#bdbdbd" d="M'+X0+' '+Y1+'V'+Y0+'H'+n1(X1)+ticks+'"/><path stroke="#8a8a8a" stroke-dasharray="4 4" d="M'+X0+' '+Y0+'L'+n1(X1)+' '+n1(py(2*Math.PI))+'"/><path stroke="#0dd9d2" stroke-width="2" d="'+curve+'"/>'+shapes+'</g><g font-size="14" fill="#666">'+text+'<text x="'+n1((X0+X1)/2)+'" y="'+(Y0+44)+'" text-anchor="middle">'+T.x+'</text><text x="0" y="'+(Y1-12)+'">'+T.y+'</text><text x="'+n1(px(.66)-8)+'" y="'+n1(py(2*Math.PI*.66)-6)+'" text-anchor="end">'+T.res+'</text></g>';
+      g.innerHTML='<g fill="none" stroke="var(--ink)"><path stroke="var(--g2)" d="M'+X0+' '+Y1+'V'+Y0+'H'+n1(X1)+ticks+'"/><path stroke="var(--g1)" stroke-dasharray="4 4" d="M'+X0+' '+Y0+'L'+n1(X1)+' '+n1(py(2*Math.PI))+'"/><path stroke="var(--ac)" stroke-width="2" d="'+curve+'"/>'+shapes+'</g><g font-size="14" fill="var(--muted)">'+text+'<text x="'+n1((X0+X1)/2)+'" y="'+(Y0+44)+'" text-anchor="middle">'+T.x+'</text><text x="0" y="'+(Y1-12)+'">'+T.y+'</text><text x="'+n1(px(.66)-8)+'" y="'+n1(py(2*Math.PI*.66)-6)+'" text-anchor="end">'+T.res+'</text></g>';
       out.textContent=T.out(d.toFixed(2),chi(1,d).toFixed(2));
     }
     input.addEventListener('input',render);new ResizeObserver(render).observe(host);
@@ -825,8 +901,8 @@ const FIGURES={
       label:ko?'시간':'Time',share:ko?'띠의 비율 (%)':'Share of bands (%)',flux:ko?'열 흐름 Q':'Heat flux Q',x:ko?'시간 γt':'Time γt',
       xmax:18,xt:[0,6,12,18],qmax:.2,qt:[0,.1,.2],
       out:f=>(ko?'시간 '+f.x.toFixed(1)+',  띠 '+Math.round(f.s*100)+'%,  열 흐름 ':'Time '+f.x.toFixed(1)+',  bands '+Math.round(f.s*100)+'%,  heat flux ')+f.q.toFixed(3),
-      caption:ko?'κ<sub>T</sub>&nbsp;=&nbsp;0.4일 때 시간에 따른 변화. 선은 유선이며, 검은 선은 전위가 양인 곳, 회색 선은 음인 곳이다. 선의 간격은 그 순간의 가장 큰 값에 맞추었다. 시간은 가장 빠른 요동의 성장률 γ로 나타냈다.'
-        :'Fig. 1. Time histories of the streamlines, the share of the kinetic energy in the bands and the heat flux for κ<sub>T</sub>&nbsp;=&nbsp;0.4. Black and gray lines denote opposite signs of the potential. The line spacing is scaled by the maximum value at each time. Time is normalized by the largest growth rate γ.'});
+      caption:ko?'κ<sub>T</sub>&nbsp;=&nbsp;0.4일 때 시간에 따른 변화. 선은 유선이며, '+inkWord('검은','흰')+' 선은 전위가 양인 곳, 회색 선은 음인 곳이다. 선의 간격은 그 순간의 가장 큰 값에 맞추었다. 시간은 가장 빠른 요동의 성장률 γ로 나타냈다.'
+        :'Fig. 1. Time histories of the streamlines, the share of the kinetic energy in the bands and the heat flux for κ<sub>T</sub>&nbsp;=&nbsp;0.4. '+inkWord('Black','White')+' and gray lines denote opposite signs of the potential. The line spacing is scaled by the maximum value at each time. Time is normalized by the largest growth rate γ.'});
   },
   dimits(host,lang){
     const ko=lang==='ko';
@@ -860,13 +936,13 @@ function flowFigure(host,T){
           const p=[];if(a>0!==b>0)p.push(x+a/(a-b),y);if(b>0!==e>0)p.push(x+1,y+b/(b-e));if(d>0!==e>0)p.push(x+d/(d-e),y+1);if(a>0!==d>0)p.push(x,y+a/(a-d));
           for(let q=0;q+3<p.length;q+=4){c.moveTo(p[q],p[q+1]);c.lineTo(p[q+2],p[q+3]);}
         }}
-      c.strokeStyle=sign>0?'#111':'#9a9a9a';c.stroke();
+      c.strokeStyle=theme.color(sign>0?'ink':'neg');c.stroke();
     }
   }
   function render(){
     const W=Math.max(260,g.clientWidth||260),X0=40,X1=W-10,P=[[24,122],[170,268]],S=D&&D[T.key],F=S&&S.frames[+input.value];g.setAttribute('viewBox','0 0 '+W+' '+T.height);
     const px=v=>X0+v/T.xmax*(X1-X0),py=(k,v)=>P[k][1]-v/(k?T.qmax:1)*(P[k][1]-P[k][0]);let axes='',text='',body='';
-    if(T.from)P.forEach(p=>body+='<rect x="'+n1(px(T.from))+'" y="'+p[0]+'" width="'+n1(px(T.to)-px(T.from))+'" height="'+(p[1]-p[0])+'" fill="#f1f1f1"/>');
+    if(T.from)P.forEach(p=>body+='<rect x="'+n1(px(T.from))+'" y="'+p[0]+'" width="'+n1(px(T.to)-px(T.from))+'" height="'+(p[1]-p[0])+'" fill="var(--fill)"/>');
     P.forEach((p,k)=>{axes+='M'+X0+' '+p[0]+'V'+p[1]+'H'+n1(X1);
       (k?T.qt:[0,.5,1]).forEach(v=>{axes+='M'+X0+' '+n1(py(k,v))+'h-5';text+='<text x="'+(X0-9)+'" y="'+n1(py(k,v)+5)+'" text-anchor="end">'+(k?v:v*100)+'</text>';});
       T.xt.forEach(v=>{axes+='M'+n1(px(v))+' '+p[1]+'v5';if(k)text+='<text x="'+n1(px(v))+'" y="'+(p[1]+20)+'" text-anchor="middle">'+v+'</text>';});
@@ -875,23 +951,26 @@ function flowFigure(host,T){
     if(S){
       for(const k of [0,1]){const key=k?'q':'s';
         if(S.curve){const part=(from,to)=>S.curve.filter(c=>c[0]>=from&&c[0]<=to).map((c,i)=>(i?'L':'M')+n1(px(c[0]))+' '+n1(py(k,c[k+1]))).join('');
-          body+='<path fill="none" stroke="#bdbdbd" d="'+part(F.x,T.xmax)+'"/><path fill="none" stroke="#0dd9d2" stroke-width="2" d="'+part(0,F.x)+'"/>';}
-        else{body+='<path fill="none" stroke="#bdbdbd" d="'+S.frames.map((f,i)=>(i?'L':'M')+n1(px(f.x))+' '+n1(py(k,f[key]))).join('')+'"/>';
-          for(const f of S.frames){const e=f[key+'d'],on=f===F;body+='<path stroke="'+(on?'#0dd9d2':'#111')+'" d="M'+n1(px(f.x))+' '+n1(py(k,Math.min(k?T.qmax:1,f[key]+e)))+'V'+n1(py(k,Math.max(0,f[key]-e)))+'"/><circle cx="'+n1(px(f.x))+'" cy="'+n1(py(k,f[key]))+'" r="'+(on?5:3)+'" fill="'+(on?'#0dd9d2':'#111')+'"/>';}}
-        if(S.paper)for(const c of S.paper)body+='<circle cx="'+n1(px(c[0]))+'" cy="'+n1(py(k,c[k+1]))+'" r="7" fill="none" stroke="#8a8a8a"/>';
-        if(S.curve)body+='<circle cx="'+n1(px(F.x))+'" cy="'+n1(py(k,F[key]))+'" r="4.5" fill="#0dd9d2"/>';}
+          body+='<path fill="none" stroke="var(--g2)" d="'+part(F.x,T.xmax)+'"/><path fill="none" stroke="var(--ac)" stroke-width="2" d="'+part(0,F.x)+'"/>';}
+        else{body+='<path fill="none" stroke="var(--g2)" d="'+S.frames.map((f,i)=>(i?'L':'M')+n1(px(f.x))+' '+n1(py(k,f[key]))).join('')+'"/>';
+          for(const f of S.frames){const e=f[key+'d'],on=f===F;body+='<path stroke="'+(on?'var(--ac)':'var(--ink)')+'" d="M'+n1(px(f.x))+' '+n1(py(k,Math.min(k?T.qmax:1,f[key]+e)))+'V'+n1(py(k,Math.max(0,f[key]-e)))+'"/><circle cx="'+n1(px(f.x))+'" cy="'+n1(py(k,f[key]))+'" r="'+(on?5:3)+'" fill="'+(on?'var(--ac)':'var(--ink)')+'"/>';}}
+        if(S.paper)for(const c of S.paper)body+='<circle cx="'+n1(px(c[0]))+'" cy="'+n1(py(k,c[k+1]))+'" r="7" fill="none" stroke="var(--g1)"/>';
+        if(S.curve)body+='<circle cx="'+n1(px(F.x))+'" cy="'+n1(py(k,F[key]))+'" r="4.5" fill="var(--ac)"/>';}
       out.textContent=T.out(F);streamlines(F.f||(F.f=Int8Array.from(atob(F.phi),c=>c.charCodeAt(0))),D.n);
     }
-    g.innerHTML='<path fill="none" stroke="#bdbdbd" d="'+axes+'"/>'+body+'<g font-size="14" fill="#666">'+text+'</g>';
+    g.innerHTML='<path fill="none" stroke="var(--g2)" d="'+axes+'"/>'+body+'<g font-size="14" fill="var(--muted)">'+text+'</g>';
   }
+  // the canvas keeps its old colours until it is drawn again
+  addEventListener('themechange',function again(){if(host.isConnected)render();else removeEventListener('themechange',again)});
   input.addEventListener('input',render);new ResizeObserver(render).observe(host);
   (plasmaData||(plasmaData=fetch('journal/zonal-flow.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))).then(d=>{D=d;render();}).catch(()=>{plasmaData=null;});
 }
 
+const topicLogo=name=>'logo/SVG/FFFFysics_'+name.toLowerCase()+(theme.name==='dark'?'_white':'_color')+'.svg';
 function renderAbout(){
   const lenses=[['Flow','How a fluid moves, and what shapes its path.'],['Flux','How much passes through a surface.'],['Field','What fills the space between bodies.'],['Force','What changes the motion.']];
   listEl.innerHTML='<div class="about">'+
-    '<section><h2>Four lenses</h2><dl class="lenses">'+lenses.map(l=>'<div><dt><img src="logo/SVG/FFFFysics_'+l[0].toLowerCase()+'_color.svg" width="1013" height="782" alt="'+l[0]+'"></dt><dd>'+l[1]+'</dd></div>').join('')+'</dl><p>The same four questions run through everything here, toward electromagnetic space propulsion.</p></section>'+
+    '<section><h2>Four lenses</h2><dl class="lenses">'+lenses.map(l=>'<div><dt><img src="'+topicLogo(l[0])+'" data-logo="'+l[0]+'" width="1013" height="782" alt="'+l[0]+'"></dt><dd>'+l[1]+'</dd></div>').join('')+'</dl><p>The same four questions run through everything here, toward electromagnetic space propulsion.</p></section>'+
     '<section><h2>What is here</h2><dl><dt><a href="#research">Research</a></dt><dd>Systems studied through computation, experiment, and theory.</dd><dt><a href="#knowledge">Knowledge</a></dt><dd>Linked notes that keep derivations, analogies, and hypotheses apart.</dd><dt><a href="#journal">Journal</a></dt><dd>Longer notes on papers and classic results.</dd></dl></section>'+
     '<section><h2>Contact</h2><dl><dt>GitHub</dt><dd><a href="https://github.com/FFFFysics" target="_blank" rel="noopener noreferrer">github.com/FFFFysics</a></dd><dt>Email</dt><dd><a href="mailto:iron7344@gmail.com">iron7344@gmail.com</a></dd></dl></section>'+
   '</div>';
@@ -955,7 +1034,7 @@ function renderResearchGraph(){
   const data=RESEARCH_DATA.filter(d=>!state.lens||d.lens.includes(state.lens));const ids=new Set(data.map(d=>d.id));
   const lines=[];
   RESEARCH_EDGES.filter(e=>ids.has(e[0])&&ids.has(e[1])).forEach(([aId,bId])=>{
-    const a=RESEARCH_DATA.find(d=>d.id===aId),b=RESEARCH_DATA.find(d=>d.id===bId);const ln=svg('line',{x1:a.x*1.8,y1:a.gy*1.7,x2:b.x*1.8,y2:b.gy*1.7,stroke:'rgba(17,17,17,.3)','stroke-width':1});edgesG.appendChild(ln);lines.push([a.x*1.8,a.gy*1.7,b.x*1.8,b.gy*1.7]);
+    const a=RESEARCH_DATA.find(d=>d.id===aId),b=RESEARCH_DATA.find(d=>d.id===bId);const ln=svg('line',{x1:a.x*1.8,y1:a.gy*1.7,x2:b.x*1.8,y2:b.gy*1.7,stroke:'var(--line2)','stroke-width':1});edgesG.appendChild(ln);lines.push([a.x*1.8,a.gy*1.7,b.x*1.8,b.gy*1.7]);
   });
   const labels=placeLabels(data.map(d=>({x:d.x*1.8,y:d.gy*1.7,label:d.t})),lines);
   data.forEach((d,i)=>{const g=svg('g',{class:'gnode'}),c=svg('circle',{cx:d.x*1.8,cy:d.gy*1.7,r:5}),t=labels[i];g.append(c,t);g.style.cursor='default';nodesG.appendChild(g)});
@@ -1273,7 +1352,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.
 
    Contours are evenly spaced in psi, so line density is speed (Flow) or
    field strength (Flux). Flow draws only the few lines that meet the
-   cylinder, like a smoke rake, and leaves the rest of the page white. Units: a, U, and B0 = B on the cylinder surface.
+   cylinder, like a smoke rake, and leaves the rest of the page empty. Units: a, U, and B0 = B on the cylinder surface.
    =================================================================== */
 const homeMHD=(()=>{
   const figure=document.getElementById('homeFigure');
@@ -1282,7 +1361,9 @@ const homeMHD=(()=>{
   const captionEl=document.getElementById('figCaption'),valueEl=document.getElementById('figValue');
   const tabs=[...document.querySelectorAll('[data-hero-mode]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TAU=Math.PI*2,INK='#111111',CYAN='#0dd9d2',PALE='#d4d4d4';
+  const TAU=Math.PI*2;
+  let INK,CYAN,PALE,PAPER;  // from the colour theme
+  function colors(){INK=theme.color('ink');CYAN=theme.color('ac');PALE=theme.color('g3');PAPER=theme.color('paper')}
   const GAMMA=3.4;        // vortex circulation, in U a
   const RAKE=5;           // streamlines on each side of the axis
   const FAINT=.52;        // field arrows stop below this fraction of B0
@@ -1408,7 +1489,7 @@ const homeMHD=(()=>{
       }
       flush(nx-1);
     }
-    ctx.fillStyle='rgba(13,217,210,.11)';ctx.fill();
+    ctx.fillStyle=CYAN;ctx.globalAlpha=.11;ctx.fill();ctx.globalAlpha=1;
     ctx.beginPath();trace(ctx,f,nx,ny,Math.ceil(lo),Math.floor(hi),keep);ctx.strokeStyle=CYAN;ctx.lineWidth=1.4;ctx.stroke();
     fade();
     // the surface seen edge-on, and the sense in which each line passes it
@@ -1467,7 +1548,7 @@ const homeMHD=(()=>{
   }
   // a dot is current out of the page, a cross is current into it
   function wire(x,y,r,s){
-    ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=PAPER;ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.stroke();
     if(s>=0)disc(x,y,Math.min(3.5,r*.32),CYAN);
     else{const d=r*.36;ctx.beginPath();ctx.moveTo(x-d,y-d);ctx.lineTo(x+d,y+d);ctx.moveTo(x+d,y-d);ctx.lineTo(x-d,y+d);ctx.strokeStyle=CYAN;ctx.lineWidth=1.8;ctx.stroke();}
   }
@@ -1504,7 +1585,7 @@ const homeMHD=(()=>{
   function fade(){
     const H=Math.min(120,h*.2);
     for(const [y0,y1] of [[0,H],[h+1,h-H]]){
-      const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');
+      const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,PAPER);g.addColorStop(1,PAPER+'00');
       ctx.fillStyle=g;ctx.fillRect(0,Math.min(y0,y1),w+1,H+1);
     }
   }
@@ -1556,7 +1637,7 @@ const homeMHD=(()=>{
     place(still?1:1-Math.exp(-dt/.09));
     spin+=(sign-spin)*(still?1:1-Math.exp(-dt/.16));
     body+=((mode==='FORCE'?rc:a)-body)*(still?1:1-Math.exp(-dt/.12));
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,w+1,h+1);
+    ctx.fillStyle=PAPER;ctx.fillRect(0,0,w+1,h+1);
     if(mode==='FLOW'){
       contours(psiFlow,gap,INK,1,psiFlow(0,cy),-RAKE,RAKE-1);
       if(!reduced){advect(dt);drawTracers()}
@@ -1611,6 +1692,7 @@ const homeMHD=(()=>{
     if(mode!=='FLUX'||e.pointerType!=='touch')sign=-sign;    // a tap only moves the surface
     still();
   });
+  colors();addEventListener('themechange',()=>{colors();still()});
   new ResizeObserver(resize).observe(figure);
   return{setActive,setMode};
 })();

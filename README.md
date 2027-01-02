@@ -29,6 +29,17 @@ ring; a tap in Flux only moves the surface.
 `B₀` is the field on the cylinder surface. Motion stops when the system asks for
 reduced motion.
 
+## Light and dark
+
+The page follows the system setting. Light and Dark at the bottom of the sidebar override
+it, and the choice is kept in the browser. Choosing the same as the system follows the
+system again. Printing is always black on white.
+
+Every colour is a CSS variable at the top of `index.html`: the light values in `:root`, the
+dark ones in `:root[data-theme=dark]`. SVG figures use the variables directly, and canvas
+figures read them with `theme.color('ink')` and redraw on the `themechange` event. A caption
+that names the ink uses `inkWord('Black','White')`.
+
 ## Repository structure
 
 ```text
